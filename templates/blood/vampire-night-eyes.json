@@ -1,0 +1,173 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-night-eyes",
+  "name": "Vampire Night Eyes",
+  "description": "The always-on night vision of a true vampire: when darkness falls the vampire's eyes kindle a dull crimson, a slow heartbeat of red light throbs in them, and a thin smoke of black-red mist curls off the brow as the night turns to blood-lit clarity around them.",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "vampire",
+    "vision",
+    "night",
+    "eyes",
+    "passive",
+    "blood",
+    "evil",
+    "status"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "A true vampire's passive night vision: crimson eyes and an evil, blood-tinted altered view of the world, at night only"
+  },
+  "timing": {
+    "duration_ms": 3800,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1200,
+      "end_ms": 3300
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 1.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.4,
+      "distribution": "center_weighted"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "frame": "close",
+    "reads": {
+      "front": "From behind: only a red rim of light at the sides of the head and a wisp of dark mist rising over it.",
+      "side": "Two crimson points in the face, throbbing slowly like a heartbeat, with dark mist curling back off the brow.",
+      "top": "A faint dark-red haze at the head; nothing on the ground.",
+      "three_quarter": "Hero view. The crimson eyes with their heartbeat throb and the black-red mist trailing off the brow."
+    }
+  },
+  "palette": {
+    "core": "#FFB3B3",
+    "primary": "#D3122C",
+    "secondary": "#6A0612",
+    "accent": "#FF3B30",
+    "shadow": "#0A0204"
+  },
+  "style": {
+    "preset": "stylized",
+    "notes": "Menacing and small: the eyes are the whole in-world effect. The evil comes from the screen look (see director notes)."
+  },
+  "beats": [
+    {
+      "id": "kindle",
+      "phase": "impact",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.0,
+        "to": 1.0
+      },
+      "intent": "Night falls: the vampire's eyes kindle from black to a dull, smouldering crimson and the first mist rises."
+    },
+    {
+      "id": "hunt",
+      "phase": "release",
+      "start_ms": 900,
+      "end_ms": 3300,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8
+      },
+      "intent": "The eyes throb with a slow heartbeat (two beats, then a pause) and dark mist curls off the brow. Seamless loop all night."
+    },
+    {
+      "id": "dawn",
+      "phase": "dissipation",
+      "start_ms": 3300,
+      "end_ms": 3800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "Dawn: the crimson in the eyes gutters out."
+    }
+  ],
+  "layers": [
+    {
+      "id": "eyes",
+      "type": "glow",
+      "beats": [
+        "kindle",
+        "hunt",
+        "dawn"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 5,
+      "params": {
+        "radius_px": 4,
+        "softness": 0.5,
+        "pulse_hz": 0.952,
+        "height_px": 160
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two small smouldering crimson points in the eye sockets, with a hot pink-white centre.",
+        "technique": "procedural",
+        "lighting": "unlit",
+        "notes": "Pulse as a heartbeat (lub-dub, pause) rather than a sine."
+      }
+    },
+    {
+      "id": "brow-mist",
+      "type": "smoke",
+      "beats": [
+        "kindle",
+        "hunt"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 4,
+      "params": {
+        "height_px": 165
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Thin black-red mist curling off the brow.",
+        "technique": "particles",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "heartbeat-sound",
+      "type": "sound_cue",
+      "beats": [
+        "kindle"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.2,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "notes": "Seed nudges the heartbeat phase and the mist's curl."
+  },
+  "director_notes": "Passive, not cast: it switches itself on at dusk and off at dawn for a character who is a vampire by nature. On screen, at night only: the world goes blood-lit and predatory. Darks lift strongly (a vampire sees better than a sorcerer), but colour drains to near monochrome except reds, which are pushed hot; shadows take a deep crimson, lights a sickly pale rose; high contrast; a heavy dark-red vignette that throbs with the same slow heartbeat as the eyes, and fine grain. It must look evil, not just red."
+}
