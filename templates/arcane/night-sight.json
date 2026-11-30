@@ -1,0 +1,345 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "arcane-night-sight",
+  "name": "Night Sight",
+  "description": "A sorcerer's vision buff for the dark: the caster draws two fingers across their brow, a thin violet rune-eye opens in the air before their face, its lid of light sweeps across their eyes and leaves them glowing a faint lilac, and a fine ring of runic grid washes outward at eye height as the night brightens around them.",
+  "element": "arcane",
+  "line": "Sorcerer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "buff",
+    "vision",
+    "night",
+    "sight",
+    "eyes",
+    "rune",
+    "sorcery",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sorcery night vision buff: a rune eye opens in front of the face and the caster's eyes take a faint violet glow; at night the world looks brighter with a slightly magical, off colour"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1900,
+      "end_ms": 3200
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 1.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.6,
+      "distribution": "center_weighted"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 550,
+        "hold_ms": 350
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "frame": "close",
+    "reads": {
+      "front": "From behind: a violet ring of runes rolls outward at head height toward the camera, and a faint lilac glow sits where the eyes are.",
+      "side": "Edge-on, the rune-eye hangs a hand's width in front of the face, flattens into a line of light and sweeps back across the eyes.",
+      "top": "A thin runic ring spreads out from the caster's head and fades; nothing lands on the ground.",
+      "three_quarter": "Hero view. The rune-eye opening before the face, the lilac eye glow afterwards and the ring of runes washing out at eye level all read at once."
+    }
+  },
+  "palette": {
+    "core": "#F2ECFF",
+    "primary": "#A98CFF",
+    "secondary": "#5B3FD6",
+    "accent": "#7FE3FF",
+    "shadow": "#120B2A"
+  },
+  "style": {
+    "preset": "stylized",
+    "notes": "Quiet and precise, a utility spell: thin lines, small shapes, no big bloom. The real payoff is the screen look at night (see director notes)."
+  },
+  "beats": [
+    {
+      "id": "trace",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 700,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "Two fingers draw across the brow; a thin violet line of light follows them and curls into the outline of an eye in front of the face."
+    },
+    {
+      "id": "open",
+      "phase": "release",
+      "start_ms": 700,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.6
+      },
+      "intent": "The rune-eye opens, flares and its lid of light sweeps back over the caster's own eyes."
+    },
+    {
+      "id": "wash",
+      "phase": "impact",
+      "start_ms": 900,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "A fine ring of runic grid washes outward at eye height: the dark around the caster seems to lift."
+    },
+    {
+      "id": "sustain",
+      "phase": "release",
+      "start_ms": 1900,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5
+      },
+      "intent": "The eyes keep a faint lilac glow and a few violet motes drift up past the face. Seamless loop for the buff's whole length."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3200,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "The glow in the eyes goes out."
+    }
+  ],
+  "layers": [
+    {
+      "id": "brow-trace",
+      "type": "glow",
+      "beats": [
+        "trace"
+      ],
+      "anchor": "caster_fingertip",
+      "color": "primary",
+      "z": 4,
+      "params": {
+        "radius_px": 6,
+        "softness": 0.5,
+        "pulse_hz": 0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A small point of violet light on the fingertips, leaving a thin line.",
+        "technique": "particles",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "rune-eye",
+      "type": "ring",
+      "beats": [
+        "trace",
+        "open"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 5,
+      "plane": "vertical",
+      "params": {
+        "steady": true,
+        "start_radius_px": 2,
+        "end_radius_px": 14,
+        "thickness_px": 1.5,
+        "softness": 0.4,
+        "height_px": 160
+      },
+      "keyframes": [
+        {
+          "t_ms": 1000,
+          "param": "end_radius_px",
+          "value": 22,
+          "ease": "ease_out"
+        }
+      ],
+      "shader": {
+        "material": "ethereal",
+        "look": "The almond outline of an eye drawn in thin violet light, with a bright cyan pupil, hanging in front of the face.",
+        "technique": "procedural",
+        "lighting": "unlit",
+        "notes": "One textured quad (an eye-shaped rune sigil), squashed vertically to close at the end of the open beat."
+      }
+    },
+    {
+      "id": "open-flash",
+      "type": "flash",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "scope": "local",
+        "radius_px": 26,
+        "peak": 0.6
+      },
+      "shader": {
+        "technique": "procedural",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "rune-wash",
+      "type": "ring",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 3,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 140,
+        "thickness_px": 3,
+        "softness": 0.5,
+        "height_px": 160
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A flat ring of fine runic grid lines at eye height, bright at its leading edge, thinning to nothing as it spreads.",
+        "technique": "procedural",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "eye-glow",
+      "type": "glow",
+      "beats": [
+        "open",
+        "sustain",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 5,
+      "params": {
+        "radius_px": 4,
+        "softness": 0.7,
+        "pulse_hz": 0.769,
+        "height_px": 160
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two tiny lilac points where the eyes are.",
+        "technique": "procedural",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "motes",
+      "type": "sparks",
+      "beats": [
+        "open",
+        "wash",
+        "sustain"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "count": 8,
+        "speed": 6,
+        "gravity": -12,
+        "lifetime_ms": 900,
+        "size_px": 1.2,
+        "spread_deg": 180,
+        "emit_ms": 2200,
+        "emit_radius_px": 14,
+        "height_px": 150
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A few cyan-violet motes drifting up past the face.",
+        "technique": "particles",
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "eye-light",
+      "type": "light",
+      "beats": [
+        "open",
+        "wash"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 0,
+      "params": {
+        "height_px": 160,
+        "forward_px": 12,
+        "energy": 0.6,
+        "radius": 2
+      },
+      "shader": {
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "trace-sound",
+      "type": "sound_cue",
+      "beats": [
+        "trace"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.25,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "open-sound",
+      "type": "sound_cue",
+      "beats": [
+        "open"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.3,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "notes": "Seed nudges the eye's size, the mote drift and the glow pulse phase; the story stays the same."
+  },
+  "director_notes": "The in-world part is small on purpose; the spell lives on the screen. At night only, the caster's view brightens and shifts: lifted shadows, colour pulled toward violet in the darks and cyan in the lights, slightly desaturated, a faint violet edge vignette and a touch of chromatic fringe at the corners that breathes slowly, so it reads as magic rather than daylight. By day the buff changes nothing."
+}
