@@ -124,7 +124,7 @@ def test_mcp_flag_runs_the_server_without_touching_stdout(tmp_path, monkeypatch,
     from director import mcp_server
 
     ran = []
-    monkeypatch.setattr(mcp_server, "main", lambda: ran.append(True))
+    monkeypatch.setattr(mcp_server, "main", lambda argv=None: ran.append(argv or True))
     monkeypatch.setattr(exe_main, "start_background_viewer", lambda: ran.append("viewer"))
     monkeypatch.delenv(app_paths.LIBRARY_ENV, raising=False)
     assert exe_main.main(["--mcp", "--library", str(tmp_path)]) == 0
@@ -134,6 +134,9 @@ def test_mcp_flag_runs_the_server_without_touching_stdout(tmp_path, monkeypatch,
     ran.clear()
     exe_main.main(["--mcp", "--no-viewer"])
     assert ran == [True]
+    ran.clear()
+    exe_main.main(["--mcp", "--no-viewer", "--http", "--port", "5000"])
+    assert ran == [["--http", "--port", "5000"]]
     with pytest.raises(SystemExit):
         exe_main.main(["--mcp", "--help"])
     assert capsys.readouterr().out == ""

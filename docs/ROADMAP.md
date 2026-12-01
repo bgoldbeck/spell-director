@@ -73,7 +73,7 @@ Sprite sheets are done (`docs/exporting.md`): one sheet per layer plus a whole-s
 
 ### 8. Hosting and packaging
 
-- Docker image serving the viewer (and the MCP server, if built) for the owner's TrueNAS.
+- Docker image: the MCP server's read-only HTTP mode is done (`Dockerfile`, [mcp.md](mcp.md)). Still to do: serve the viewer from the same container.
 - App icon: generate with **Codex** (owner's rule), not Claude.
 
 ### 9. Game engine integration

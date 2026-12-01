@@ -5,6 +5,9 @@
                                        Claude Desktop, Claude Code or any MCP client
     SpellDirector.exe --mcp --library "D:\\Spells"
                                        keep saved templates, exports and breakdowns there
+    SpellDirector.exe --mcp --http --host 0.0.0.0 --token SECRET
+                                       serve it over HTTP at http://<host>:47812/mcp
+                                       (read-only unless --allow-writes; docs/mcp.md)
     SpellDirector.exe --setup          connect the director to Claude Desktop, Claude Code
                                        and Codex on this computer (tools/client_setup.py)
 
@@ -70,7 +73,9 @@ def _pop_library(argv: list[str]) -> tuple[str | None, list[str]]:
 
 def run_mcp(argv: list[str]) -> int:
     """The director's MCP server. stdout is the MCP channel: nothing else may go there."""
-    ap = argparse.ArgumentParser(prog="SpellDirector", description="Run the SpellDirector MCP server on stdio.")
+    ap = argparse.ArgumentParser(prog="SpellDirector", description="Run the SpellDirector MCP server on stdio "
+                                 "(or over HTTP with --http; the server's own options, such as --http, --host, "
+                                 "--port, --token, --allow-writes and --read-only, are passed on).")
     ap.add_argument("--mcp", action="store_true", required=True, help="run the MCP server (this mode)")
     ap.add_argument("--library", help='folder for saved templates, exports and breakdowns '
                                       '(default: "SpellDirector Library" next to the exe, '
@@ -78,7 +83,7 @@ def run_mcp(argv: list[str]) -> int:
     ap.add_argument("--no-viewer", action="store_true",
                     help="don't start the viewer in the background for the preview links")
     with contextlib.redirect_stdout(sys.stderr):  # --help and errors must not hit the MCP channel
-        args = ap.parse_args(argv)
+        args, server_args = ap.parse_known_args(argv)
     if args.library:
         os.environ[app_paths.LIBRARY_ENV] = args.library
     if not args.no_viewer:
@@ -86,7 +91,7 @@ def run_mcp(argv: list[str]) -> int:
 
     from director import mcp_server  # after the library folder is set: it is read on import
 
-    mcp_server.main()
+    mcp_server.main(server_args)
     return 0
 
 

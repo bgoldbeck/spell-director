@@ -558,6 +558,17 @@ Rendered frames show *when* and *where* things happen. They don't carry the magi
 | dissolve | Alpha Clip with Step/Smoothstep | `smoothstep` into ALPHA |
 | emissive HDR | HDR color × intensity, with Bloom | EMISSION × intensity, with Glow |
 
+### Texture assets (image generation, not code)
+
+When a spell is rebuilt in an engine, some layers need texture assets: flipbooks, noise and mask images, gradients and ramps, flow maps, decal images, sprites, trail and particle textures. **Don't create texture assets with code.** No scripts that write pixels (Python/PIL/numpy, C# `Texture2D.SetPixels`, editor tools, GDScript `Image`), no procedurally painted PNGs, no "placeholder" textures drawn from math. They look generic and flat next to drawn art.
+
+| Need | Do this |
+|---|---|
+| A new texture (flame flipbook, spark sprite, rune decal, crack mask, smoke puff, gem facet) | Generate it with an image generation tool, such as **Codex image generation**. Prompt it with the layer's `look`, palette colors, material and the view it is seen from, ask for a transparent or black background as the blend mode needs, then import it. |
+| A texture the export already has | Use it: `decal-<id>.png`, height, fill and flow maps, six-way smoke lightmaps, sprite sheets used as flipbooks. |
+| Motion and noise inside a shader | Fine to compute at runtime in the shader (noise, Voronoi and fresnel nodes, UV flow, dissolve with `smoothstep`). That is shading, not a texture asset. |
+| No image tool available | Say so and ask; don't fall back to code-drawn textures. |
+
 ### Volumetric
 
 **Volumetric** means an effect reads as having real depth and thickness from every angle: walk the camera round it and it stays a body (a column, a ball, a cloud), never collapsing into a line, a ribbon seen edge-on or a paper cutout. Its opposite is **flat**: a single card or strip that looks fine from one view and falls apart from the others (a flame jet that looks like a stretched orange strip from the side). It's a general word, for any element: fire, smoke and clouds, ooze and water, auras and shields, beams and jets, energy balls.

@@ -75,7 +75,9 @@ Claude Code picks it up from [`.mcp.json`](.mcp.json) when opened in this repo. 
 
 | Tools | Resources | Prompts |
 |---|---|---|
-| `list_templates`, `get_template`, `get_vocabulary`, `get_template_format`, `get_sound_cues`, `validate_template`, `save_template`, `breakdown_gif`, `export_sprites`, `export_spell_zip`, `export_gif`, `look_at_sprite_sheet` | `spelldirector://docs/{vocabulary, template-format, sound-design, director-playbook, gif-breakdown-playbook}`, `spelldirector://schema/0.1.0` | `direct_spell`, `direct_from_gif`, `grow_library` |
+| `list_templates`, `get_template`, `get_vocabulary`, `list_vocabulary_sections`, `get_vocabulary_section`, `lookup_term`, `get_vocabulary_values`, `get_template_format`, `get_sound_cues`, `validate_template`, `save_template`, `breakdown_gif`, `export_sprites`, `export_spell_zip`, `export_gif`, `look_at_sprite_sheet` | `spelldirector://docs/{vocabulary, template-format, sound-design, director-playbook, gif-breakdown-playbook, exporting}`, `spelldirector://vocabulary/{sections, values, <section>}`, `spelldirector://templates`, `spelldirector://templates/{id}`, `spelldirector://schema/0.1.0` | `direct_spell`, `direct_from_gif`, `grow_library` |
+
+**Pull the vocabulary from anywhere:** `python -m director.mcp_server --http --host 0.0.0.0 --token <secret>` (or `SpellDirector.exe --mcp --http ...`, or the `Dockerfile` on TrueNAS) serves the vocabulary, docs, schema and templates read-only at `http://<machine>:47812/mcp`, so an AI in another project (your Unity game, say) can look up terms, values and spells. See [docs/mcp.md](docs/mcp.md).
 
 `save_template` validates, writes `templates/<element>/<name>.json`, rebuilds the index, and won't replace an existing template unless asked to. Run `python tools/serve.py` (or the app) to open the links it returns. The director follows [docs/director-playbook.md](docs/director-playbook.md).
 
