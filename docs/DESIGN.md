@@ -74,9 +74,9 @@ Background is estimated as the 10th-percentile brightness per pixel (spell effec
 
 ## 5. Director
 
-The director is an AI agent following [director-playbook.md](director-playbook.md), connected through an MCP server (`python -m director.mcp_server`, stdio; `.mcp.json` registers it for Claude Code).
+The director is an AI agent following [director-playbook.md](director-playbook.md), connected through an MCP server (`python -m director.mcp_server`, stdio; `.mcp.json` registers it for Claude Code). With `--http` it serves the vocabulary, docs, schema and templates read-only over streamable HTTP behind a bearer token, for clients on other machines (the `Dockerfile` runs it on TrueNAS); see [mcp.md](mcp.md).
 
-- `director/library.py`: plain functions over the library: `list_templates`, `get_template`, `get_doc`, `get_schema`, `get_sound_cues`, `validate_template` (wraps `tools/validate.py`), `save_template`, `breakdown_reference` (wraps `tools/breakdown.py`). Tests use these directly.
+- `director/library.py`: plain functions over the library: `list_templates`, `get_template`, `get_doc`, `get_schema`, `get_sound_cues`, `vocabulary_sections`, `get_vocabulary_section`, `lookup_term`, `get_vocabulary_values` (sections of `docs/vocabulary.md` and the schema's value lists, read live), `validate_template` (wraps `tools/validate.py`), `save_template`, `breakdown_reference` (wraps `tools/breakdown.py`). Tests use these directly.
 - `director/mcp_server.py`: thin MCP adapter (mcp Python SDK 2.x, `MCPServer`). Tools mirror the library; the docs and schema are resources; `direct_spell`, `direct_from_gif` and `grow_library` are prompts that load the playbooks. It must never print to stdout (the stdio channel).
 - `save_template` validates first, writes `templates/<element>/<id without the element prefix>.json`, rebuilds `templates/index.json`, refuses to replace a template unless `overwrite` is set, and never replaces a file holding a different id. `breakdown_gif` writes to `breakdowns/<name>/` (git-ignored) and returns the contact sheet and curves images.
 - The playbook caps questions at 2–3, maps weight words to durations and sizes, requires `views.reads` for all four views and a ground story for top-down heroes, and has a library mode for generating templates without a request.

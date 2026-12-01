@@ -46,6 +46,7 @@ DOC_FILES = {
     "director-playbook": DOCS / "director-playbook.md",
     "gif-breakdown-playbook": DOCS / "gif-breakdown-playbook.md",
     "sound-design": DOCS / "sound-design.md",
+    "exporting": DOCS / "exporting.md",
 }
 
 VIEWS = ("front", "side", "top", "three_quarter")
@@ -211,6 +212,206 @@ def get_schema(version: str = "0.1.0") -> dict:
     if not path.is_file():
         raise LibraryError(f"unknown schema version {version!r}")
     return _load(path)
+
+
+# ---------------------------------------------------------------- vocabulary, piece by piece
+#
+# The vocabulary lives in docs/vocabulary.md (the words and what they mean) and
+# the template schema (the exact values each field takes). These read both, so
+# a client can pull one section, one term or one list of values instead of the
+# whole document. Nothing here is copied: edit the doc or the schema.
+
+_HEADING = re.compile(r"^(#{2,3})\s+(.+?)\s*$")
+
+
+def _slug(title: str) -> str:
+    """"5. Layers" -> "layers"; "Phases (the shape ...)" -> "phases"; "Timing words → numbers" -> "timing-words-numbers"."""
+    title = re.sub(r"^\d+\.\s*", "", title)
+    title = re.sub(r"\(.*?\)", "", title)
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def _vocab_sections() -> list[dict]:
+    """Every ## and ### heading of the vocabulary with its text. A ## section
+    holds its ### subsections too."""
+    lines = get_doc("vocabulary").splitlines()
+    heads = []
+    in_code = False
+    for i, line in enumerate(lines):
+        if line.startswith("```"):
+            in_code = not in_code
+        m = None if in_code else _HEADING.match(line)
+        if m:
+            heads.append((i, len(m.group(1)), m.group(2)))
+    out: list[dict] = []
+    parent = None
+    for n, (i, level, title) in enumerate(heads):
+        end = len(lines)
+        for j, lv, _ in heads[n + 1:]:
+            if lv <= level:
+                end = j
+                break
+        number = re.match(r"^(\d+)\.", title)
+        if level == 2:
+            parent = _slug(title)
+        out.append({
+            "id": _slug(title),
+            "title": title,
+            "level": level,
+            "number": number.group(1) if number else None,
+            "parent": parent if level == 3 else None,
+            "text": "\n".join(lines[i:end]).strip() + "\n",
+        })
+    return out
+
+
+def vocabulary_sections() -> list[dict]:
+    """The vocabulary's sections and subsections (id, title, parent), in order."""
+    return [{k: s[k] for k in ("id", "title", "level", "parent")} for s in _vocab_sections()]
+
+
+def get_vocabulary_section(section: str) -> dict:
+    """One section of the vocabulary as markdown. `section` is an id from
+    vocabulary_sections ("layers", "gestures"), a title, a section number ("5")
+    or a word that names exactly one section."""
+    want = (section or "").strip()
+    sections = _vocab_sections()
+    key = _slug(want)
+    for s in sections:
+        if want and (s["id"] == key or s["number"] == want or s["title"].lower() == want.lower()):
+            return {k: s[k] for k in ("id", "title", "parent", "text")}
+    hits = [s for s in sections if key and key in s["id"]]
+    if len(hits) == 1:
+        s = hits[0]
+        return {k: s[k] for k in ("id", "title", "parent", "text")}
+    choices = [s["id"] for s in (hits or sections)]
+    raise LibraryError(f"no single vocabulary section {section!r}; one of {choices}")
+
+
+def _table_rows(text: str):
+    """(header cells, row cells) for every markdown table row in text."""
+    header = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            header = None
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if header is None:
+            header = cells
+        elif all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        else:
+            yield header, cells
+
+
+def _cell_words(cell: str) -> set[str]:
+    """The words a table's first cell names: "`ease_in`" -> {ease_in}; "heavy / weighty" -> {heavy, weighty}."""
+    words = set(re.findall(r"`([^`]+)`", cell))
+    plain = re.sub(r"[`*]", "", cell)
+    words |= {w.strip() for w in re.split(r"[/,]| or ", plain) if w.strip()}
+    words.add(plain.strip())
+    return {w.lower() for w in words}
+
+
+def schema_values() -> dict:
+    """Every fixed list of values in the template schema, keyed by where it is
+    used ("element", "layers.type", "layers[decal].params.shape", "gesture.kind")."""
+    out: dict = {}
+
+    def walk(node, path: list[str]):
+        if isinstance(node, dict):
+            if "enum" in node and path:
+                key = ".".join(path)
+                entry = out.setdefault(key, {"values": []})
+                entry["values"] += [v for v in node["enum"] if v not in entry["values"]]
+                if node.get("description") and "description" not in entry:
+                    entry["description"] = node["description"]
+            for k, v in node.items():
+                if k in ("properties", "$defs"):
+                    for name, child in v.items():
+                        walk(child, path + [name])
+                elif k == "items":
+                    walk(v, path)
+                elif k in ("allOf", "anyOf", "oneOf"):
+                    for sub in v:
+                        cond = (sub.get("if") or {}).get("properties", {}).get("type", {}).get("const")
+                        if cond and path:
+                            walk(sub.get("then", {}), path[:-1] + [f"{path[-1]}[{cond}]"])
+                        else:
+                            walk(sub, path)
+    walk(get_schema(), [])
+    return dict(sorted(out.items()))
+
+
+def get_vocabulary_values(group: str | None = None) -> dict:
+    """The exact values the template format accepts, from the schema (elements,
+    archetypes, classification, phases, curves, layer types, planes, blends,
+    gestures, anchors, materials...), the params each layer type knows and the
+    sound cue ids. `group` keeps only lists whose key contains it ("gesture",
+    "classification", "layers.type")."""
+    values = schema_values()
+    params = {k: sorted(v) for k, v in sorted(_validate.KNOWN_PARAMS.items())}
+    cues = sorted(_validate.known_cues())
+    if group:
+        g = group.strip().lower()
+        values = {k: v for k, v in values.items() if g in k.lower()}
+        params = {k: v for k, v in params.items() if g in ("params", "layer_params", k) or g == f"{k}.params"}
+        if g not in ("sound", "sound_cue", "sound_cues", "cue", "cues"):
+            cues = []
+        if not (values or params or cues):
+            raise LibraryError(f"no value list matches {group!r}; keys are {sorted(schema_values())}")
+    out = {"values": values, "layer_params": params}
+    if cues:
+        out["sound_cues"] = cues
+    return out
+
+
+def lookup_term(term: str, limit: int = 20) -> dict:
+    """Where a word is defined: rows of the vocabulary, template format and sound
+    design tables that name it, and the schema value lists it belongs to. If no
+    table defines it, the vocabulary lines that mention it."""
+    want = (term or "").strip().strip("`").lower()
+    if not want:
+        raise LibraryError("give a term to look up")
+    limit = max(1, min(int(limit), 100))
+    defs = []
+    for doc in ("vocabulary", "template-format", "sound-design"):
+        text = get_doc(doc)
+        section = None
+        for block in re.split(r"(?m)^(?=#{1,3} )", text):
+            first = block.splitlines()[0] if block else ""
+            if first.startswith("#"):
+                section = first.lstrip("#").strip()
+            for header, cells in _table_rows(block):
+                if want in _cell_words(cells[0]):
+                    defs.append({
+                        "doc": doc,
+                        "section": section,
+                        "row": {(header[i] if i < len(header) and header[i] else f"col{i + 1}"): c
+                                for i, c in enumerate(cells)},
+                    })
+    in_values = [k for k, v in schema_values().items() if want in [str(x).lower() for x in v["values"]]]
+    out: dict = {"term": term, "definitions": defs[:limit], "in_values": in_values}
+    if want in _validate.KNOWN_PARAMS:
+        out["layer_params"] = sorted(_validate.KNOWN_PARAMS[want])
+    if want in {k.lower() for k in _validate.known_cues()}:
+        out["sound_cue"] = get_sound_cues()["cues"].get(want)
+    if not defs:
+        pat = re.compile(r"(?<![a-z0-9_])" + re.escape(want) + r"(?![a-z0-9_])", re.I)
+        mentions = []
+        for s in _vocab_sections():
+            if s["level"] == 2 and any(t["parent"] == s["id"] for t in _vocab_sections()):
+                body = s["text"].split("\n### ")[0]
+            else:
+                body = s["text"]
+            for line in body.splitlines()[1:]:
+                if pat.search(line):
+                    mentions.append({"section": s["id"], "line": line.strip()})
+        out["mentions"] = mentions[:limit]
+    if not (defs or in_values or out.get("mentions") or out.get("layer_params") or out.get("sound_cue")):
+        out["note"] = "not in the vocabulary; see list_vocabulary_sections or get_vocabulary_values"
+    return out
 
 
 # ---------------------------------------------------------------- checking and saving

@@ -78,6 +78,8 @@ test("the README says start with the guide and use every reference", () => {
   const md = readmeMarkdown(m);
   assert.ok(md.includes(`${boss.id}.guide.md`) && md.includes("Use every reference (required)"));
   assert.ok(/front, side, top, 3\/4/.test(md) && /do not be lazy/.test(md));
+  assert.ok(/Codex image generation/.test(md) && /Don't create texture assets with code/.test(md));
+  assert.ok(REFERENCE_RULES.some((r) => r.includes("Don't create texture assets with code")));
   for (const it of referenceChecklist(m)) assert.ok(md.includes(it.ref), it.ref);
 });
 

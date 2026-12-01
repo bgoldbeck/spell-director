@@ -1,13 +1,25 @@
-"""SpellDirector MCP server: lets an AI agent act as the director.
+"""SpellDirector MCP server: lets an AI agent act as the director, and lets
+any MCP client pull the spell vocabulary, the template format and the spells.
 
 Run (stdio):  python -m director.mcp_server
+Run (HTTP):   python -m director.mcp_server --http [--host 0.0.0.0] [--port 47812]
+              [--token SECRET] [--allow-writes]
+              Clients connect to http://<host>:<port>/mcp. Over HTTP the server
+              is read-only (vocabulary, docs, templates, validation) unless
+              --allow-writes. See docs/mcp.md.
+
 It's a thin adapter over director/library.py. Never print to stdout here:
 stdout is the MCP channel.
 """
 
 from __future__ import annotations
 
+import argparse
+import contextlib
+import hmac
 import json
+import os
+import sys
 from typing import Any
 
 from mcp.server.mcpserver import Image, MCPServer
@@ -25,6 +37,16 @@ read the vocabulary, template format and sound cues, look at similar templates, 
 2-3 plain-word choices, write the template, validate_template, then
 save_template and give the user the preview URL. Keep templates game- and
 engine-agnostic, and make them read from all four views (front, side, top, 3/4).
+
+Pulling the vocabulary: get_vocabulary (all of it), list_vocabulary_sections and
+get_vocabulary_section (one part), lookup_term (one word), get_vocabulary_values
+(the exact values each field accepts, from the schema). Templates are also
+resources: spelldirector://templates and spelldirector://templates/{id}.
+
+Building a spell in an engine: don't create texture assets with code (no scripts
+that write pixels). Generate textures with an image generation tool such as Codex
+image generation, or use the textures in the export. See vocabulary section
+texture-assets.
 """
 
 mcp = MCPServer("spelldirector", instructions=INSTRUCTIONS)
@@ -68,6 +90,41 @@ def get_vocabulary() -> str:
     """The director's vocabulary: phases, timing words, curves, shape, color,
     layers, space, camera views and lightning terms (markdown)."""
     return library.get_doc("vocabulary")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_vocabulary_sections() -> dict[str, Any]:
+    """The vocabulary's sections (id, title, parent): phases, timing words, curves,
+    shape, color, layers, decals, space, camera views, element terms, auras, buffs,
+    gestures, sword skills, warcries, status effects, classification, sound cues,
+    shader intent, volumetric, styles. Pull one with get_vocabulary_section."""
+    return {"sections": library.vocabulary_sections()}
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_vocabulary_section(section: str) -> dict[str, Any]:
+    """One section of the vocabulary as markdown, by id ("gestures", "volumetric"),
+    title or number ("5"). Also resource spelldirector://vocabulary/{section}."""
+    return _call(library.get_vocabulary_section, section)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def lookup_term(term: str, limit: int = 20) -> dict[str, Any]:
+    """Look up one word ("ease_in", "heavy", "volumetric", "pbae", "bolt", "crackle"):
+    the table rows in the vocabulary, template format and sound design docs that
+    define it, which schema value lists it belongs to, a layer type's params, a
+    sound cue's description, or else the vocabulary lines that mention it."""
+    return _call(library.lookup_term, term, limit)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_vocabulary_values(group: str | None = None) -> dict[str, Any]:
+    """The exact values each template field accepts, straight from the schema
+    (element, archetype, classification.*, beats.phase, curve.shape, layers.type,
+    layers.plane, layers.blend, gesture.kind, anchor, shader.material, style.preset,
+    ...), the params each layer type knows and the sound cue ids. `group` filters by
+    key ("gesture", "classification", "shader") or a layer type ("bolt") for its params."""
+    return _call(library.get_vocabulary_values, group)
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -210,6 +267,42 @@ _doc_resource("template-format", "Template format")
 _doc_resource("sound-design", "Sound design vocabulary")
 _doc_resource("director-playbook", "Director playbook")
 _doc_resource("gif-breakdown-playbook", "GIF breakdown playbook")
+_doc_resource("exporting", "Exporting to a game engine")
+
+
+@mcp.resource("spelldirector://vocabulary/values", name="vocabulary-values", title="Vocabulary values",
+              mime_type="application/json")
+def vocabulary_values_resource() -> str:
+    """Every fixed list of values in the template format, layer params and sound cue ids."""
+    return json.dumps(library.get_vocabulary_values(), indent=2)
+
+
+@mcp.resource("spelldirector://vocabulary/sections", name="vocabulary-sections", title="Vocabulary sections",
+              mime_type="application/json")
+def vocabulary_sections_resource() -> str:
+    """The vocabulary's section ids, for spelldirector://vocabulary/{section}."""
+    return json.dumps(library.vocabulary_sections(), indent=2)
+
+
+@mcp.resource("spelldirector://vocabulary/{section}", name="vocabulary-section", title="Vocabulary section",
+              mime_type="text/markdown")
+def vocabulary_section_resource(section: str) -> str:
+    """One vocabulary section (ids from spelldirector://vocabulary/sections)."""
+    return library.get_vocabulary_section(section)["text"]
+
+
+@mcp.resource("spelldirector://templates", name="templates", title="Spell templates",
+              mime_type="application/json")
+def templates_resource() -> str:
+    """Every spell template: id, name, element, archetype, classification, tags, description."""
+    return json.dumps(library.list_templates(), indent=2)
+
+
+@mcp.resource("spelldirector://templates/{template_id}", name="template", title="Spell template",
+              mime_type="application/json")
+def template_resource(template_id: str) -> str:
+    """One spell template's full JSON (ids from spelldirector://templates)."""
+    return json.dumps(library.get_template(template_id), indent=2)
 
 
 @mcp.resource("spelldirector://schema/0.1.0", name="schema-0.1.0", title="Template JSON Schema 0.1.0",
@@ -255,8 +348,78 @@ def grow_library(element: str = "lightning", count: int = 3) -> str:
     )
 
 
-def main() -> None:
-    mcp.run()
+# ---------------------------------------------------------------- serving
+
+# Tools that write files or read paths on the server's machine. Over HTTP the
+# client is somewhere else, so these are off unless --allow-writes.
+WRITE_TOOLS = ("save_template", "breakdown_gif", "export_sprites", "export_spell_zip", "export_gif",
+               "look_at_sprite_sheet")
+DEFAULT_HTTP_PORT = 47812
+TOKEN_ENV = "SPELLDIRECTOR_MCP_TOKEN"
+
+
+def read_only() -> None:
+    """Drop the tools that write files or read local paths."""
+    for name in WRITE_TOOLS:
+        with contextlib.suppress(Exception):
+            mcp.remove_tool(name)
+
+
+class BearerToken:
+    """ASGI wrapper: HTTP requests need `Authorization: Bearer <token>`."""
+
+    def __init__(self, app, token: str):
+        self.app = app
+        self.expected = f"Bearer {token}".encode()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            got = dict(scope.get("headers") or []).get(b"authorization", b"")
+            if not hmac.compare_digest(got, self.expected):
+                await send({"type": "http.response.start", "status": 401,
+                            "headers": [(b"content-type", b"text/plain"), (b"www-authenticate", b"Bearer")]})
+                await send({"type": "http.response.body", "body": b"missing or wrong bearer token"})
+                return
+        await self.app(scope, receive, send)
+
+
+def http_app(host: str = "127.0.0.1", token: str | None = None):
+    """The streamable HTTP app at /mcp, behind a bearer token if one is given."""
+    app = mcp.streamable_http_app(host=host)
+    return BearerToken(app, token) if token else app
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(prog="python -m director.mcp_server",
+                                 description="Run the SpellDirector MCP server (stdio by default).")
+    ap.add_argument("--http", action="store_true", help="serve over streamable HTTP at /mcp instead of stdio")
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="address to listen on with --http (0.0.0.0 for other machines; default 127.0.0.1)")
+    ap.add_argument("--port", type=int, default=DEFAULT_HTTP_PORT, help=f"port with --http (default {DEFAULT_HTTP_PORT})")
+    ap.add_argument("--token", default=os.environ.get(TOKEN_ENV),
+                    help=f"require this bearer token over HTTP (default: ${TOKEN_ENV})")
+    ap.add_argument("--allow-writes", action="store_true",
+                    help="over HTTP, also offer the tools that save templates and write exports on this machine")
+    ap.add_argument("--read-only", action="store_true", help="offer only the read tools (also on stdio)")
+    with contextlib.redirect_stdout(sys.stderr):  # --help and errors must not hit the MCP channel
+        return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    if args.read_only or (args.http and not args.allow_writes):
+        read_only()
+    if not args.http:
+        mcp.run()
+        return
+    import uvicorn
+
+    if args.host not in ("127.0.0.1", "localhost", "::1") and not args.token:
+        print(f"warning: serving on {args.host} without a token; anyone who can reach port {args.port} "
+              f"can use it (set --token or ${TOKEN_ENV})", file=sys.stderr)
+    print(f"SpellDirector MCP on http://{args.host}:{args.port}/mcp"
+          + (" (read-only)" if args.read_only or not args.allow_writes else ""), file=sys.stderr)
+    uvicorn.run(http_app(args.host, args.token), host=args.host, port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":
