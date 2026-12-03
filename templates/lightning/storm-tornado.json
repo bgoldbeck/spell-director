@@ -68,11 +68,11 @@
     }
   },
   "palette": {
-    "core": "#E8F1FF",
-    "primary": "#7C8A9C",
-    "secondary": "#8A7A62",
-    "accent": "#7FB6FF",
-    "shadow": "#2F333B"
+    "core": "#E9ECEF",
+    "primary": "#8D949B",
+    "secondary": "#6E5C48",
+    "accent": "#BFD4FF",
+    "shadow": "#2B2E32"
   },
   "beats": [
     {
@@ -165,7 +165,12 @@
           "pattern": "fbm",
           "edge_width": 0.2
         },
-        "lighting": "lit"
+        "lighting": "lit",
+        "styles": {
+          "realistic": {
+            "look": "Torn turf and bare soil along the path, grass laid flat in a curving swirl."
+          }
+        }
       }
     },
     {
@@ -181,14 +186,14 @@
       "color": "secondary",
       "z": 3,
       "params": {
-        "count": 16,
+        "count": 26,
         "rise_speed": 18,
         "size_px": {
-          "min": 36,
-          "max": 44
+          "min": 60,
+          "max": 90
         },
         "lifetime_ms": 1500,
-        "opacity": 0.5
+        "opacity": 0.75
       },
       "shader": {
         "material": "dusty",
@@ -208,7 +213,13 @@
           "pattern": "fbm",
           "edge_width": 0.3
         },
-        "lighting": "lit"
+        "lighting": "lit",
+        "styles": {
+          "realistic": {
+            "look": "A churning debris cloud of brown soil and grey dust, 3-4 times wider than the funnel foot, rolling outward and upward in heavy, lit billows that hide the funnel's foot.",
+            "lighting": "six_way"
+          }
+        }
       }
     },
     {
@@ -361,7 +372,53 @@
         },
         "lighting": "lit",
         "volumetric": true,
-        "notes": "Build as a tapered, open cylinder mesh whose rings follow a snaking spine (bone chain or vertex offset by height). Scroll the streak noise around and up (UV.x + UV.y * twist - time * spin). Alpha = noise * fresnel so the edges read dense. Dissolve the streaks out from the top as it ropes out."
+        "notes": "Build as a tapered, open cylinder mesh whose rings follow a snaking spine (bone chain or vertex offset by height). Scroll the streak noise around and up (UV.x + UV.y * twist - time * spin). Alpha = noise * fresnel so the edges read dense. Dissolve the streaks out from the top as it ropes out.",
+        "styles": {
+          "realistic": {
+            "look": "A photographic condensation funnel: grey-white vapour with soft, lumpy, cauliflower-like folds and ragged torn edges, self-shadowed on the side away from the sun, thinning to a translucent veil near the ground where the debris cloud swallows it. No streak pattern, no hard rim.",
+            "material": "smoky",
+            "lighting": "six_way"
+          }
+        }
+      }
+    },
+    {
+      "id": "wall-cloud",
+      "type": "smoke",
+      "beats": [
+        "form",
+        "march",
+        "rope-out"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 7,
+      "params": {
+        "count": 12,
+        "rise_speed": 2,
+        "size_px": {
+          "min": 110,
+          "max": 150
+        },
+        "lifetime_ms": 3000,
+        "opacity": 0.7
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A low, dark storm cloud lid over the funnel, rotating slowly with it.",
+        "technique": "particles",
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "lighting": "six_way",
+        "styles": {
+          "realistic": {
+            "look": "A low, dark, slowly rotating wall cloud: heavy grey-blue cumulus underside, lumpy and lit from above, the funnel hanging out of its centre."
+          }
+        },
+        "notes": "Big camera-facing cloud cards around the top of the funnel, slowly orbiting; photographic storm-cloud image sheet."
       }
     },
     {
@@ -424,7 +481,12 @@
         "look": "Clods of dirt, grit and pebbles caught in the wind, tumbling as they orbit and climb.",
         "technique": "particles",
         "lighting": "lit",
-        "notes": "Mesh or flipbook particles with random rotation and tumble; orbit the funnel's axis (VFX Graph: Conform to Sphere / custom orbit velocity; Godot: orbit_velocity + radial accel), released with tangential velocity when it ropes out."
+        "notes": "Mesh or flipbook particles with random rotation and tumble; orbit the funnel's axis (VFX Graph: Conform to Sphere / custom orbit velocity; Godot: orbit_velocity + radial accel), released with tangential velocity when it ropes out.",
+        "styles": {
+          "realistic": {
+            "look": "Real debris with mass: splintered boards, roof shingles, branches with leaves, clods and stones, tumbling end over end as they orbit and climb, thrown out on tangents."
+          }
+        }
       }
     },
     {
@@ -460,7 +522,12 @@
         "look": "Leaves whirled up by the wind, fluttering edge-on and flat again as they spin around the funnel.",
         "technique": "particles",
         "lighting": "lit",
-        "notes": "Flat quads with a leaf texture, random spin on two axes so they flash edge-on; flutter, then drift down slowly when released."
+        "notes": "Flat quads with a leaf texture, random spin on two axes so they flash edge-on; flutter, then drift down slowly when released.",
+        "styles": {
+          "realistic": {
+            "look": "Leaves and grass shreds fluttering in the debris cloud."
+          }
+        }
       }
     },
     {
@@ -489,7 +556,12 @@
         },
         "distortion": 0.2,
         "lighting": "lit",
-        "notes": "Repeat every ~0.6 s while it marches. In Unity: particles spawned on a ring at the pull radius with orbital + radial-in velocity, stretched billboards."
+        "notes": "Repeat every ~0.6 s while it marches. In Unity: particles spawned on a ring at the pull radius with orbital + radial-in velocity, stretched billboards.",
+        "styles": {
+          "realistic": {
+            "look": "Low, fast dust skimming along the ground into the debris cloud, flattening the grass: inflow you can see, not drawn lines."
+          }
+        }
       }
     },
     {
@@ -528,7 +600,12 @@
           "falloff": "exponential",
           "core_ratio": 0.3
         },
-        "lighting": "emits_light"
+        "lighting": "emits_light",
+        "styles": {
+          "realistic": {
+            "look": "Brief, bright flashes lighting the wall cloud from inside, and now and then a thin branching bolt to the ground near the funnel."
+          }
+        }
       }
     },
     {
@@ -598,7 +675,12 @@
         "material": "dusty",
         "look": "A spray of grit thrown out sideways where the funnel bites into the ground.",
         "technique": "particles",
-        "lighting": "lit"
+        "lighting": "lit",
+        "styles": {
+          "realistic": {
+            "look": "A burst of soil and grit as the funnel touches down."
+          }
+        }
       }
     },
     {
@@ -639,7 +721,12 @@
           "pattern": "fbm",
           "edge_width": 0.35
         },
-        "lighting": "lit"
+        "lighting": "lit",
+        "styles": {
+          "realistic": {
+            "look": "A wide, low, slowly settling brown haze where the funnel ropes out."
+          }
+        }
       }
     },
     {
@@ -717,5 +804,12 @@
     "seeded": true,
     "notes": "Height, top width, sway, streak pattern, debris and crackle shapes vary per cast. The 0.6 s gather, the snap-up at 0.6 s, the straight path and the 1 s zap rhythm stay fixed so players can read and dodge it."
   },
-  "director_notes": "Sparkfall Sorcery (Storm) Tornado, built from the wind-tornado template and pushed toward storm sorcery. Gameplay it must read: (1) it TRAVELS in a straight line (no seeking), so the path is dodgeable; in game about 2.5 m/s for 6 s (1 unit is about one character height); (2) it PULLS: ground-level pull streaks flow inward to its foot the whole time it marches; (3) it HURTS as lightning once a second: blue-white crackle in the wall flares with each zap and the storm light flickers; (4) it THROWS loose objects: debris and leaves orbit and climb, and are flung outward on rope-out. Palette moved from dusty green to slate storm grey with a cold blue accent so it reads as Storm/Lightning, not Druid wind. Sound: low wind at gather, whoosh plus a crack at snap-up, steady roar while marching with a zap per pulse, low wind as it dies."
+  "director_notes": "Sparkfall Sorcery (Storm) Tornado, built from the wind-tornado template and pushed toward storm sorcery. Gameplay it must read: (1) it TRAVELS in a straight line (no seeking), so the path is dodgeable; in game about 2.5 m/s for 6 s (1 unit is about one character height); (2) it PULLS: ground-level pull streaks flow inward to its foot the whole time it marches; (3) it HURTS as lightning once a second: blue-white crackle in the wall flares with each zap and the storm light flickers; (4) it THROWS loose objects: debris and leaves orbit and climb, and are flung outward on rope-out. Palette moved from dusty green to slate storm grey with a cold blue accent so it reads as Storm/Lightning, not Druid wind. Sound: low wind at gather, whoosh plus a crack at snap-up, steady roar while marching with a zap per pulse, low wind as it dies. Revised 2026-12-03 for Lisa: realistic, not stylized. The read now comes from three photographic masses (wall cloud, condensation funnel, debris cloud) and real tumbling debris; lightning lives in the cloud above as flashes. Every texture is a painted image sheet (Codex), every mesh a Blender model.",
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.8,
+    "bloom": 0.5,
+    "notes": "Photographic storm-chaser realism, not stylized: a grey-white condensation funnel with a rough, lumpy, ragged silhouette and soft self-shadowed folds, wrapped at the ground in a churning brown debris cloud many times wider than the funnel foot, under a low, dark, slowly rotating wall cloud. Lightning only as brief flashes inside the cloud above and an occasional bolt, never cartoon crackle. Real debris (boards, shingles, branches, clods) tumbling with real mass. All textures painted as photographic image sheets, never drawn by code; meshes modelled in Blender."
+  }
 }

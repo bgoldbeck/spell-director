@@ -8,7 +8,7 @@ To release, see [docs/releasing.md](docs/releasing.md).
 
 ### Added
 
-- **Storm Tornado** (`lightning-storm-tornado`): a Sparkfall Sorcery storm funnel that marches in a straight line, pulls enemies in with ground streaks, crackles blue-white inside its wall with a zap every second, and flings its debris when it ropes out.
+- **Storm Tornado** (`lightning-storm-tornado`): a Sparkfall Sorcery storm funnel that marches in a straight line, pulls enemies in with ground streaks, crackles blue-white inside its wall with a zap every second, and flings its debris when it ropes out. Directed for the realistic style: a low rotating wall cloud, a lumpy grey condensation funnel, a wide brown debris cloud at its foot, real tumbling debris and lightning flashing inside the cloud.
 
 ### Changed
 
