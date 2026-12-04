@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-bone-tempest",
   "name": "Bone Tempest",
-  "description": "The necromancer raises a hand and an icy cyan sigil opens under the enemies; a whirlwind of ghostly wind tears up out of it, full of tumbling bones and wailing spirit wisps, grinding everything inside, then flings the bones out across the field and collapses.",
+  "description": "A Sparkfall Necromancy spell. The necromancer points and a frost-rimed death sigil opens on the ground at the chosen spot; a squat, wide whirlwind of freezing grave-wind tears up out of it, dragging old bones, skulls and grave dust round and round, with pale spirit wisps wailing through it. It stays where it was cast, grinds whoever stands inside with necrotic damage once a second and drags them a little toward its heart, then breaks and flings its bones out across the field.",
   "element": "shadow",
   "line": "Necromancer",
   "archetype": "aura",
@@ -17,15 +17,18 @@
     "duration": "channeled"
   },
   "tags": [
-    "necromancer",
-    "bones",
-    "spirits",
-    "vortex",
-    "whirlwind",
-    "death",
-    "cold",
     "area",
-    "channel"
+    "bones",
+    "channel",
+    "cold",
+    "death",
+    "necromancer",
+    "pull",
+    "sparkfall",
+    "spirits",
+    "stationary",
+    "vortex",
+    "whirlwind"
   ],
   "source": {
     "kind": "director_text",
@@ -64,11 +67,11 @@
     }
   },
   "palette": {
-    "core": "#EAFBFF",
-    "primary": "#7FE3FF",
-    "secondary": "#2B8CB0",
-    "accent": "#C7F6FF",
-    "shadow": "#0E2230"
+    "core": "#E4EEF0",
+    "primary": "#9FD6E2",
+    "secondary": "#4E7F8E",
+    "accent": "#D8C9A8",
+    "shadow": "#141C22"
   },
   "beats": [
     {
@@ -146,7 +149,7 @@
       },
       "shader": {
         "material": "icy",
-        "look": "Grave-frost creeping out across the ground from the sigil.",
+        "look": "Real hoarfrost: feathery white rime crystals and frozen grave dirt creeping out from the sigil, glinting where the storm light hits.",
         "technique": "decal",
         "noise": {
           "type": "voronoi",
@@ -183,7 +186,7 @@
       },
       "shader": {
         "material": "arcane",
-        "look": "An icy cyan death sigil with skull and bone glyphs, turning against the storm.",
+        "look": "A death sigil etched into the frozen ground as cracked glowing lines of cold light (skull, ribs and binding runes), like light leaking out of cracks in ice, not a flat cartoon circle.",
         "technique": "decal",
         "noise": {
           "type": "voronoi",
@@ -223,7 +226,7 @@
       },
       "shader": {
         "material": "icy",
-        "look": "Spiral grooves of frost scoured by the wind.",
+        "look": "Spiral grooves the wind scours through the rime, showing dark frozen earth beneath.",
         "technique": "decal",
         "noise": {
           "type": "streaks",
@@ -247,7 +250,7 @@
         "scatter"
       ],
       "anchor": "target",
-      "blend": "add",
+      "blend": "alpha",
       "color": "gradient_core_to_primary",
       "z": 6,
       "keyframes": [
@@ -302,7 +305,7 @@
       },
       "shader": {
         "material": "ethereal",
-        "look": "A broad funnel of ghostly cyan wind, streaky and translucent, glowing at its edges.",
+        "look": "A squat, wide whirl of freezing grave-wind made visible by what it carries: translucent sheets of fine ice crystals and pale grave dust with soft self-shadowed folds, streaked along the spin, faintly lit cyan from inside. Thin and see-through, never a solid cone.",
         "technique": "mesh",
         "noise": {
           "type": "streaks",
@@ -353,7 +356,7 @@
       },
       "shader": {
         "material": "organic",
-        "look": "Old pale bones tumbling end over end in the wind, rimmed with cold light.",
+        "look": "Real old bones (femurs, ribs, vertebrae, jaws, finger bones), yellowed ivory with dirt in the cracks, tumbling end over end with real weight, rimmed with cold light.",
         "technique": "mesh",
         "lighting": "lit"
       }
@@ -382,7 +385,7 @@
       },
       "shader": {
         "material": "organic",
-        "look": "A few big bones and skulls circling higher in the storm.",
+        "look": "A few cracked human skulls and pelvis bones circling higher and slower in the storm, heavier than the small bones.",
         "technique": "mesh",
         "lighting": "lit"
       }
@@ -408,7 +411,7 @@
       },
       "shader": {
         "material": "ethereal",
-        "look": "Wailing spirit wisps streaking around the funnel, leaving long pale tails.",
+        "look": "Pale spirit wisps: torn veils of glowing mist with the faint hollow suggestion of a face, streaking around the funnel and leaving long smoky tails.",
         "technique": "ribbon",
         "noise": {
           "type": "perlin",
@@ -436,7 +439,7 @@
         "scatter"
       ],
       "attach_to": "tempest",
-      "blend": "add",
+      "blend": "alpha",
       "color": "secondary",
       "z": 5,
       "params": {
@@ -451,7 +454,7 @@
       },
       "shader": {
         "material": "smoky",
-        "look": "Cold cyan grave-mist swirling around the funnel's foot.",
+        "look": "Low cold grave-mist and frozen dust rolling and swirling around the storm's foot, dense and photographic.",
         "technique": "flipbook",
         "noise": {
           "type": "fbm",
@@ -666,5 +669,12 @@
     "seeded": true,
     "notes": "The bones' orbits and tumbling, the spirits, the funnel's streaks and sway, and the frost and sigil textures change per cast. The storm's timing stays fixed."
   },
-  "director_notes": "From Lisa's spells01 image, Necromancer - Bone Tempest: 'the dead rise, death takes all'. Built on the tornado's vortex, but squat and wide (a tempest over an area, not a travelling twister) and additive, so it reads as ghost-light, not dust. Bones use the new sparks look: bone, attached to the vortex so they climb and orbit and are flung out at the scatter beat. Spirit wisps are long-streaked embers orbiting faster. Element shadow (death magic) in the spells01 icy cyan palette."
+  "director_notes": "From Lisa's spells01 image, Necromancer - Bone Tempest: 'the dead rise, death takes all'. Built on the tornado's vortex, but squat and wide (a tempest over an area, not a travelling twister) and additive, so it reads as ghost-light, not dust. Bones use the new sparks look: bone, attached to the vortex so they climb and orbit and are flung out at the scatter beat. Spirit wisps are long-streaked embers orbiting faster. Element shadow (death magic) in the spells01 icy cyan palette. Revised 2026-12-04 for Sparkfall (Lisa): realistic, not stylized, like the Tornado. Gameplay it must read: (1) it is PLACED at the chosen spot (ground target, up to 20 m) and does not travel; (2) its footprint is the sigil, radius 4 m in game, so the frost and sigil edge show who is inside; (3) it HURTS once a second (Necromancy, necrotic) and each pulse shows as a gust: bones speed up and a crack of bone sounds; (4) it DRAGS enemies gently toward its heart; (5) it lasts 6 s in game (the template's tempest beat loops) then scatters its bones. Every texture is a painted image sheet (Codex) and every mesh (bones, skulls, funnel shells) a Blender model.",
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.6,
+    "bloom": 0.45,
+    "notes": "Photographic dark-fantasy realism: real yellowed bones and skulls with weight and dirt, real hoarfrost on frozen earth, grave dust and ice crystals carried by the wind. The only magic glow is a cold pale cyan from the sigil cracks, the spirit wisps and inside the storm. No cartoon outlines, no flat colour shapes. Textures are painted image sheets, never drawn by code; meshes are modelled in Blender."
+  }
 }
