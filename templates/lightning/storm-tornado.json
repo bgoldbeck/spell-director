@@ -91,18 +91,18 @@
       "id": "form",
       "phase": "release",
       "start_ms": 600,
-      "end_ms": 1000,
+      "end_ms": 1600,
       "intensity": {
         "shape": "spike",
         "from": 1.0,
         "to": 0.85
       },
-      "intent": "The funnel snaps up to full height with a whoosh and a crack of lightning inside it; a gust ring kicks out at its foot."
+      "intent": "Condensation descends from the wall cloud: a ragged, translucent tip lowers toward the debris whirl already spinning on the ground, and the funnel fills in solid as they meet, with a deep whoosh."
     },
     {
       "id": "march",
       "phase": "travel",
-      "start_ms": 950,
+      "start_ms": 1550,
       "end_ms": 4300,
       "intensity": {
         "shape": "flicker",
@@ -377,7 +377,8 @@
           "realistic": {
             "look": "A photographic condensation funnel: grey-white vapour with soft, lumpy, cauliflower-like folds and ragged torn edges, self-shadowed on the side away from the sun, thinning to a translucent veil near the ground where the debris cloud swallows it. No streak pattern, no hard rim.",
             "material": "smoky",
-            "lighting": "six_way"
+            "lighting": "six_way",
+            "notes": "Touch-down: the funnel does not stretch or grow as a solid shape. Condensation descends: the vapour becomes visible from the cloud base downward with a ragged, wispy, translucent tip, while the debris cloud is already spinning on the ground underneath; the last metres fill in as the two meet. Ease in, about 1.5 s."
           }
         }
       }
@@ -395,14 +396,14 @@
       "color": "shadow",
       "z": 7,
       "params": {
-        "count": 12,
+        "count": 34,
         "rise_speed": 2,
         "size_px": {
-          "min": 110,
-          "max": 150
+          "min": 55,
+          "max": 85
         },
-        "lifetime_ms": 3000,
-        "opacity": 0.7
+        "lifetime_ms": 4000,
+        "opacity": 0.6
       },
       "shader": {
         "material": "smoky",
@@ -415,10 +416,10 @@
         "lighting": "six_way",
         "styles": {
           "realistic": {
-            "look": "A low, dark, slowly rotating wall cloud: heavy grey-blue cumulus underside, lumpy and lit from above, the funnel hanging out of its centre."
+            "look": "A low, slowly rotating wall cloud built from many small, soft, lit cumulus fragments over one continuous lumpy cloud base: no single puff reads as a block, the underside is one soft surface, and the edges fray into wisps."
           }
         },
-        "notes": "Big camera-facing cloud cards around the top of the funnel, slowly orbiting; photographic storm-cloud image sheet."
+        "notes": "Many small camera-facing cloud cards (16 variants) orbiting slowly, over a Blender cloud-base mesh shaded with the same cloud lighting as the funnel. Card size about a third of the funnel height, not more."
       }
     },
     {
@@ -804,7 +805,7 @@
     "seeded": true,
     "notes": "Height, top width, sway, streak pattern, debris and crackle shapes vary per cast. The 0.6 s gather, the snap-up at 0.6 s, the straight path and the 1 s zap rhythm stay fixed so players can read and dodge it."
   },
-  "director_notes": "Sparkfall Sorcery (Storm) Tornado, built from the wind-tornado template and pushed toward storm sorcery. Gameplay it must read: (1) it TRAVELS in a straight line (no seeking), so the path is dodgeable; in game about 2.5 m/s for 6 s (1 unit is about one character height); (2) it PULLS: ground-level pull streaks flow inward to its foot the whole time it marches; (3) it HURTS as lightning once a second: blue-white crackle in the wall flares with each zap and the storm light flickers; (4) it THROWS loose objects: debris and leaves orbit and climb, and are flung outward on rope-out. Palette moved from dusty green to slate storm grey with a cold blue accent so it reads as Storm/Lightning, not Druid wind. Sound: low wind at gather, whoosh plus a crack at snap-up, steady roar while marching with a zap per pulse, low wind as it dies. Revised 2026-12-03 for Lisa: realistic, not stylized. The read now comes from three photographic masses (wall cloud, condensation funnel, debris cloud) and real tumbling debris; lightning lives in the cloud above as flashes. Every texture is a painted image sheet (Codex), every mesh a Blender model.",
+  "director_notes": "Sparkfall Sorcery (Storm) Tornado, built from the wind-tornado template and pushed toward storm sorcery. Gameplay it must read: (1) it TRAVELS in a straight line (no seeking), so the path is dodgeable; in game about 2.5 m/s for 6 s (1 unit is about one character height); (2) it PULLS: ground-level pull streaks flow inward to its foot the whole time it marches; (3) it HURTS as lightning once a second: blue-white crackle in the wall flares with each zap and the storm light flickers; (4) it THROWS loose objects: debris and leaves orbit and climb, and are flung outward on rope-out. Palette moved from dusty green to slate storm grey with a cold blue accent so it reads as Storm/Lightning, not Druid wind. Sound: low wind at gather, whoosh plus a crack at snap-up, steady roar while marching with a zap per pulse, low wind as it dies. Revised 2026-12-03 for Lisa: realistic, not stylized. The read now comes from three photographic masses (wall cloud, condensation funnel, debris cloud) and real tumbling debris; lightning lives in the cloud above as flashes. Every texture is a painted image sheet (Codex), every mesh a Blender model. Revised 2026-12-04 (Lisa): wall cloud read too large and blocky, so it is many small lit cumulus fragments over a continuous cloud-base mesh; touch-down is condensation lowering with a wispy tip into an already-spinning debris whirl, not a solid funnel growing.",
   "style": {
     "preset": "realistic",
     "depth": 0.5,
