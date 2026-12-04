@@ -1,0 +1,720 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "lightning-storm-totem",
+  "name": "Storm Totem (Thunderwood fetish)",
+  "description": "A shaman drives a knee-high stake of lightning-struck wood into the ground. Its burn scar wakes with a blue-white glow and static arcs crackle between the two split prongs at its top. Every few seconds the carved bullroarer on its cord whirs up, the arc between the prongs swells, static gathers under one enemy, and a bolt leaps from the split onto them with a thunder crack. When the totem ends the scar gutters out with a last spark and the stake sinks back into the ground.",
+  "element": "lightning",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "sustained"
+  },
+  "tags": [
+    "totem",
+    "shaman",
+    "storm",
+    "fetish",
+    "voodoo",
+    "placed",
+    "sparkfall-totemism"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Storm Totem (Elemental Magic wiki, Shaman row): while it stands, lightning strikes random enemies near it every few seconds. Look picked by Lisa 2026-12-02: Thunderwood fetish in the Set B voodoo-fetish style: split scorched lightning-struck stake, glowing burn scar, hide wrap, storm feathers, copper bells and teeth, a carved bullroarer that spins as charge builds, lightning arcing between the split prongs."
+  },
+  "timing": {
+    "duration_ms": 4400,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 600,
+      "end_ms": 3600
+    }
+  },
+  "space": {
+    "origin": "point",
+    "destination": "target",
+    "travel": "instant",
+    "scale": {
+      "min": 3.5,
+      "max": 4.5
+    },
+    "footprint": {
+      "shape": "circle",
+      "radius": 8,
+      "distribution": "random"
+    },
+    "caster_gestures": [
+      {
+        "kind": "ground_press",
+        "at_ms": 0,
+        "duration_ms": 300,
+        "hold_ms": 100
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "The stake stands knee-high; the bolt leaves the split prongs and arcs to the victim, so every hit traces back to the fetish.",
+      "side": "Checks the bolt has depth and bows up and over between prongs and target instead of a flat straight line.",
+      "top": "From above the strike reads as a bright line from the totem to the victim plus static and a shock ring at the victim.",
+      "three_quarter": "Hero view. Scar glow, prong arc, the bullroarer whirring, then the bolt leaping across and the hit."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#9ADFFF",
+    "secondary": "#4A5CFF",
+    "accent": "#C8733A",
+    "shadow": "#1C1A22"
+  },
+  "beats": [
+    {
+      "id": "plant",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 600,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 0.6
+      },
+      "intent": "The stake rises out of the ground, the burn scar wakes from the bottom up and a first arc snaps between the prongs."
+    },
+    {
+      "id": "brood",
+      "phase": "travel",
+      "start_ms": 600,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4
+      },
+      "intent": "Idle for the whole loop: scar glows and breathes, thin arcs flicker between the prongs, the bullroarer turns lazily, bells tinkle in the breeze. Charge and strike play on top once per cycle."
+    },
+    {
+      "id": "charge",
+      "phase": "anticipation",
+      "start_ms": 2700,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 0.9
+      },
+      "intent": "The tell. The bullroarer whirs up to a howl, the prong arc thickens and brightens, the scar flares and static crawls on the ground under the chosen enemy."
+    },
+    {
+      "id": "strike",
+      "phase": "release",
+      "start_ms": 3200,
+      "end_ms": 3270,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.7
+      },
+      "intent": "A bolt leaps from the split onto the target, bowing up over the gap. Brightest frame held two frames. This is the server hit frame."
+    },
+    {
+      "id": "restrike",
+      "phase": "impact",
+      "start_ms": 3270,
+      "end_ms": 3460,
+      "intensity": {
+        "shape": "flicker",
+        "from": 0.4,
+        "to": 1.0,
+        "flicker_hz": 14
+      },
+      "intent": "Two quick restrikes down the same path, sparks, shock ring and thunder."
+    },
+    {
+      "id": "settle",
+      "phase": "dissipation",
+      "start_ms": 3460,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.4
+      },
+      "intent": "Bullroarer winds down, the prong arc thins back to idle."
+    },
+    {
+      "id": "sink",
+      "phase": "dissipation",
+      "start_ms": 3600,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The scar gutters out from the top down, one last spark jumps the prongs and the stake sinks into the ground."
+    }
+  ],
+  "layers": [
+    {
+      "id": "scar-glow",
+      "type": "glow",
+      "beats": [
+        "plant",
+        "brood",
+        "sink"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "radius_px": 16,
+        "softness": 0.7,
+        "pulse_hz": 0.5,
+        "height_px": 30
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "The burn scar down the grain of the stake glows blue-white from inside, breathing slowly and flaring before each strike.",
+        "technique": "procedural",
+        "noise": {
+          "type": "ridged",
+          "scale": 6,
+          "speed": 0.6,
+          "contrast": 0.7
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "hard",
+          "core_ratio": 0.4
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "prong-arc",
+      "type": "crackle",
+      "beats": [
+        "plant",
+        "brood",
+        "sink"
+      ],
+      "anchor": "point",
+      "plane": "volume",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "count": {
+          "min": 1,
+          "max": 2
+        },
+        "length_px": 14,
+        "jaggedness": 0.85,
+        "regen_ms": 60,
+        "radius_px": 10,
+        "height_px": 62
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Thin jumping arcs bridging the two split prongs at the top of the stake.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "ridged",
+          "scale": 10,
+          "speed": 8,
+          "contrast": 0.9
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "hard",
+          "core_ratio": 0.4
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "charge-arc",
+      "type": "crackle",
+      "beats": [
+        "charge"
+      ],
+      "anchor": "point",
+      "plane": "volume",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "count": {
+          "min": 3,
+          "max": 5
+        },
+        "length_px": 18,
+        "jaggedness": 0.8,
+        "regen_ms": 40,
+        "radius_px": 14,
+        "height_px": 62
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "The prong arc thickens into a white-hot knot of crackling arcs as the charge builds.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "ridged",
+          "scale": 10,
+          "speed": 10,
+          "contrast": 0.9
+        },
+        "emissive": {
+          "hdr": 6,
+          "falloff": "hard",
+          "core_ratio": 0.5
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "target-static",
+      "type": "crackle",
+      "beats": [
+        "charge"
+      ],
+      "anchor": "target",
+      "plane": "volume",
+      "color": "primary",
+      "z": 2,
+      "params": {
+        "count": {
+          "min": 3,
+          "max": 6
+        },
+        "length_px": {
+          "min": 10,
+          "max": 22
+        },
+        "jaggedness": 0.8,
+        "regen_ms": 50,
+        "radius_px": 40
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Static crawling over the ground under the victim: the warning that a bolt is coming.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "ridged",
+          "scale": 10,
+          "speed": 8,
+          "contrast": 0.9
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "hard",
+          "core_ratio": 0.4
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "main-bolt",
+      "type": "bolt",
+      "beats": [
+        "strike",
+        "restrike"
+      ],
+      "anchor": "point",
+      "plane": "volume",
+      "color": "gradient_core_to_primary",
+      "z": 10,
+      "params": {
+        "segments": {
+          "min": 12,
+          "max": 16
+        },
+        "jaggedness": {
+          "min": 0.55,
+          "max": 0.75
+        },
+        "width_px": {
+          "min": 5,
+          "max": 7
+        },
+        "taper": 0.6,
+        "branch_chance": {
+          "min": 0.15,
+          "max": 0.25
+        },
+        "branch_depth": 1,
+        "branch_length_ratio": 0.35,
+        "regen_ms": 0,
+        "leader_ms": 40,
+        "restrikes": 2,
+        "restrike_gap_ms": 60,
+        "afterimage_ms": 220,
+        "glow_px": 18
+      },
+      "keyframes": [
+        {
+          "t_ms": 3460,
+          "param": "width_px",
+          "value": 2,
+          "ease": "ease_out"
+        }
+      ],
+      "shader": {
+        "material": "ionized",
+        "look": "White-hot core with blue creases racing down it, leaping from the split prongs and bowing up over the gap to the victim.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "ridged",
+          "scale": 6,
+          "speed": 4,
+          "contrast": 0.8
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 8
+        },
+        "emissive": {
+          "hdr": 6,
+          "falloff": "exponential",
+          "core_ratio": 0.3
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bolt-glow",
+      "type": "glow",
+      "beats": [
+        "strike",
+        "restrike"
+      ],
+      "attach_to": "main-bolt",
+      "plane": "billboard",
+      "color": "secondary",
+      "z": 8,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold blue haze hugging the bolt.",
+        "technique": "procedural",
+        "noise": {
+          "type": "simplex",
+          "scale": 1.5,
+          "speed": 0.6,
+          "contrast": 0.2
+        },
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "gaussian",
+          "core_ratio": 0.1
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "impact-sparks",
+      "type": "sparks",
+      "beats": [
+        "restrike"
+      ],
+      "anchor": "target",
+      "plane": "volume",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "count": {
+          "min": 16,
+          "max": 24
+        },
+        "speed": 400,
+        "speed_spread": 0.5,
+        "gravity": 900,
+        "lifetime_ms": {
+          "min": 250,
+          "max": 450
+        },
+        "size_px": 3,
+        "spread_deg": 160,
+        "drag": 0.15
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "White-blue streaks spraying out of the hit.",
+        "technique": "particles",
+        "flow": {
+          "direction": "outward",
+          "speed": 4
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "hard",
+          "core_ratio": 0.6
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "impact-ring",
+      "type": "ring",
+      "beats": [
+        "restrike"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 4,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 80,
+        "thickness_px": 6,
+        "softness": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Pale shockwave rolling out along the ground.",
+        "technique": "procedural",
+        "noise": {
+          "type": "simplex",
+          "scale": 4,
+          "speed": 1,
+          "contrast": 0.3
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft",
+          "core_ratio": 0.2
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "scorch",
+      "type": "decal",
+      "beats": [
+        "restrike",
+        "settle"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "shadow",
+      "z": 1,
+      "params": {
+        "shape": "scorch",
+        "radius_px": {
+          "min": 55,
+          "max": 65
+        },
+        "opacity": 0.85,
+        "fade_in_ms": 40,
+        "grow_ms": 90,
+        "start_scale": 0.7,
+        "lifetime_ms": 1400,
+        "fade_ms": 800,
+        "detail": 0.6
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "Charred cracked mark left by each strike.",
+        "technique": "decal",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0,
+          "contrast": 0.6
+        },
+        "dissolve": {
+          "pattern": "fbm",
+          "edge_width": 0.15,
+          "edge_color": "secondary"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "impact-light",
+      "type": "light",
+      "beats": [
+        "strike",
+        "restrike"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 6,
+        "energy": 3.0
+      },
+      "shader": {
+        "technique": "light",
+        "look": "Hard blue-white pop at the hit that flickers out.",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "scar-light",
+      "type": "light",
+      "beats": [
+        "brood"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 0.6,
+        "height_px": 50
+      },
+      "shader": {
+        "technique": "light",
+        "look": "A soft cold glow from the scar and prongs that flickers with the arcs.",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "strike"
+      ],
+      "params": {
+        "amplitude_px": {
+          "min": 3,
+          "max": 5
+        },
+        "frequency_hz": 28,
+        "decay": 0.8
+      }
+    },
+    {
+      "id": "plant-thud",
+      "type": "sound_cue",
+      "beats": [
+        "plant"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.5,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "plant-zap",
+      "type": "sound_cue",
+      "beats": [
+        "plant"
+      ],
+      "params": {
+        "cue": "zap",
+        "gain": 0.4,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "brood-buzz",
+      "type": "sound_cue",
+      "beats": [
+        "brood"
+      ],
+      "params": {
+        "cue": "buzz",
+        "gain": 0.15,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "bells",
+      "type": "sound_cue",
+      "beats": [
+        "brood"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.15,
+        "pitch": 1.3
+      }
+    },
+    {
+      "id": "bullroarer",
+      "type": "sound_cue",
+      "beats": [
+        "charge"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.6,
+        "pitch": {
+          "min": 0.8,
+          "max": 1.4
+        }
+      }
+    },
+    {
+      "id": "charge-crackle",
+      "type": "sound_cue",
+      "beats": [
+        "charge"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.5
+      }
+    },
+    {
+      "id": "crack-sound",
+      "type": "sound_cue",
+      "beats": [
+        "strike"
+      ],
+      "params": {
+        "cue": "crack",
+        "pitch": {
+          "min": 0.92,
+          "max": 1.08
+        }
+      }
+    },
+    {
+      "id": "boom-sound",
+      "type": "sound_cue",
+      "beats": [
+        "restrike"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.8,
+        "pitch": {
+          "min": 0.85,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "id": "sink-fizzle",
+      "type": "sound_cue",
+      "beats": [
+        "sink"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.4,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Bolt path, branches and the cloud lumps change per strike. Strike timing is fixed so the bolt lands on the server hit."
+  },
+  "director_notes": "The totem is the source: bolts leap from the split prongs, so players trace every hit back to the fetish. The 500 ms charge beat (bullroarer whirring up, the prong arc swelling, static under the victim) is the counterplay window; a target that runs well clear dodges. Idle must stay quiet (thin arcs, low buzz) so a field of totems is not noisy. The loop_range is one 3 s strike cycle; in game the server pulse drives it. Unity: stake = Blender mesh with an emissive scar mask; bullroarer = separate spinning child; arcs and bolt = LineRenderer ribbons with an additive HDR shader."
+}
