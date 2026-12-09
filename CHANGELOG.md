@@ -8,6 +8,7 @@ To release, see [docs/releasing.md](docs/releasing.md).
 
 ### Added
 
+- **Ember Field** (`fire-ember-field`): a Sparkfall Sorcery field of burning ground, directed for the realistic style. The ground splits into glowing cracks, catches with a whump, burns for six seconds with low licking flames, live coals, sparks and thin smoke, flares once a second as it deals damage, then cools from orange to black char. A ragged burning rim shows its edge.
 - **Storm Tornado** (`lightning-storm-tornado`): a Sparkfall Sorcery storm funnel that marches in a straight line, pulls enemies in with ground streaks, crackles blue-white inside its wall with a zap every second, and flings its debris when it ropes out. Directed for the realistic style: a low rotating wall cloud, a lumpy grey condensation funnel, a wide brown debris cloud at its foot, real tumbling debris and lightning flashing inside the cloud.
 
 ### Changed
