@@ -1,0 +1,615 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-discordant-note",
+  "name": "Discordant Note",
+  "description": "A Sparkfall Bard strike. The bard wrenches one sour, jarring chord from the lute: a crooked violet ripple tears off the strings and races to the enemy as a tunnel of broken rings, then bursts on them in a crack of splintering notes and a dark shudder of sound.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "bard",
+    "damage",
+    "discord",
+    "ripple",
+    "single-target",
+    "song",
+    "sonic",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Discordant Note: a single jarring chord that strikes one enemy for 18-26 mind damage, 1 s cast"
+  },
+  "timing": {
+    "duration_ms": 1400,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 2.6,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "thrust",
+        "at_ms": 280,
+        "duration_ms": 180,
+        "hold_ms": 120
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "From behind the bard: a sour violet flash at the lute, then a corridor of warped rings racing away toward the enemy, getting smaller, and a cracked burst of notes on them.",
+      "side": "The best read of the travel: a line of crooked rings strung between lute and enemy like a struck wire, each ring a little out of round, then the burst.",
+      "top": "A thin violet streak of rings from bard to enemy and a jagged ring cracking outward on the ground under the target.",
+      "three_quarter": "Hero view. Lute flash, a tunnel of warped violet rings racing to the target, a burst of shattering black-violet notes and a broken ground ring."
+    }
+  },
+  "palette": {
+    "core": "#F3E2FF",
+    "primary": "#A55CFF",
+    "secondary": "#4A1E7A",
+    "accent": "#FF7AD9",
+    "shadow": "#120A1C"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "pluck",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 300,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "The bard bends a string hard: the lute flickers violet and the air in front of it wobbles."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 280,
+      "end_ms": 360,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "The sour chord snaps off the strings with a violet flash."
+    },
+    {
+      "id": "travel",
+      "phase": "travel",
+      "start_ms": 330,
+      "end_ms": 620,
+      "intensity": {
+        "shape": "flicker",
+        "from": 0.8,
+        "to": 1.0,
+        "flicker_hz": 12
+      },
+      "intent": "A tunnel of warped rings races to the enemy, each one slightly out of shape."
+    },
+    {
+      "id": "impact",
+      "phase": "impact",
+      "start_ms": 600,
+      "end_ms": 860,
+      "intensity": {
+        "shape": "flicker",
+        "from": 1.0,
+        "to": 0.6,
+        "flicker_hz": 14
+      },
+      "intent": "The chord bursts on the enemy: splintered notes, a jagged ring, a dark shudder."
+    },
+    {
+      "id": "ringout",
+      "phase": "dissipation",
+      "start_ms": 820,
+      "end_ms": 1400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "Broken notes fall and fade; a sour hum dies away."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "pluck",
+        "release"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The lute strings flare sour violet as they are bent.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "pluck",
+        "release"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wave-head",
+      "type": "orb",
+      "beats": [
+        "release",
+        "travel"
+      ],
+      "anchor": "caster_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "radius_px": 18,
+        "pulse_hz": 12,
+        "wobble": 0.35,
+        "trail_ms": 260,
+        "travel_ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A warped knot of violet sound pushing a tunnel of rings ahead of it.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "distortion": 0.5,
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "travel-rings",
+      "type": "ring",
+      "beats": [
+        "travel"
+      ],
+      "anchor": "caster_hand",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 40,
+        "thickness_px": 4,
+        "softness": 0.5,
+        "ease": "linear",
+        "repeat_ms": 50
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Crooked rings of violet sound strung along the path, each a little out of round.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "impact-flash",
+      "type": "flash",
+      "beats": [
+        "impact"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 70,
+        "scope": "local"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A short pale-violet flash on the struck enemy.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "impact-ring",
+      "type": "ring",
+      "beats": [
+        "impact"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 5,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 150,
+        "thickness_px": 12,
+        "softness": 0.5,
+        "ease": "linear",
+        "arc_deg": 300
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of violet sound cracking outward across the ground in broken arcs.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "impact-billboard",
+      "type": "ring",
+      "beats": [
+        "impact"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 90,
+        "thickness_px": 6,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A jagged ripple bursting off the enemy's chest toward the camera.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shattered-notes",
+      "type": "sparks",
+      "beats": [
+        "impact",
+        "ringout"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 14,
+        "speed": 160,
+        "speed_spread": 0.6,
+        "gravity": 120,
+        "lifetime_ms": 700,
+        "size_px": 9,
+        "spread_deg": 360,
+        "drag": 0.5,
+        "height_px": 60,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Splintered violet-black notes flung off the enemy, cracking and tumbling as they fall.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shards",
+      "type": "sparks",
+      "beats": [
+        "impact"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "count": 24,
+        "speed": 260,
+        "speed_spread": 0.5,
+        "gravity": 60,
+        "lifetime_ms": 380,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.4,
+        "streak_ms": 50
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Fine magenta slivers of sound spraying outward.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-crack",
+      "type": "decal",
+      "beats": [
+        "impact",
+        "ringout"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "cracks",
+        "radius_px": 60,
+        "lifetime_ms": 500,
+        "fade_ms": 300
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A faint violet crack pattern shivering under the enemy, gone in a moment.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "violet-light",
+      "type": "light",
+      "beats": [
+        "release",
+        "impact"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 1.4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A short violet light on the enemy.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hit-shake",
+      "type": "camera_shake",
+      "beats": [
+        "impact"
+      ],
+      "params": {
+        "amplitude_px": 3,
+        "frequency_hz": 18
+      }
+    },
+    {
+      "id": "pluck-sound",
+      "type": "sound_cue",
+      "beats": [
+        "pluck"
+      ],
+      "params": {
+        "cue": "buzz",
+        "gain": 0.35,
+        "pitch": 1.6
+      }
+    },
+    {
+      "id": "release-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "zap",
+        "gain": 0.6,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "impact-sound",
+      "type": "sound_cue",
+      "beats": [
+        "impact"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.7,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "ringout-sound",
+      "type": "sound_cue",
+      "beats": [
+        "ringout"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.3,
+        "pitch": 1.3
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Ring wobble, note shapes and the crack angle change per cast; the travel takes a fixed ~0.3 s so the hit lines up with the server damage."
+  },
+  "director_notes": "Discordant Note is the Bard's bread-and-butter damage (mind type, 1 s cast, 3 s cooldown, 20 m). It must read as MUSIC turned hostile, not a magic missile: the projectile head is a knot of warped sound pushing rings ahead of it (in Sparkfall a chain of stretched ripple meshes along the line), and the hit is a crack of splintering notes, not an explosion. The rings are deliberately out of round and off-beat; only Discord does that. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

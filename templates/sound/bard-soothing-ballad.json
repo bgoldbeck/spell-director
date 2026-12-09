@@ -1,0 +1,502 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-soothing-ballad",
+  "name": "Soothing Ballad",
+  "description": "A Sparkfall Bard heal over time. A slow, gentle phrase: pale green-gold notes drift down over the ally like falling petals and melt into them, and every two seconds a soft ring of light breathes outward from their feet while they are slowly restored.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "heal",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "allies",
+    "bard",
+    "heal",
+    "heal-over-time",
+    "melody",
+    "notes",
+    "petals",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Soothing Ballad: heal a friendly target or yourself every 2 s for 12 s"
+  },
+  "timing": {
+    "duration_ms": 6000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 3400,
+      "end_ms": 5400
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.2,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.9,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Notes drift down over the ally and melt into them; a soft glow breathes in and out on them every two seconds.",
+      "side": "The falling notes read as a gentle rain of light over the ally; the ground ring breathes outward on each tick.",
+      "top": "A pale green-gold glyph circle and a breathing ring at the ally's feet; notes land inside it.",
+      "three_quarter": "Hero view. Notes drift down and melt into the ally, a soft ring breathes out on each tick."
+    }
+  },
+  "palette": {
+    "core": "#F4FBE2",
+    "primary": "#B9E06C",
+    "secondary": "#5E9A3A",
+    "accent": "#FFE29A",
+    "shadow": "#1E2A14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "phrase",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1400,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "A slow phrase on the lute: green-gold motes gather at the strings and a ring of light softly opens over the ally's head."
+    },
+    {
+      "id": "land",
+      "phase": "release",
+      "start_ms": 1350,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.7
+      },
+      "intent": "The first notes fall onto the ally and melt in with a soft glow."
+    },
+    {
+      "id": "ballad",
+      "phase": "impact",
+      "start_ms": 1600,
+      "end_ms": 5400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5
+      },
+      "intent": "While it lasts, notes keep drifting down onto the ally and a soft ring breathes out from their feet on every two-second tick."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 5400,
+      "end_ms": 6000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "The last notes settle and the glow fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "phrase"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft green-gold glow in the strings, rising and falling with the phrase.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "phrase"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hand-ripple-1",
+      "type": "ring",
+      "beats": [
+        "phrase"
+      ],
+      "anchor": "caster_hand",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 70,
+        "thickness_px": 5,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Small ripples of sound blooming off the instrument on each stroke.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crown-ring",
+      "type": "ring",
+      "beats": [
+        "phrase",
+        "land"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 45,
+        "thickness_px": 4,
+        "softness": 0.5,
+        "ease": "linear",
+        "height_px": 130
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A faint ring of light opening over the ally's head, where the notes fall from.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "falling-notes",
+      "type": "sparks",
+      "beats": [
+        "ballad",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "count": 30,
+        "speed": 30,
+        "speed_spread": 0.5,
+        "gravity": 50,
+        "lifetime_ms": 1300,
+        "size_px": 7,
+        "spread_deg": 30,
+        "drag": 0.6,
+        "height_px": 130,
+        "emit_radius_px": 30,
+        "emit_ms": 3800,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Pale green-gold notes drifting DOWN over the ally like falling petals, swaying, and melting into them.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "heal-glow",
+      "type": "glow",
+      "beats": [
+        "ballad",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "radius_px": 45,
+        "softness": 0.85,
+        "pulse_hz": 0.5
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft green-gold glow on the ally that breathes in time with the ticks.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "tick-ring",
+      "type": "ring",
+      "beats": [
+        "ballad"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 15,
+        "end_radius_px": 90,
+        "thickness_px": 10,
+        "softness": 0.5,
+        "ease": "linear",
+        "repeat_ms": 2000
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft ring of green-gold light breathing outward from the ally's feet on each heal tick.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "glyph",
+      "type": "decal",
+      "beats": [
+        "ballad",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 50,
+        "spin_deg_per_s": 9,
+        "lifetime_ms": 4400,
+        "fade_ms": 600,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A pale green-gold circle of curling stave lines and leaves of notation under the ally.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "soft-light",
+      "type": "light",
+      "beats": [
+        "ballad",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft green-gold light on the ally.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "phrase-sound",
+      "type": "sound_cue",
+      "beats": [
+        "phrase"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.45,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "land-sound",
+      "type": "sound_cue",
+      "beats": [
+        "land"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.4,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "tick-sound",
+      "type": "sound_cue",
+      "beats": [
+        "ballad"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.3,
+        "pitch": 1.2,
+        "repeat_ms": 2000
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Note shapes, sway and landing spots change per cast; ticks every 2 s fixed."
+  },
+  "director_notes": "Soothing Ballad heals every 2 s for 12 s. Melody's signature is notes drifting DOWN like petals and melting in, the opposite of Anthem's upward drive, so heals and buffs read apart even in the same gold family. Each tick gets a soft ring at the feet (no flash) to sync with the combat text. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

@@ -1,0 +1,399 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-resonant-strike",
+  "name": "Resonant Strike",
+  "description": "A Sparkfall Bard weapon technique. The bard swings their instrument like a club; at the moment of contact a ring of amber sound bursts out of the enemy in a hard shock, the struck air ripples outward in a sphere and a deep chord booms off them.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "melee",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "anthem",
+    "bard",
+    "damage",
+    "melee",
+    "shockwave",
+    "song",
+    "sonic",
+    "sparkfall",
+    "weapon"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Resonant Strike: a weapon hit empowered with sonic damage"
+  },
+  "timing": {
+    "duration_ms": 1100,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.4,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.8,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "slash",
+        "at_ms": 0,
+        "duration_ms": 320,
+        "hold_ms": 0
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A swing, then a hard amber shock bursting off the enemy: a sphere ripple and a ring.",
+      "side": "The vertical ripple ring bursts out of the enemy at the point of contact.",
+      "top": "A tight ring bursts outward on the ground under the enemy.",
+      "three_quarter": "Hero view. The instrument connects; a ripple sphere and ring burst off the enemy with a chord."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FFB63A",
+    "secondary": "#B8650F",
+    "accent": "#FFE7A4",
+    "shadow": "#2A1A08"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "swing",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 240,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 1.0
+      },
+      "intent": "The instrument whirls in, its strings glowing amber."
+    },
+    {
+      "id": "contact",
+      "phase": "release",
+      "start_ms": 240,
+      "end_ms": 300,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Contact: a hard flash and a shock of sound."
+    },
+    {
+      "id": "shock",
+      "phase": "impact",
+      "start_ms": 280,
+      "end_ms": 650,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.2
+      },
+      "intent": "A sphere of rippled air and a ring burst outward from the enemy."
+    },
+    {
+      "id": "ring",
+      "phase": "dissipation",
+      "start_ms": 600,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The chord booms and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "weapon-glow",
+      "type": "glow",
+      "beats": [
+        "swing"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.85
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The instrument's strings glowing amber as it swings.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "contact-flash",
+      "type": "flash",
+      "beats": [
+        "contact"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 60,
+        "scope": "local"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A hard amber-white flash at the point of contact.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ripple-shell",
+      "type": "orb",
+      "beats": [
+        "shock"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "radius_px": 70,
+        "bubble": true,
+        "opacity": 0.5,
+        "height_px": 60,
+        "ripple": 0.2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A sphere of rippled air bursting outward from the struck enemy, clear in the middle and amber at the rim.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 4
+        },
+        "distortion": 0.6,
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shock-ring",
+      "type": "ring",
+      "beats": [
+        "shock"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 110,
+        "thickness_px": 7,
+        "softness": 0.5,
+        "ease": "linear",
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A hard amber ring bursting out sideways from the point of contact.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-ring",
+      "type": "ring",
+      "beats": [
+        "shock"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "secondary",
+      "z": 4,
+      "params": {
+        "start_radius_px": 15,
+        "end_radius_px": 100,
+        "thickness_px": 12,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of sound rolling out on the ground under the enemy.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "note-burst",
+      "type": "sparks",
+      "beats": [
+        "shock"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "count": 8,
+        "speed": 180,
+        "speed_spread": 0.5,
+        "gravity": 150,
+        "lifetime_ms": 500,
+        "size_px": 7,
+        "spread_deg": 360,
+        "drag": 0.5,
+        "height_px": 60,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Gold notes knocked out of the enemy by the blow.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strike-shake",
+      "type": "camera_shake",
+      "beats": [
+        "contact"
+      ],
+      "params": {
+        "amplitude_px": 5,
+        "frequency_hz": 20
+      }
+    },
+    {
+      "id": "swing-sound",
+      "type": "sound_cue",
+      "beats": [
+        "swing"
+      ],
+      "params": {
+        "cue": "swing",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "contact-sound",
+      "type": "sound_cue",
+      "beats": [
+        "contact"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.7,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "chord-sound",
+      "type": "sound_cue",
+      "beats": [
+        "shock"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.5,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Note burst and ring tilt change per swing; contact is fixed at 240 ms to meet the swing clip."
+  },
+  "director_notes": "Resonant Strike is a sonic weapon technique: the bard's swing hits harder and adds sonic (mind) damage. It is the one Anthem spell that hurts, so it keeps Anthem's amber but borrows a hard flash and shake. The ripple sphere is a Blender shell mesh in Sparkfall. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}
