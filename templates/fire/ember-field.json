@@ -1,0 +1,421 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-ember-field",
+  "name": "Ember Field",
+  "description": "A Sparkfall Sorcery spell. The sorcerer points at a spot on the ground and the earth there splits into a web of glowing cracks; with a deep whump the whole circle catches, and for six seconds a carpet of low, licking flames burns over charred, cracked ground full of live coals, flaring up once a second as it scorches whoever stands inside, sending up sparks and a thin dark smoke. Then the flames gutter out and the ground cools from orange to dull red to black char and ash, leaving a scorch mark that fades.",
+  "element": "fire",
+  "line": "Sorcerer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "area",
+    "burning-ground",
+    "coals",
+    "embers",
+    "fire",
+    "ground",
+    "sorcerer",
+    "sparkfall",
+    "stationary"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Recreate Sparkfall's Ember Field at much higher quality: a placed field of burning ground that scorches enemies inside for 6 seconds"
+  },
+  "timing": {
+    "duration_ms": 5200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 2.4,
+    "footprint": {
+      "shape": "circle",
+      "radius": 2.4,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 150,
+        "duration_ms": 250,
+        "hold_ms": 250
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "From behind the caster: a wide low bed of flame on the ground ahead, knee-high tongues licking up across the whole circle with a few taller flares, sparks rising and a thin smoke drifting off; the ring of flame at the edge shows where it ends.",
+      "side": "A flat band of fire hugging the ground, flames a hand to knee high, taller flares jumping up on each pulse, smoke and embers above it.",
+      "top": "A full disc of cracked, charred ground with glowing orange cracks and coals, flames scattered evenly over it and thicker at the rim, so the edge of the danger zone is crisp.",
+      "three_quarter": "Hero view. The cracked glowing ground, the carpet of flames with real depth, sparks and smoke rising, the burning rim, and each pulse flaring the whole field brighter."
+    }
+  },
+  "palette": {
+    "core": "#FFF2C4",
+    "primary": "#FF9A2E",
+    "secondary": "#C2380E",
+    "accent": "#FFD27A",
+    "shadow": "#1A1210"
+  },
+  "beats": [
+    {
+      "id": "kindle",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 450,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.7
+      },
+      "intent": "The ground at the spot splits: a web of cracks races out from the centre to the edge and glows orange from below, the rim lights first so everyone sees the danger zone."
+    },
+    {
+      "id": "ignite",
+      "phase": "release",
+      "start_ms": 400,
+      "end_ms": 750,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.6,
+        "to": 1.0
+      },
+      "intent": "The whole circle catches with a deep whump: a sheet of flame rolls across it from the centre out, throwing up a burst of sparks and a puff of flame."
+    },
+    {
+      "id": "burn",
+      "phase": "impact",
+      "start_ms": 700,
+      "end_ms": 3900,
+      "intensity": {
+        "shape": "flicker",
+        "from": 0.85,
+        "to": 1.0
+      },
+      "intent": "The field burns: low licking flames all over the charred ground, coals glowing in the cracks, sparks and a thin smoke rising. Once a second the whole field flares (a damage pulse): flames jump taller, the cracks flash hot and sparks spray up."
+    },
+    {
+      "id": "gutter",
+      "phase": "dissipation",
+      "start_ms": 3900,
+      "end_ms": 5200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "The flames gutter and shrink into the cracks; the ground cools from orange to dull red to black char and grey ash, the smoke thickens briefly and drifts off, and the scorch fades later."
+    }
+  ],
+  "layers": [
+    {
+      "id": "scorch",
+      "type": "decal",
+      "beats": ["kindle", "ignite", "burn", "gutter"],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "scorch",
+        "radius_px": 200,
+        "opacity": 0.9,
+        "fade_in_ms": 500,
+        "grow_ms": 600,
+        "start_scale": 0.2,
+        "lifetime_ms": 8000,
+        "fade_ms": 2500,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "Real charred earth seen from above: blackened soil, burnt grass stubble and grey-white ash, split into crusty plates, lit by the sun like the ground around it.",
+        "technique": "decal",
+        "noise": {"type": "voronoi", "scale": 5, "speed": 0, "contrast": 0.7},
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "cracks",
+      "type": "decal",
+      "beats": ["kindle", "ignite", "burn", "gutter"],
+      "anchor": "target",
+      "blend": "add",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "cracks",
+        "radius_px": 195,
+        "opacity": 1.0,
+        "fade_in_ms": 100,
+        "reveal_ms": 400,
+        "lifetime_ms": 5600,
+        "fade_ms": 1600,
+        "detail": 0.8,
+        "depth": 0.3,
+        "fill": "lava"
+      },
+      "shader": {
+        "material": "molten",
+        "look": "A web of narrow cracks and clusters of live coals glowing from deep inside the charred ground, white-yellow where it is hottest, orange, then dull red as it cools; it breathes slowly and flashes hot on each pulse.",
+        "technique": "decal",
+        "noise": {"type": "voronoi", "scale": 6, "speed": 0.2, "contrast": 0.8},
+        "flow": {"direction": "outward", "speed": 0.2},
+        "emissive": {"hdr": 4, "falloff": "exponential", "core_ratio": 0.25},
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rim",
+      "type": "decal",
+      "beats": ["kindle", "ignite", "burn"],
+      "anchor": "target",
+      "blend": "add",
+      "color": "primary",
+      "z": 2,
+      "params": {
+        "shape": "warning_ring",
+        "radius_px": 200,
+        "opacity": 0.9,
+        "fade_in_ms": 150,
+        "lifetime_ms": 4000,
+        "fade_ms": 600,
+        "pulse_hz": 1,
+        "detail": 0.6
+      },
+      "shader": {
+        "material": "molten",
+        "look": "A ragged band of smouldering embers and burning grass along the field's edge, so the danger zone is crisp from every angle; not a clean painted circle.",
+        "technique": "decal",
+        "emissive": {"hdr": 3, "falloff": "soft"},
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "flames",
+      "type": "smoke",
+      "beats": ["ignite", "burn", "gutter"],
+      "anchor": "target",
+      "blend": "add",
+      "color": "gradient_core_to_primary",
+      "z": 6,
+      "params": {
+        "count": 60,
+        "rise_speed": 70,
+        "size_px": {"min": 20, "max": 38},
+        "lifetime_ms": 700,
+        "opacity": 0.9,
+        "spread_px": 190
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Real low flames licking up off burning ground, a hand to knee high: white-yellow at the roots, orange bodies, red tips curling into wisps of smoke. Many small tongues, never a few big cartoon sprites.",
+        "technique": "flipbook",
+        "noise": {"type": "fbm", "scale": 3, "speed": 2, "contrast": 0.7},
+        "flow": {"direction": "upward", "speed": 2},
+        "emissive": {"hdr": 3.5, "falloff": "exponential"},
+        "dissolve": {"pattern": "fbm", "edge_width": 0.2, "edge_color": "secondary"},
+        "lighting": "emits_light",
+        "volumetric": true,
+        "notes": "Soft particles so the flame roots melt into the ground; denser along the rim."
+      }
+    },
+    {
+      "id": "flare",
+      "type": "smoke",
+      "beats": ["ignite", "burn"],
+      "anchor": "target",
+      "blend": "add",
+      "color": "gradient_core_to_primary",
+      "z": 7,
+      "params": {
+        "count": 16,
+        "rise_speed": 140,
+        "size_px": {"min": 40, "max": 60},
+        "lifetime_ms": 550,
+        "opacity": 0.85,
+        "spread_px": 170
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "On each damage pulse, a handful of taller flames leap up waist high across the field and roll over into smoke.",
+        "technique": "flipbook",
+        "emissive": {"hdr": 4, "falloff": "exponential"},
+        "lighting": "emits_light",
+        "volumetric": true
+      }
+    },
+    {
+      "id": "ignition-billow",
+      "type": "smoke",
+      "beats": ["ignite"],
+      "anchor": "target",
+      "blend": "add",
+      "color": "gradient_core_to_primary",
+      "z": 8,
+      "params": {
+        "count": 14,
+        "rise_speed": 90,
+        "size_px": {"min": 60, "max": 90},
+        "lifetime_ms": 650,
+        "opacity": 0.8,
+        "spread_px": 150
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "The catch: rolling billows of flame boil up off the ground for an instant as the field ignites, then thin into smoke.",
+        "technique": "flipbook",
+        "emissive": {"hdr": 3, "falloff": "soft"},
+        "lighting": "emits_light",
+        "volumetric": true
+      }
+    },
+    {
+      "id": "embers",
+      "type": "sparks",
+      "beats": ["ignite", "burn", "gutter"],
+      "anchor": "target",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "look": "ember",
+        "count": 70,
+        "speed": 60,
+        "speed_spread": 0.6,
+        "gravity": -90,
+        "lifetime_ms": 1600,
+        "size_px": 2.5,
+        "spread_deg": 40,
+        "drag": 0.4,
+        "emit_radius_px": 190,
+        "streak_ms": 40
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Sparks and glowing flecks of burning grass riding the heat up, fluttering and winking out as they cool.",
+        "technique": "particles",
+        "emissive": {"hdr": 3, "falloff": "gaussian"},
+        "flow": {"direction": "upward", "speed": 1.2},
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "smoke",
+      "type": "smoke",
+      "beats": ["burn", "gutter"],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 5,
+      "params": {
+        "count": 24,
+        "rise_speed": 35,
+        "size_px": {"min": 50, "max": 80},
+        "lifetime_ms": 2400,
+        "opacity": 0.35,
+        "spread_px": 170,
+        "height_px": 40
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A thin, dark grey-brown smoke rising off the burning ground and drifting, lit warm orange from below by the fire; kept thin so it never hides the fight.",
+        "technique": "flipbook",
+        "noise": {"type": "curl", "scale": 1.5, "speed": 0.5, "contrast": 0.5},
+        "flow": {"direction": "upward", "speed": 0.5},
+        "lighting": "lit",
+        "volumetric": true
+      }
+    },
+    {
+      "id": "heat-glow",
+      "type": "glow",
+      "beats": ["burn"],
+      "anchor": "target",
+      "color": "primary",
+      "z": 3,
+      "params": {"radius_px": 200, "softness": 0.95, "pulse_hz": 1},
+      "shader": {
+        "material": "fiery",
+        "look": "A low warm glow hanging over the field, and the air shimmering above it.",
+        "technique": "light",
+        "distortion": 0.4,
+        "emissive": {"hdr": 1.5, "falloff": "soft"},
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "firelight",
+      "type": "light",
+      "beats": ["ignite", "burn", "gutter"],
+      "anchor": "target",
+      "color": "primary",
+      "params": {"radius": 9, "energy": 2.2, "tint": "#FF8A24", "height_px": 30},
+      "shader": {
+        "technique": "light",
+        "lighting": "emits_light",
+        "look": "Warm flickering firelight that lights the enemies standing in it and the ground around, flaring on each pulse."
+      }
+    },
+    {
+      "id": "ignite-shake",
+      "type": "camera_shake",
+      "beats": ["ignite"],
+      "params": {"amplitude_px": 2, "frequency_hz": 12, "decay": 0.2}
+    },
+    {
+      "id": "crack-sound",
+      "type": "sound_cue",
+      "beats": ["kindle"],
+      "params": {"cue": "crackle", "gain": 0.4, "pitch": 0.7}
+    },
+    {
+      "id": "ignite-sound",
+      "type": "sound_cue",
+      "beats": ["ignite"],
+      "params": {"cue": "ignite", "gain": 0.7, "pitch": 0.8}
+    },
+    {
+      "id": "burn-sound",
+      "type": "sound_cue",
+      "beats": ["burn"],
+      "params": {"cue": "fire", "gain": 0.55, "pitch": 1.0}
+    },
+    {
+      "id": "pulse-sound",
+      "type": "sound_cue",
+      "beats": ["burn"],
+      "params": {"cue": "whoosh", "gain": 0.35, "pitch": 0.7, "repeat_ms": 1000}
+    },
+    {
+      "id": "gutter-sound",
+      "type": "sound_cue",
+      "beats": ["gutter"],
+      "params": {"cue": "sizzle", "gain": 0.3, "pitch": 0.8}
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "The crack web, coal clusters, scorch rotation and flame placement change per cast. Timing stays fixed."
+  },
+  "director_notes": "Recreated 2026-12-09 for Sparkfall (Lisa): the first Ember Field (October) was a flat cartoon lava disc with tiny flame sprites and procedural noise shaders. This version is realistic, like Tornado and Bone Tempest. Gameplay it must read: (1) it is PLACED at a chosen spot (ground target, up to 30 m) and does not move; (2) its edge is the gameplay radius, 4 m in game, and the burning rim makes that edge crisp from every angle; (3) it HURTS once a second for 6 s (Sorcery, fire) and each pulse shows as a flare: taller flames, a crack flash, a spray of sparks and a whoosh; (4) the kindle beat is short (under half a second) because the server places the field when the cast completes and the first pulse lands one second later; (5) it cools to char and the scorch outlives it. The burn beat loops in game for the field's duration. The flame flipbook, coal cracks, scorch, rim, embers and smoke are painted image sheets (Codex), never drawn by code. No meshes needed beyond the decal's projection box.",
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.65,
+    "bloom": 0.5,
+    "notes": "Photographic: real charred earth and ash, real flames with soft roots and smoky tips, real smoke lit from below. Magic only shows in how fast and evenly the ground catches and in the once-a-second flare. No outlines, no flat colour shapes, no clean geometric ring."
+  }
+}
