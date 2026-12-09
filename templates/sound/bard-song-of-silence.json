@@ -1,0 +1,516 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-song-of-silence",
+  "name": "Song of Silence",
+  "description": "A Sparkfall Bard anti-casting spell, clearly telegraphed. The bard plays a single held note that grows quieter instead of louder: a grey-violet stave stretches to the enemy and a ring of muffled light closes in around their head over a second and a half; then the sound simply stops, the ring clamps shut like a hand over the mouth and a pale hush hangs on them, every note near them frozen in the air, for three seconds.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "bard",
+    "control",
+    "discord",
+    "hush",
+    "silence",
+    "song",
+    "sparkfall",
+    "telegraph"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Song of Silence: a short, clearly telegraphed anti-casting effect"
+  },
+  "timing": {
+    "duration_ms": 5600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 3000,
+      "end_ms": 4800
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.3,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.8,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A muffled ring closes in round the enemy's head, clamps shut, and frozen grey notes hang still around them.",
+      "side": "The clamping ring is the read at head height; the hanging notes don't move.",
+      "top": "A closing ring over the enemy, then a still grey glyph circle under them.",
+      "three_quarter": "Hero view. Telegraph ring closing, clamp, then stillness: frozen notes and a pale hush."
+    }
+  },
+  "palette": {
+    "core": "#EDEAF4",
+    "primary": "#9C93B8",
+    "secondary": "#433C5C",
+    "accent": "#D9C7FF",
+    "shadow": "#0D0B14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "hush",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 0.9
+      },
+      "intent": "A held note fading: a grey-violet stave reaches the enemy and a muffled ring slowly closes round their head (the telegraph)."
+    },
+    {
+      "id": "clamp",
+      "phase": "release",
+      "start_ms": 1450,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The sound stops dead: the ring clamps shut."
+    },
+    {
+      "id": "silenced",
+      "phase": "impact",
+      "start_ms": 1600,
+      "end_ms": 4800,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.55,
+        "to": 0.55
+      },
+      "intent": "Silenced: frozen grey notes hang motionless round them; a pale hush."
+    },
+    {
+      "id": "release",
+      "phase": "dissipation",
+      "start_ms": 4800,
+      "end_ms": 5600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.55,
+        "to": 0.0
+      },
+      "intent": "The notes drop and the hush lifts."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "hush"
+      ],
+      "anchor": "caster_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A dim grey-violet glow in the strings, fading as the note fades.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "hush"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "telegraph",
+      "type": "ring",
+      "beats": [
+        "hush"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 90,
+        "end_radius_px": 32,
+        "thickness_px": 6,
+        "softness": 0.5,
+        "ease": "ease_in",
+        "height_px": 110
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of muffled grey-violet light closing slowly round the enemy's head.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clamp-ring",
+      "type": "ring",
+      "beats": [
+        "clamp"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "start_radius_px": 32,
+        "end_radius_px": 26,
+        "thickness_px": 10,
+        "softness": 0.5,
+        "ease": "linear",
+        "height_px": 110
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The ring clamping shut with a soft bright pulse.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "frozen-notes",
+      "type": "sparks",
+      "beats": [
+        "silenced"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "look": "note",
+        "count": 7,
+        "steady": true,
+        "emit_ring": true,
+        "emit_radius_px": 38,
+        "orbit_hz": 0.0,
+        "height_px": 100,
+        "size_px": 7
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grey-violet notes frozen motionless in the air round the enemy's head, like a song stopped mid-bar.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.0
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "mute-glyph",
+      "type": "sparks",
+      "beats": [
+        "silenced"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "glyph",
+        "glyph": "mute",
+        "count": 1,
+        "steady": true,
+        "height_px": 150,
+        "size_px": 14
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A small muted-speech mark of pale light above the enemy.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hush",
+      "type": "smoke",
+      "beats": [
+        "silenced"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 2,
+      "params": {
+        "count": 8,
+        "size_px": 50,
+        "rise_speed": 0,
+        "spread_px": 30,
+        "opacity": 0.2,
+        "lifetime_ms": 1400,
+        "height_px": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A pale grey hush hanging motionless round the head and shoulders.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "drop-notes",
+      "type": "sparks",
+      "beats": [
+        "release"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 7,
+        "speed": 10,
+        "speed_spread": 0.3,
+        "gravity": 300,
+        "lifetime_ms": 500,
+        "size_px": 7,
+        "spread_deg": 20,
+        "drag": 0.2,
+        "height_px": 100,
+        "emit_radius_px": 38,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The frozen notes dropping like stones when the silence lifts.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "still-glyph",
+      "type": "decal",
+      "beats": [
+        "silenced",
+        "release"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 45,
+        "spin_deg_per_s": 0,
+        "lifetime_ms": 3700,
+        "fade_ms": 500,
+        "detail": 0.6
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A still grey-violet circle of stave lines with rests instead of notes, not turning.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "hush-sound",
+      "type": "sound_cue",
+      "beats": [
+        "hush"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.35,
+        "pitch": 1.6
+      }
+    },
+    {
+      "id": "clamp-sound",
+      "type": "sound_cue",
+      "beats": [
+        "clamp"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.3,
+        "pitch": 1.6
+      }
+    },
+    {
+      "id": "drop-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.25,
+        "pitch": 1.2
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Note placement changes per cast; the clamp lands at the end of the 1.5 s cast."
+  },
+  "director_notes": "Song of Silence: a 1.5 s cast that silences an enemy for 3 s (no spells). The wiki asks for a CLEARLY TELEGRAPHED effect, so the whole cast is the closing ring round the head; it clamps exactly when the cast completes. The silenced state is the only thing in the book that is STILL: frozen notes and a hush that doesn't move. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

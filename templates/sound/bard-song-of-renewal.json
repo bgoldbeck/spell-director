@@ -1,0 +1,437 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-song-of-renewal",
+  "name": "Song of Renewal",
+  "description": "A Sparkfall Bard maintained song. While the bard keeps playing, a wide green-gold circle of curling stave lines turns on the ground around them, a soft ring of light breathes out from the lute every three seconds and green-gold notes drift down over everyone inside it, slowly mending them.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "heal",
+    "delivery": "emanate",
+    "area": "group",
+    "duration": "sustained"
+  },
+  "tags": [
+    "aura",
+    "bard",
+    "group",
+    "heal",
+    "maintained",
+    "melody",
+    "regen",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Song of Renewal: a maintained song that regenerates the bard's group while it plays"
+  },
+  "timing": {
+    "duration_ms": 8000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 4000,
+      "end_ms": 7000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 2.6,
+    "footprint": {
+      "shape": "circle",
+      "radius": 2.0,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "From behind the bard: a turning green-gold circle on the ground, a ring breathing out on each beat and notes drifting down over the party.",
+      "side": "The rings slide flat along the ground; the falling notes and the lute glow give height.",
+      "top": "Best read of the area: the stave circle, concentric breathing rings, notes speckling the field.",
+      "three_quarter": "Hero view. The circle turns, rings breathe out every three seconds, notes drift down inside it."
+    }
+  },
+  "palette": {
+    "core": "#F4FBE2",
+    "primary": "#B9E06C",
+    "secondary": "#5E9A3A",
+    "accent": "#FFE29A",
+    "shadow": "#1E2A14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "begin",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "The bard starts the song: the circle draws itself outward from their feet."
+    },
+    {
+      "id": "song",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 7000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "The song holds: the circle turns, notes drift down over everyone inside and a soft ring breathes out every three seconds."
+    },
+    {
+      "id": "end",
+      "phase": "dissipation",
+      "start_ms": 7000,
+      "end_ms": 8000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "The song stops: the circle unwinds and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "begin",
+        "song"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Light gathering in the lute's strings as the bard strums, brightening with each stroke.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "begin",
+        "song"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "stave-circle",
+      "type": "decal",
+      "beats": [
+        "begin",
+        "song",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 275,
+        "grow_ms": 900,
+        "start_scale": 0.2,
+        "spin_deg_per_s": 8,
+        "lifetime_ms": 7200,
+        "fade_ms": 900,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A wide green-gold circle of curling stave lines, leaves and notation turning slowly on the ground.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "breath",
+      "type": "ring",
+      "beats": [
+        "song"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 275,
+        "thickness_px": 12,
+        "softness": 0.5,
+        "ease": "linear",
+        "repeat_ms": 3000
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft green-gold ring breathing outward across the circle on every pulse.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "falling-notes",
+      "type": "sparks",
+      "beats": [
+        "song"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "count": 40,
+        "speed": 25,
+        "speed_spread": 0.5,
+        "gravity": 45,
+        "lifetime_ms": 1400,
+        "size_px": 6,
+        "spread_deg": 30,
+        "drag": 0.6,
+        "height_px": 140,
+        "emit_radius_px": 275,
+        "emit_ms": 6000,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Green-gold notes drifting down like petals over everyone inside the circle.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "motes",
+      "type": "sparks",
+      "beats": [
+        "song"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "count": 50,
+        "speed": 15,
+        "speed_spread": 0.6,
+        "gravity": -20,
+        "lifetime_ms": 1500,
+        "size_px": 2,
+        "spread_deg": 60,
+        "drag": 0.5,
+        "emit_ms": 6000,
+        "emit_radius_px": 275,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Tiny green-gold motes hanging in the air of the circle.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "song-light",
+      "type": "light",
+      "beats": [
+        "begin",
+        "song",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 6,
+        "energy": 1.1,
+        "height_px": 120
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft green-gold light rising and falling with the song.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "begin-sound",
+      "type": "sound_cue",
+      "beats": [
+        "begin"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.5,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "song-sound",
+      "type": "sound_cue",
+      "beats": [
+        "song"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.3,
+        "pitch": 1.3
+      }
+    },
+    {
+      "id": "beat-sound",
+      "type": "sound_cue",
+      "beats": [
+        "song"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.35,
+        "pitch": 1.2,
+        "repeat_ms": 3000
+      }
+    },
+    {
+      "id": "end-sound",
+      "type": "sound_cue",
+      "beats": [
+        "end"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.3,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Note fall and circle angle change per cast; the 3 s breathing rhythm is fixed to the pulse."
+  },
+  "director_notes": "Song of Renewal is a MAINTAINED song (a toggle aura in Sparkfall): while the bard plays it, they and their group within 10 m regenerate health; it costs mana every pulse and stops when the instrument is swapped. Until party grouping lands it covers the bard and their pets. The look must be calm enough to leave on for minutes: one slow turning circle, a soft breathing ring per 3 s pulse, a gentle note fall. The loop range is the sustain. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

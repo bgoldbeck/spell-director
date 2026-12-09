@@ -1,0 +1,393 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-restful-ballad",
+  "name": "Restful Ballad",
+  "description": "A Sparkfall Bard rest song, played sitting at ease. A slow, warm three-second ballad: lantern-warm motes drift up like fireflies around the bard and their group, a soft golden haze settles low over the ground and a hushed glow breathes on everyone resting there until the song is broken by a blow.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "heal",
+    "delivery": "emanate",
+    "area": "group",
+    "duration": "sustained"
+  },
+  "tags": [
+    "bard",
+    "fireflies",
+    "group",
+    "melody",
+    "out-of-combat",
+    "regen",
+    "rest",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Restful Ballad: a noncombat song that speeds up health and mana recovery"
+  },
+  "timing": {
+    "duration_ms": 7600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 5300,
+      "end_ms": 6600
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 2.2,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.6,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Warm firefly motes drift up around the bard; a low golden haze lies over the ground; everyone in it glows softly.",
+      "side": "The low haze reads as a warm band along the ground with motes drifting up out of it.",
+      "top": "A warm circle of haze round the bard speckled with drifting motes.",
+      "three_quarter": "Hero view. Haze, fireflies and a soft breathing glow: a campfire feeling without a fire."
+    }
+  },
+  "palette": {
+    "core": "#F4FBE2",
+    "primary": "#B9E06C",
+    "secondary": "#5E9A3A",
+    "accent": "#FFE29A",
+    "shadow": "#1E2A14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "ballad",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "A slow warm ballad over three seconds: the haze gathers and the first fireflies rise."
+    },
+    {
+      "id": "rest",
+      "phase": "impact",
+      "start_ms": 3000,
+      "end_ms": 6600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "Resting: fireflies drift up, the haze breathes, everyone inside glows softly."
+    },
+    {
+      "id": "end",
+      "phase": "dissipation",
+      "start_ms": 6600,
+      "end_ms": 7600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "When it ends the haze thins and the fireflies wink out."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "ballad"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A warm lantern glow in the strings.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "ballad"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-haze",
+      "type": "smoke",
+      "beats": [
+        "ballad",
+        "rest",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 1,
+      "params": {
+        "count": 16,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 220,
+        "opacity": 0.22,
+        "lifetime_ms": 1300
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A low warm golden haze lying over the ground like evening mist.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "fireflies",
+      "type": "sparks",
+      "beats": [
+        "ballad",
+        "rest",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 50,
+        "speed": 12,
+        "speed_spread": 0.7,
+        "gravity": -15,
+        "lifetime_ms": 2200,
+        "size_px": 3,
+        "spread_deg": 80,
+        "drag": 0.5,
+        "emit_ms": 7000,
+        "emit_radius_px": 220,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Warm firefly motes drifting lazily upward, blinking on and off.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "slow-notes",
+      "type": "sparks",
+      "beats": [
+        "rest",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "count": 8,
+        "speed": 10,
+        "speed_spread": 0.4,
+        "gravity": 15,
+        "lifetime_ms": 1800,
+        "size_px": 6,
+        "spread_deg": 30,
+        "drag": 0.6,
+        "height_px": 120,
+        "emit_radius_px": 60,
+        "emit_ms": 3600,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A few slow notes drifting down near the bard.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rest-glow",
+      "type": "glow",
+      "beats": [
+        "rest",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 5,
+      "params": {
+        "radius_px": 80,
+        "softness": 0.85,
+        "pulse_hz": 0.25
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft warm glow breathing slowly on everyone resting.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "lantern-light",
+      "type": "light",
+      "beats": [
+        "ballad",
+        "rest",
+        "end"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "params": {
+        "radius": 5,
+        "energy": 0.9,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A warm lantern light.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ballad-sound",
+      "type": "sound_cue",
+      "beats": [
+        "ballad"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "rest-sound",
+      "type": "sound_cue",
+      "beats": [
+        "rest"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.2,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Firefly blink and haze drift change per cast."
+  },
+  "director_notes": "Restful Ballad: a 3 s cast out of combat that gives the bard and their group (bard and pets until grouping lands) faster health and mana regeneration for 30 s; any damage ends it. The look is a campfire feeling without a fire: warm haze and fireflies, the calmest spell in the book. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

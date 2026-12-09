@@ -1,0 +1,666 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-heroic-crescendo",
+  "name": "Heroic Crescendo",
+  "description": "A Sparkfall Bard finale. The bard plays a two-second swelling crescendo while a tall column of amber stave lines spirals up around them, ever faster; on the peak note it bursts into a crown of light overhead, a great gold ring booms out across the group and every ally inside is wreathed in rising gold fire of notes for ten seconds.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "emanate",
+    "area": "group",
+    "duration": "sustained"
+  },
+  "tags": [
+    "anthem",
+    "bard",
+    "buff",
+    "crescendo",
+    "finale",
+    "group",
+    "power",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Heroic Crescendo: a completed verse, a short powerful group buff"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 2.6,
+    "footprint": {
+      "shape": "circle",
+      "radius": 2.0,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise",
+        "at_ms": 1700,
+        "duration_ms": 300,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A spiral column climbs round the bard, bursts into a crown overhead; a great ring booms out and allies blaze with rising notes.",
+      "side": "The column and crown give height; the boom ring slides out flat; the allies' wreaths rise.",
+      "top": "A huge gold ring booms out from the bard over a wide glyph circle.",
+      "three_quarter": "Hero view. Column, crown, boom, wreaths: the biggest moment in the Bard's book."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FFB63A",
+    "secondary": "#B8650F",
+    "accent": "#FFE7A4",
+    "shadow": "#2A1A08"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "swell",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "A swelling crescendo: amber stave lines spiral up round the bard, faster and brighter."
+    },
+    {
+      "id": "peak",
+      "phase": "release",
+      "start_ms": 1950,
+      "end_ms": 2150,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Peak: the column bursts into a crown of light overhead."
+    },
+    {
+      "id": "boom",
+      "phase": "impact",
+      "start_ms": 2050,
+      "end_ms": 2700,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "A great gold ring booms out across the group."
+    },
+    {
+      "id": "glory",
+      "phase": "impact",
+      "start_ms": 2500,
+      "end_ms": 3500,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "Every ally inside is wreathed in rising gold notes."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3400,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The wreaths burn down."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "swell"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Light gathering in the lute's strings as the bard strums, brightening with each stroke.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "swell"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hand-ripple-1",
+      "type": "ring",
+      "beats": [
+        "swell"
+      ],
+      "anchor": "caster_hand",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 70,
+        "thickness_px": 5,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Small ripples of sound blooming off the instrument on each stroke.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hand-ripple-2",
+      "type": "ring",
+      "beats": [
+        "peak"
+      ],
+      "anchor": "caster_hand",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 70,
+        "thickness_px": 5,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Small ripples of sound blooming off the instrument on each stroke.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spiral-column",
+      "type": "motif",
+      "beats": [
+        "swell"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "shape": "banner",
+        "count": 4,
+        "height_px": 30,
+        "orbit_radius_px": 45,
+        "orbit_hz": 1.5,
+        "stack_px": 40,
+        "glow": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Amber stave lines spiralling up around the bard into a tall column, turning faster as the crescendo swells.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 3
+        },
+        "emissive": {
+          "hdr": 3.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crown",
+      "type": "ring",
+      "beats": [
+        "peak",
+        "boom"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 60,
+        "thickness_px": 8,
+        "softness": 0.5,
+        "ease": "linear",
+        "height_px": 220
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A crown of gold light bursting open above the bard's head.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "peak-flash",
+      "type": "flash",
+      "beats": [
+        "peak"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 160,
+        "scope": "local"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A warm gold flash at the peak note.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "boom-ring",
+      "type": "ring",
+      "beats": [
+        "boom"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 40,
+        "end_radius_px": 275,
+        "thickness_px": 26,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A great gold ring booming out across the group.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "boom-echo",
+      "type": "ring",
+      "beats": [
+        "boom"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "secondary",
+      "z": 3,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 231,
+        "thickness_px": 36,
+        "softness": 0.9,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A broad warm band following it.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "glory-circle",
+      "type": "decal",
+      "beats": [
+        "swell",
+        "peak",
+        "boom"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 275,
+        "grow_ms": 1900,
+        "start_scale": 0.15,
+        "spin_deg_per_s": 20,
+        "lifetime_ms": 3000,
+        "fade_ms": 600,
+        "detail": 0.9
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A wide amber circle of stave lines and fanfare notation drawing itself out under the group.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "wreath",
+      "type": "sparks",
+      "beats": [
+        "glory",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 40,
+        "speed": 60,
+        "speed_spread": 0.5,
+        "gravity": -80,
+        "lifetime_ms": 900,
+        "size_px": 7,
+        "spread_deg": 30,
+        "drag": 0.4,
+        "emit_radius_px": 275,
+        "emit_ms": 1400,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Gold notes rising off every ally like flames, a wreath of glory.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crown-light",
+      "type": "light",
+      "beats": [
+        "peak",
+        "boom",
+        "glory"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 7,
+        "energy": 2.6,
+        "height_px": 200
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A blazing amber light from the crown.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "boom-shake",
+      "type": "camera_shake",
+      "beats": [
+        "boom"
+      ],
+      "params": {
+        "amplitude_px": 4,
+        "frequency_hz": 14
+      }
+    },
+    {
+      "id": "swell-sound",
+      "type": "sound_cue",
+      "beats": [
+        "swell"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.5,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "peak-sound",
+      "type": "sound_cue",
+      "beats": [
+        "peak"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "boom-sound",
+      "type": "sound_cue",
+      "beats": [
+        "boom"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.45,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "glory-sound",
+      "type": "sound_cue",
+      "beats": [
+        "glory"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.4,
+        "pitch": 1.2
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Column phase and wreath note shapes change per cast; the peak lands at the end of the 2 s cast."
+  },
+  "director_notes": "Heroic Crescendo is the Bard's big finale: a 2 s cast, a long cooldown, then +12 attack power and +12 spell power for 10 s on the bard and group within 10 m (bard and pets until grouping lands). It is the only Anthem spell allowed a flash and a shake; the spiral column during the cast tells allies to get close. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

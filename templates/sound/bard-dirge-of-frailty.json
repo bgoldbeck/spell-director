@@ -1,0 +1,519 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-dirge-of-frailty",
+  "name": "Dirge of Frailty",
+  "description": "A Sparkfall Bard curse. A slow, falling dirge: a drooping violet-black stave sags out from the lute and drapes over the enemy like a shroud, its notes sliding down and off it; a cracked ring sinks into the ground under them and for fifteen seconds dull notes keep sliding off them as their guard weakens.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "armor",
+    "bard",
+    "curse",
+    "debuff",
+    "dirge",
+    "discord",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Dirge of Frailty: -20 armor on an enemy for 15 s"
+  },
+  "timing": {
+    "duration_ms": 5200,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 3000,
+      "end_ms": 4500
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.4,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.0,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A sagging dark stave drapes over the enemy; notes slide down off them and a cracked ring sinks under their feet.",
+      "side": "The stave reads as a drooping arc settling over the enemy's shoulders; notes run down it to the ground.",
+      "top": "A dark, cracked ring contracts under the enemy, over a dim violet glyph circle.",
+      "three_quarter": "Hero view. A drooping stave settles over the enemy like a shroud, notes slide off, the ground ring sinks inward."
+    }
+  },
+  "palette": {
+    "core": "#F3E2FF",
+    "primary": "#A55CFF",
+    "secondary": "#4A1E7A",
+    "accent": "#FF7AD9",
+    "shadow": "#120A1C"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "dirge",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "A slow falling phrase; violet-black notes leak from the lute and droop toward the ground."
+    },
+    {
+      "id": "drape",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1250,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.8
+      },
+      "intent": "The stave sags across to the enemy and drapes over them."
+    },
+    {
+      "id": "sink",
+      "phase": "impact",
+      "start_ms": 1150,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.9,
+        "to": 0.3
+      },
+      "intent": "A cracked ring CONTRACTS into the ground under the enemy: their guard sinks."
+    },
+    {
+      "id": "frail",
+      "phase": "impact",
+      "start_ms": 1250,
+      "end_ms": 4500,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.45,
+        "to": 0.45
+      },
+      "intent": "While it lasts, dull notes keep sliding down off the enemy."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 4500,
+      "end_ms": 5200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.45,
+        "to": 0.0
+      },
+      "intent": "The shroud thins and lifts away."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "dirge"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The lute glows a dim bruised violet, like a lamp burning low.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "dirge"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "drooping-notes",
+      "type": "sparks",
+      "beats": [
+        "dirge"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 9,
+      "params": {
+        "count": 8,
+        "speed": 40,
+        "speed_spread": 0.4,
+        "gravity": 90,
+        "lifetime_ms": 900,
+        "size_px": 7,
+        "spread_deg": 60,
+        "drag": 0.5,
+        "emit_ms": 800,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Heavy violet-black notes leaking from the lute and drooping to the ground.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shroud-stave",
+      "type": "motif",
+      "beats": [
+        "drape",
+        "sink",
+        "frail"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "shape": "banner",
+        "count": 1,
+        "height_px": 110,
+        "orbit_radius_px": 0,
+        "sway_px": 6,
+        "sway_hz": 0.4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A drooping violet-black stave of five frayed lines draped over the enemy's shoulders like a shroud, notes sliding down it.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sink-ring",
+      "type": "ring",
+      "beats": [
+        "sink"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 4,
+      "params": {
+        "start_radius_px": 140,
+        "end_radius_px": 25,
+        "thickness_px": 14,
+        "softness": 0.5,
+        "ease": "ease_in",
+        "arc_deg": 320
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A cracked violet ring closing INWARD and sinking into the ground under the enemy.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "dim-glyph",
+      "type": "decal",
+      "beats": [
+        "sink",
+        "frail",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 55,
+        "spin_deg_per_s": -12,
+        "lifetime_ms": 3700,
+        "fade_ms": 700,
+        "detail": 0.6
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A dim violet glyph circle of broken stave lines under the enemy, turning backwards.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "sliding-notes",
+      "type": "sparks",
+      "beats": [
+        "frail",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 15,
+        "speed_spread": 0.4,
+        "gravity": 70,
+        "lifetime_ms": 1200,
+        "size_px": 6,
+        "spread_deg": 20,
+        "drag": 0.6,
+        "height_px": 100,
+        "emit_radius_px": 20,
+        "emit_ms": 1800,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Dull violet notes sliding down off the enemy and dropping to the ground.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "murk",
+      "type": "smoke",
+      "beats": [
+        "frail"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 2,
+      "params": {
+        "count": 8,
+        "size_px": 50,
+        "rise_speed": 5,
+        "spread_px": 40,
+        "opacity": 0.35,
+        "lifetime_ms": 1400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A thin bruise-dark murk pooling round the enemy's feet.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "violet-light",
+      "type": "light",
+      "beats": [
+        "drape",
+        "sink"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A dim violet light on the cursed enemy.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "dirge-sound",
+      "type": "sound_cue",
+      "beats": [
+        "dirge"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.45,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "drape-sound",
+      "type": "sound_cue",
+      "beats": [
+        "drape"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.4,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "sink-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sink"
+      ],
+      "params": {
+        "cue": "drain",
+        "gain": 0.5,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Shroud sway and slide paths change per cast."
+  },
+  "director_notes": "Dirge of Frailty: -20 armour for 15 s. The read is WEIGHT and SAGGING: a drooping stave like a shroud, notes falling off, and a ring that closes INWARD (the only inward ring in the spellbook, so a weakened enemy reads at a glance). Dark can't glow, so the shroud and murk are alpha-dark and only the edges carry violet light. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

@@ -1,0 +1,569 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-march-of-heroes",
+  "name": "March of Heroes",
+  "description": "A Sparkfall Bard marching song. The bard plays a quick drumming march: amber-gold rings stamp out of the ground on every beat, golden stave lines stream back off the shoulders of everyone it touches like wind in a banner, and their footsteps leave brief gold prints as they stride faster.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "emanate",
+    "area": "group",
+    "duration": "sustained"
+  },
+  "tags": [
+    "anthem",
+    "bard",
+    "buff",
+    "group",
+    "haste",
+    "march",
+    "movement",
+    "song",
+    "sparkfall",
+    "speed"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard March of Heroes: a group speed buff (movement and stamina) from a marching song"
+  },
+  "timing": {
+    "duration_ms": 5000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 2400,
+      "end_ms": 4400
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 2.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.4,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Rings stamp out on the beat, then gold stave lines stream back off the marchers' shoulders as they move.",
+      "side": "The best read of SPEED: the stave lines trail behind the marchers horizontally like streamers, gold prints under their feet.",
+      "top": "Three quick rings stamp outward; then streamers trail behind each marcher.",
+      "three_quarter": "Hero view. Beat, beat, beat: rings stamp out, streamers flow back, footprints glow."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FFB63A",
+    "secondary": "#B8650F",
+    "accent": "#FFE7A4",
+    "shadow": "#2A1A08"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "drum-1",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 350,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "Drum beat 1: a ring stamps out of the ground."
+    },
+    {
+      "id": "drum-2",
+      "phase": "anticipation",
+      "start_ms": 330,
+      "end_ms": 680,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "Drum beat 2: a ring stamps out of the ground."
+    },
+    {
+      "id": "drum-3",
+      "phase": "release",
+      "start_ms": 660,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "Beat 3: the march lands: everyone in the circle lights up and the streamers unfurl."
+    },
+    {
+      "id": "march",
+      "phase": "impact",
+      "start_ms": 1100,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5
+      },
+      "intent": "Marching: stave streamers flow back off the shoulders, gold prints flash under each step."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 4400,
+      "end_ms": 5000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "The march fades: the streamers thin out."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "drum-1",
+        "drum-2",
+        "drum-3"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The lute flashing amber on each drumbeat.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "drum-1",
+        "drum-2",
+        "drum-3"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "stamp-1",
+      "type": "ring",
+      "beats": [
+        "drum-1"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 220,
+        "thickness_px": 16,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A hard amber ring stamping out of the ground on the drumbeat.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "stamp-2",
+      "type": "ring",
+      "beats": [
+        "drum-2"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 220,
+        "thickness_px": 16,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A hard amber ring stamping out of the ground on the drumbeat.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "stamp-3",
+      "type": "ring",
+      "beats": [
+        "drum-3"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "core",
+      "z": 5,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 220,
+        "thickness_px": 22,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The third, brightest ring: the march lands.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "stamp-dust",
+      "type": "sparks",
+      "beats": [
+        "drum-1",
+        "drum-2",
+        "drum-3"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 2,
+      "params": {
+        "count": 10,
+        "speed": 80,
+        "speed_spread": 0.5,
+        "gravity": 400,
+        "lifetime_ms": 400,
+        "size_px": 3,
+        "spread_deg": 360,
+        "drag": 0.4,
+        "emit_radius_px": 40,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grit jumping off the ground on each beat.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "streamers",
+      "type": "motif",
+      "beats": [
+        "march",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "shape": "banner",
+        "count": 2,
+        "height_px": 140,
+        "side_px": 18,
+        "forward_px": -20,
+        "wave": 0.6,
+        "wave_hz": 2.5,
+        "glow": 0.7
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Amber-gold stave lines streaming back off the marchers' shoulders like banners in a headwind.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "footprints",
+      "type": "decal",
+      "beats": [
+        "march"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 0,
+      "params": {
+        "shape": "burn",
+        "radius_px": 14,
+        "lifetime_ms": 3300,
+        "fade_ms": 250
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "Brief gold footprints flashing under each stride and fading at once.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 0.4
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "heel-sparks",
+      "type": "sparks",
+      "beats": [
+        "march"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 24,
+        "speed": 40,
+        "speed_spread": 0.6,
+        "gravity": -20,
+        "lifetime_ms": 500,
+        "size_px": 2,
+        "spread_deg": 90,
+        "drag": 0.5,
+        "emit_ms": 3300,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Gold motes kicked up off the heels.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "march-light",
+      "type": "light",
+      "beats": [
+        "drum-3"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 4,
+        "energy": 1.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A quick amber flash on the last beat.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "drum-sound",
+      "type": "sound_cue",
+      "beats": [
+        "drum-1",
+        "drum-2",
+        "drum-3"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.55,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "march-sound",
+      "type": "sound_cue",
+      "beats": [
+        "drum-3"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.4,
+        "pitch": 1.3
+      }
+    },
+    {
+      "id": "streamer-sound",
+      "type": "sound_cue",
+      "beats": [
+        "march"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.2,
+        "pitch": 1.4
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Streamer wave and dust change per cast; the three drumbeats are fixed 330 ms apart."
+  },
+  "director_notes": "March of Heroes is the Bard's group speed song (Lisa asked for a group speed spell): +25% movement speed and faster stamina recovery for 20 s on the bard and their group within 10 m. Until party grouping lands it covers the bard (and pets). The read is SPEED, so the side view is the hero for the buff: streamers trailing horizontally like a banner in a headwind, and footprints that flash. The cast is a 3-beat drum so it feels like a march. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}

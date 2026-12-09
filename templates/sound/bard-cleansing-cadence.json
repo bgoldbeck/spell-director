@@ -1,0 +1,450 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "sound-bard-cleansing-cadence",
+  "name": "Cleansing Cadence",
+  "description": "A Sparkfall Bard cleanse. A bright resolving cadence: a ring of clear green-gold stave spins down over the ally from head to feet like a hoop, and as it passes, dark motes of the affliction are shaken off and burn away into white sparks; a clean chime rings out.",
+  "element": "sound",
+  "line": "Bard",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "utility",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "allies",
+    "bard",
+    "cleanse",
+    "dispel",
+    "hoop",
+    "melody",
+    "song",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Bard Cleansing Cadence: remove harmful conditions from a friendly target or yourself"
+  },
+  "timing": {
+    "duration_ms": 1800,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.2,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.8,
+      "distribution": "even"
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A bright hoop of stave light drops over the ally from head to feet, shaking dark motes off them that burn to white sparks.",
+      "side": "The hoop reads as a bright horizontal line sweeping down the ally's body.",
+      "top": "A bright ring narrowing onto the ally, then a burst of white sparks and a clean ring on the ground.",
+      "three_quarter": "Hero view. The hoop sweeps down the ally, dark motes are flung off and burn white, a clean ring rolls out."
+    }
+  },
+  "palette": {
+    "core": "#F4FBE2",
+    "primary": "#B9E06C",
+    "secondary": "#5E9A3A",
+    "accent": "#FFE29A",
+    "shadow": "#1E2A14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.3,
+    "saturation": 0.7,
+    "bloom": 0.6,
+    "notes": "Sound made visible as believable light: notation and stave lines drawn in luminous, softly bloomed light hanging in real air, lit dust motes, warm instrument glow on the bard. Never cartoon outlines, flat shapes or neon UI rings; every ring has a soft leading edge and a fading interference trail like a ripple in still water."
+  },
+  "beats": [
+    {
+      "id": "cadence",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 0.9
+      },
+      "intent": "A resolving cadence: the hoop forms above the ally's head, spinning."
+    },
+    {
+      "id": "sweep",
+      "phase": "release",
+      "start_ms": 900,
+      "end_ms": 1250,
+      "intensity": {
+        "shape": "ease_in_out",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The hoop sweeps down the ally's body; dark motes are shaken off."
+    },
+    {
+      "id": "clear",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "Clean: the motes burn into white sparks and a clear ring rolls out."
+    },
+    {
+      "id": "chime",
+      "phase": "dissipation",
+      "start_ms": 1450,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "A clean chime rings and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "instrument-glow",
+      "type": "glow",
+      "beats": [
+        "cadence"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Light gathering in the lute's strings as the bard strums, brightening with each stroke.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "strum-motes",
+      "type": "sparks",
+      "beats": [
+        "cadence"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "gather_px": 80,
+        "swirl": 0.4,
+        "emit_ms": 400
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Specks of light drawn into the strings as the chord is struck.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hoop",
+      "type": "ring",
+      "beats": [
+        "cadence",
+        "sweep"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 8,
+      "params": {
+        "start_radius_px": 38,
+        "end_radius_px": 34,
+        "thickness_px": 6,
+        "softness": 0.5,
+        "ease": "linear",
+        "height_px": 120
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A spinning hoop of bright green-gold stave light sweeping down over the ally from head to feet.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "affliction",
+      "type": "sparks",
+      "beats": [
+        "sweep"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 9,
+      "params": {
+        "count": 20,
+        "speed": 90,
+        "speed_spread": 0.5,
+        "gravity": -40,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "height_px": 60,
+        "emit_radius_px": 20,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Dark motes of the affliction shaken off the ally as the hoop passes.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 0.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "burn-white",
+      "type": "sparks",
+      "beats": [
+        "clear"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 26,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": -30,
+        "lifetime_ms": 450,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.5,
+        "height_px": 60,
+        "emit_radius_px": 25,
+        "streak_ms": 40
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The motes burning away into white sparks.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.8
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clear-ring",
+      "type": "ring",
+      "beats": [
+        "clear"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 4,
+      "params": {
+        "start_radius_px": 15,
+        "end_radius_px": 100,
+        "thickness_px": 8,
+        "softness": 0.5,
+        "ease": "linear"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A clean green-gold ring rolling out from the ally's feet.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "dissolve": {
+          "pattern": "perlin",
+          "edge_width": 0.25,
+          "edge_color": "accent"
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clean-glow",
+      "type": "glow",
+      "beats": [
+        "clear"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A short clean white-green glow on the ally.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clear-light",
+      "type": "light",
+      "beats": [
+        "sweep",
+        "clear"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 1.2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A bright clean light on the ally.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "cadence-sound",
+      "type": "sound_cue",
+      "beats": [
+        "cadence"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.45,
+        "pitch": 1.3
+      }
+    },
+    {
+      "id": "sweep-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sweep"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.35,
+        "pitch": 1.5
+      }
+    },
+    {
+      "id": "chime-sound",
+      "type": "sound_cue",
+      "beats": [
+        "clear"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.45,
+        "pitch": 1.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Hoop spin and mote spray change per cast."
+  },
+  "director_notes": "Cleansing Cadence removes harmful, dispellable conditions from an ally or the bard. The hoop sweeping down the body is the read (a cleanse 'passes over' you); the dark motes being shaken off and burning white show something was removed. Short and bright, a 1 s cast. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+}
