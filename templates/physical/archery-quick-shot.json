@@ -1,0 +1,481 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-quick-shot",
+  "name": "Quick Shot",
+  "description": "A Sparkfall archery shot. A fast half-draw and release: the string snaps, a cedar arrow leaves the bow with a thin silver streak of torn air behind it and thunks into the target, throwing a few splinters and a small puff of dust.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "damage",
+    "fast",
+    "single-target",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Quick Shot: 0.8 s draw, 50% weapon damage plus 4-6, 30 m"
+  },
+  "timing": {
+    "duration_ms": 1500,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 300,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "From behind the archer: a quick flick of the string, a thin streak racing away and a small dust pop on the target.",
+      "side": "Best read: a straight thin silver streak between bow and target, the arrow at its head.",
+      "top": "A short bright line from archer to target and a small scuff at the target's feet.",
+      "three_quarter": "Hero view. Glint at the bow, the arrow and its streak, the stick and the dust pop."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#D9E2EC",
+    "secondary": "#7D8A99",
+    "accent": "#FFE9B0",
+    "shadow": "#2B2620"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 750,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.7
+      },
+      "intent": "A quick half draw; a glint catches on the arrowhead."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 750,
+      "end_ms": 820,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "The string snaps forward; the arrow leaves."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 800,
+      "end_ms": 1050,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "The arrow flies flat with a thin silver streak of torn air."
+    },
+    {
+      "id": "hit",
+      "phase": "impact",
+      "start_ms": 1030,
+      "end_ms": 1250,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.2
+      },
+      "intent": "Thunk: it sticks and quivers; a few splinters and a dust pop."
+    },
+    {
+      "id": "settle",
+      "phase": "dissipation",
+      "start_ms": 1200,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "The stuck arrow stops quivering; dust drifts away."
+    }
+  ],
+  "layers": [
+    {
+      "id": "draw-glint",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "speed": 0,
+        "lifetime_ms": 400,
+        "size_px": 10,
+        "spread_deg": 0,
+        "emit_ms": 1
+      },
+      "shader": {
+        "material": "organic",
+        "look": "The bowstring creaks back to the cheek; a pinpoint glint of focus catches on the arrowhead.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "draw-motes",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 30,
+        "speed_spread": 0.6,
+        "gravity": -10,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 500,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few sunlit dust motes stirred by the draw, drifting round the bow hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight",
+        "hit",
+        "settle"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 180,
+        "arc_height_px": 0,
+        "travel_ease": "linear",
+        "stick": true
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A cedar arrow with a steel broadhead and grey-goose vanes, spinning slowly about its shaft.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "release-ring",
+      "type": "ring",
+      "beats": [
+        "release"
+      ],
+      "anchor": "caster_hand",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "start_radius_px": 4,
+        "end_radius_px": 30,
+        "thickness_px": 3,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A small puff of air off the bowstring as it snaps forward.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hit-ring",
+      "type": "ring",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 60,
+        "thickness_px": 6,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A short ring of displaced air popping off the target as the arrow strikes.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hit-splinters",
+      "type": "sparks",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 11,
+      "params": {
+        "count": 12,
+        "speed": 220,
+        "speed_spread": 0.6,
+        "gravity": 400,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 140,
+        "drag": 0.3,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Wood splinters, bark chips and grit thrown back off the hit.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-dust",
+      "type": "smoke",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 3,
+      "params": {
+        "count": 6,
+        "size_px": 40,
+        "rise_speed": 25,
+        "spread_px": 30,
+        "spread_speed": 90,
+        "opacity": 0.35,
+        "lifetime_ms": 900
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "A sunlit puff of dust kicked off the target.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-scuff",
+      "type": "decal",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "crater",
+        "radius_px": 30,
+        "lifetime_ms": 1600,
+        "fade_ms": 600
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A small fresh scuff of thrown grit where the arrow hit.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "draw-sound",
+      "type": "sound_cue",
+      "beats": [
+        "draw"
+      ],
+      "params": {
+        "cue": "swing",
+        "gain": 0.25,
+        "pitch": 0.6,
+        "size": "small"
+      }
+    },
+    {
+      "id": "release-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.5,
+        "pitch": 1.3,
+        "size": "small"
+      }
+    },
+    {
+      "id": "hit-sound",
+      "type": "sound_cue",
+      "beats": [
+        "hit"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.55,
+        "pitch": 1.2,
+        "size": "small"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Streak length and splinter spray change per shot; the flight speed is the server's projectile speed (32 m/s)."
+  },
+  "director_notes": "Quick Shot is the archer's bread-and-butter shot (0.8 s draw, 0.6 s cooldown, 3 stamina): it must be fast, light and quiet so a stream of them never tires the eye. The thin silver streak is the whole signature. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}
