@@ -1,0 +1,489 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-archery-blast-arrow",
+  "name": "Blast Arrow",
+  "description": "A Sparkfall archery trick shot. An arrow carrying a small clay powder pot is loosed at a spot on the ground; the fuse sputters as it flies in a low arc, and it bursts in an orange black-powder blast that throws grit and pottery shards, rolls a ring of dust outward and leaves a sooty scorch.",
+  "element": "fire",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "ground_aoe",
+    "duration": "instant"
+  },
+  "tags": [
+    "archery",
+    "area",
+    "arrow",
+    "bow",
+    "explosion",
+    "ground-targeted",
+    "powder",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Blast Arrow: ground target, 4 m radius fire damage"
+  },
+  "timing": {
+    "duration_ms": 2200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "point",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 2.2,
+      "distribution": "even"
+    },
+    "targets": {
+      "layout": "splash",
+      "radius": 2.2
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 500,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A sputtering arrow arcs in; an orange blast and a dust ring.",
+      "side": "The low arc reads, then the blast column and the dust ring.",
+      "top": "A dust ring rolling out over a sooty scorch.",
+      "three_quarter": "Hero view. Fuse sparks in flight, blast, shards, dust ring, scorch."
+    }
+  },
+  "palette": {
+    "core": "#FFF3C4",
+    "primary": "#FF8A1F",
+    "secondary": "#B8370B",
+    "accent": "#FFD15C",
+    "shadow": "#1C120D"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 0.8
+      },
+      "intent": "The fuse is lit at the bow and sputters."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1030,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "Release."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1010,
+      "end_ms": 1300,
+      "intensity": {
+        "shape": "flicker",
+        "from": 0.8,
+        "to": 0.9,
+        "flicker_hz": 12
+      },
+      "intent": "A low arc trailing fuse sparks."
+    },
+    {
+      "id": "blast",
+      "phase": "impact",
+      "start_ms": 1280,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "Bang: an orange powder blast, shards and grit, a dust ring rolling out."
+    },
+    {
+      "id": "smoke",
+      "phase": "dissipation",
+      "start_ms": 1550,
+      "end_ms": 2200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "Grey-brown powder smoke rolls up; the scorch remains."
+    }
+  ],
+  "layers": [
+    {
+      "id": "fuse",
+      "type": "sparks",
+      "beats": [
+        "draw",
+        "flight"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 60,
+        "gravity": 200,
+        "lifetime_ms": 200,
+        "size_px": 2,
+        "spread_deg": 180,
+        "emit_ms": 1200
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Fuse sparks sputtering off the powder pot.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 180,
+        "arc_height_px": 82,
+        "travel_ease": "linear",
+        "stick": false
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "An arrow with a small clay powder pot lashed behind its head.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "blast-flash",
+      "type": "flash",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 90,
+        "scope": "local"
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A short orange-white powder flash.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blast-fire",
+      "type": "sparks",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 30,
+        "speed": 260,
+        "speed_spread": 0.6,
+        "gravity": 100,
+        "lifetime_ms": 450,
+        "size_px": 6,
+        "spread_deg": 360,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "An orange ball of burning powder.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shards",
+      "type": "sparks",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 10,
+      "params": {
+        "count": 18,
+        "speed": 300,
+        "speed_spread": 0.5,
+        "gravity": 500,
+        "lifetime_ms": 700,
+        "size_px": 3,
+        "spread_deg": 360,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Pottery shards and grit thrown out.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "dust-ring",
+      "type": "ring",
+      "beats": [
+        "blast",
+        "smoke"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "shadow",
+      "z": 4,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 248,
+        "thickness_px": 30,
+        "softness": 0.9,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A ring of dust rolling out across the ground.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "powder-smoke",
+      "type": "smoke",
+      "beats": [
+        "blast",
+        "smoke"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 3,
+      "params": {
+        "count": 14,
+        "size_px": 70,
+        "rise_speed": 40,
+        "spread_px": 40,
+        "spread_speed": 120,
+        "opacity": 0.5,
+        "lifetime_ms": 1500
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "Thick grey-brown black-powder smoke rolling up.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "scorch",
+      "type": "decal",
+      "beats": [
+        "blast",
+        "smoke"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "scorch",
+        "radius_px": 138,
+        "lifetime_ms": 2500,
+        "fade_ms": 800
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A sooty black-powder scorch with radial soot streaks.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "blast-light",
+      "type": "light",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 6,
+        "energy": 3.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A sharp orange flash of light.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blast-shake",
+      "type": "camera_shake",
+      "beats": [
+        "blast"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 20
+      }
+    },
+    {
+      "id": "fuse-sound",
+      "type": "sound_cue",
+      "beats": [
+        "draw",
+        "flight"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.3,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "blast-sound",
+      "type": "sound_cue",
+      "beats": [
+        "blast"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.8,
+        "pitch": 1.1
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Shard spray and smoke shapes change per shot."
+  },
+  "director_notes": "Blast Arrow: fire damage to everyone within 4 m of a picked spot. Black POWDER, not magic: an orange flash, dirty smoke, grit and a scorch. The dust ring shows the radius from the top camera. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

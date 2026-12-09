@@ -1,0 +1,393 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-barbed-arrow",
+  "name": "Barbed Arrow",
+  "description": "A Sparkfall archery shot. A cruel hooked arrowhead bites in and stays: a wet red spray on the hit, and for twelve seconds the wound weeps, with dark drops falling to the ground every couple of seconds and a growing spatter at the feet.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bleed",
+    "bow",
+    "damage-over-time",
+    "sparkfall",
+    "wound"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Barbed Arrow: bleeds for 12 s (a tick every 2 s)"
+  },
+  "timing": {
+    "duration_ms": 4200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 500,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A hooked arrow bites in with a red spray; drops fall on each tick.",
+      "side": "The drops read best from the side, falling from the wound to the ground.",
+      "top": "A spreading dark spatter at the target's feet.",
+      "three_quarter": "Hero view. Hooked head, red spray, weeping wound, growing spatter."
+    }
+  },
+  "palette": {
+    "core": "#FFE2D6",
+    "primary": "#B3261E",
+    "secondary": "#5E0F0B",
+    "accent": "#E8C9A8",
+    "shadow": "#1A0605"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.7
+      },
+      "intent": "A steady draw; the barbs catch the light."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1030,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "Release."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1010,
+      "end_ms": 1250,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "Flight."
+    },
+    {
+      "id": "bite",
+      "phase": "impact",
+      "start_ms": 1230,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.4
+      },
+      "intent": "The barbs bite: a wet red spray."
+    },
+    {
+      "id": "bleed",
+      "phase": "impact",
+      "start_ms": 1450,
+      "end_ms": 3900,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.35,
+        "to": 0.35
+      },
+      "intent": "The wound weeps: dark drops fall on each tick."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3900,
+      "end_ms": 4200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.35,
+        "to": 0.0
+      },
+      "intent": "The bleeding stops; the spatter dries."
+    }
+  ],
+  "layers": [
+    {
+      "id": "draw-glint",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "speed": 0,
+        "lifetime_ms": 400,
+        "size_px": 10,
+        "spread_deg": 0,
+        "emit_ms": 1
+      },
+      "shader": {
+        "material": "organic",
+        "look": "The bowstring creaks back to the cheek; a pinpoint glint of focus catches on the arrowhead.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "draw-motes",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 30,
+        "speed_spread": 0.6,
+        "gravity": -10,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 500,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few sunlit dust motes stirred by the draw, drifting round the bow hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight",
+        "bite",
+        "bleed"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 180,
+        "arc_height_px": 0,
+        "travel_ease": "linear",
+        "stick": true
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A barbed iron arrowhead with backward hooks.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "bite-spray",
+      "type": "sparks",
+      "beats": [
+        "bite"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 16,
+        "speed": 180,
+        "speed_spread": 0.6,
+        "gravity": 700,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 90,
+        "height_px": 60,
+        "look": "droplet"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A wet dark-red spray off the wound.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "weeping-drops",
+      "type": "sparks",
+      "beats": [
+        "bleed"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "count": 3,
+        "speed": 10,
+        "gravity": 600,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 20,
+        "height_px": 60,
+        "emit_ms": 2400,
+        "look": "droplet"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Dark drops falling from the wound on each tick.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "spatter",
+      "type": "decal",
+      "beats": [
+        "bleed",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "splash",
+        "radius_px": 30,
+        "grow_ms": 2400,
+        "lifetime_ms": 2700,
+        "fade_ms": 500
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A dark red spatter on the ground growing with each tick.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "bite-sound",
+      "type": "sound_cue",
+      "beats": [
+        "bite"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.5,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Spray direction follows the arrow."
+  },
+  "director_notes": "Barbed Arrow: a bleed (physical damage every 2 s for 12 s). Wound family: the only arrow that leaves red. Keep the drops small and dark: realistic, not gory, and quiet enough for several bleeding enemies at once. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

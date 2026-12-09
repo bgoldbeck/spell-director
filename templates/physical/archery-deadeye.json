@@ -1,0 +1,442 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-deadeye",
+  "name": "Deadeye",
+  "description": "A Sparkfall archery shot. The longest draw there is: the archer holds still at full draw while everything else seems to slow; silver lines of sight converge from the bow onto the target and a single star glint swells on the arrowhead. On release the arrow crosses forty-five metres in a heartbeat, a bright silver line, and strikes with a sharp crack, a ring of torn air and a spray of dust.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "damage",
+    "execute",
+    "long-range",
+    "single-target",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Deadeye: 2.8 s draw, 200% weapon damage plus 20-28, 45 m"
+  },
+  "timing": {
+    "duration_ms": 3800,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 4.0,
+    "footprint": {
+      "shape": "line",
+      "length": 4.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 2300,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Converging sight lines, a swelling glint, then a bright straight line and a hard hit.",
+      "side": "The converging lines read as a long narrowing wedge from bow to target.",
+      "top": "A thin wedge of sight lines, then a bright line and a ring at the target.",
+      "three_quarter": "Hero view. Long draw with converging lines and a star glint, a near-instant bright shot, a big ring."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#D9E2EC",
+    "secondary": "#7D8A99",
+    "accent": "#FFE9B0",
+    "shadow": "#2B2620"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2750,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 1.0
+      },
+      "intent": "A long still draw; sight lines converge on the target and a star glint swells on the head."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 2750,
+      "end_ms": 2830,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Release: the glint flashes."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 2810,
+      "end_ms": 2980,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "A bright silver line crosses the distance in an instant."
+    },
+    {
+      "id": "hit",
+      "phase": "impact",
+      "start_ms": 2960,
+      "end_ms": 3300,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.2
+      },
+      "intent": "A sharp crack: a big ring of torn air, dust and splinters."
+    },
+    {
+      "id": "settle",
+      "phase": "dissipation",
+      "start_ms": 3250,
+      "end_ms": 3800,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "Dust drifts; the line frays away."
+    }
+  ],
+  "layers": [
+    {
+      "id": "star-glint",
+      "type": "sparks",
+      "beats": [
+        "draw",
+        "release"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "count": 1,
+        "steady": true,
+        "size_px": 18
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A single star glint swelling on the arrowhead, four long thin rays.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sight-lines",
+      "type": "beam",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "width_px": 1,
+        "grow_ms": 2000
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Three faint silver lines of sight converging from the bow onto the target.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight",
+        "hit",
+        "settle"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 320,
+        "arc_height_px": 0,
+        "travel_ease": "linear",
+        "stick": true
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A broadhead arrow so fast it is mostly its bright silver line.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-ring",
+      "type": "ring",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 140,
+        "thickness_px": 6,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A short ring of displaced air popping off the target as the arrow strikes.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hit-splinters",
+      "type": "sparks",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 11,
+      "params": {
+        "count": 12,
+        "speed": 220,
+        "speed_spread": 0.6,
+        "gravity": 400,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 140,
+        "drag": 0.3,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Wood splinters, bark chips and grit thrown back off the hit.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-dust",
+      "type": "smoke",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 3,
+      "params": {
+        "count": 6,
+        "size_px": 40,
+        "rise_speed": 25,
+        "spread_px": 30,
+        "spread_speed": 90,
+        "opacity": 0.35,
+        "lifetime_ms": 900
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "A sunlit puff of dust kicked off the target.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-scuff",
+      "type": "decal",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "crater",
+        "radius_px": 55,
+        "lifetime_ms": 1600,
+        "fade_ms": 600
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A raw scar of thrown earth and grit under the target.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-shake",
+      "type": "camera_shake",
+      "beats": [
+        "hit"
+      ],
+      "params": {
+        "amplitude_px": 5,
+        "frequency_hz": 18
+      }
+    },
+    {
+      "id": "draw-sound",
+      "type": "sound_cue",
+      "beats": [
+        "draw"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.4,
+        "pitch": 0.4
+      }
+    },
+    {
+      "id": "release-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "crack",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "hit-sound",
+      "type": "sound_cue",
+      "beats": [
+        "hit"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.85,
+        "pitch": 0.6,
+        "size": "large"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Line convergence is fixed; dust varies."
+  },
+  "director_notes": "Deadeye: the archer's finisher (2.8 s draw, 20 s cooldown, 16 stamina, 45 m). Everything is in the DRAW: the converging sight lines and swelling glint telegraph it to everyone nearby. The shot itself is almost instant. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

@@ -1,0 +1,312 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-steady-aim",
+  "name": "Steady Aim",
+  "description": "A Sparkfall archery stance. The archer plants their feet and slows their breath: the world seems to still around them, a thin silver ring of focus settles at eye level and the dust at their feet stops drifting. For twelve seconds a faint silver glint sits in their eyes and their draws come faster and hit harder.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "buff",
+    "focus",
+    "haste",
+    "self",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Steady Aim: 12 s of faster draws and +10 attack power"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 1.2,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.8,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 100,
+        "duration_ms": 400,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A silver ring settles at eye level; a glint holds in the eyes.",
+      "side": "The eye-level ring reads as a thin bright line; dust hangs still round the feet.",
+      "top": "A calm silver circle at the archer's feet.",
+      "three_quarter": "Hero view. Settling focus ring, still dust, eye glint while it lasts."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#D9E2EC",
+    "secondary": "#7D8A99",
+    "accent": "#FFE9B0",
+    "shadow": "#2B2620"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "breath",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "The archer plants and breathes out; dust round the feet slows to a stop."
+    },
+    {
+      "id": "focus",
+      "phase": "release",
+      "start_ms": 500,
+      "end_ms": 700,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "A thin silver ring of focus settles at eye level."
+    },
+    {
+      "id": "steady",
+      "phase": "impact",
+      "start_ms": 650,
+      "end_ms": 3700,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.35,
+        "to": 0.35
+      },
+      "intent": "Steady: a faint glint in the eyes, a calm circle at the feet."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3700,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.35,
+        "to": 0.0
+      },
+      "intent": "Focus slips."
+    }
+  ],
+  "layers": [
+    {
+      "id": "focus-ring",
+      "type": "ring",
+      "beats": [
+        "focus"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "start_radius_px": 80,
+        "end_radius_px": 20,
+        "thickness_px": 2,
+        "softness": 0.6,
+        "ease": "ease_in",
+        "height_px": 95
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A thin silver ring of focus closing to eye level.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "calm-circle",
+      "type": "decal",
+      "beats": [
+        "focus",
+        "steady",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 40,
+        "lifetime_ms": 3200,
+        "fade_ms": 300
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A faint calm silver circle at the archer's feet.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "still-dust",
+      "type": "sparks",
+      "beats": [
+        "breath",
+        "steady"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 12,
+        "speed": 6,
+        "gravity": 0,
+        "lifetime_ms": 2500,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.95,
+        "emit_radius_px": 35,
+        "emit_ms": 3000,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Dust motes hanging motionless round the feet.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "eye-glint",
+      "type": "sparks",
+      "beats": [
+        "steady",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "steady": true,
+        "height_px": 98,
+        "size_px": 4
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A faint silver glint in the archer's eyes.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breath-sound",
+      "type": "sound_cue",
+      "beats": [
+        "breath"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.2,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "focus-sound",
+      "type": "sound_cue",
+      "beats": [
+        "focus"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.2,
+        "pitch": 1.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Mote positions change per cast."
+  },
+  "director_notes": "Steady Aim: +10 attack power and 15% haste for 12 s, instant, 30 s cooldown. Read: STILLNESS. The world quiets round the archer; only one thin ring and a glint. No auras, no colour. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

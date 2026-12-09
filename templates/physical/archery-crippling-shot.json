@@ -1,0 +1,430 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-crippling-shot",
+  "name": "Crippling Shot",
+  "description": "A Sparkfall archery shot aimed low. The arrow flies in flat and takes the target in the leg: a dark red streak, a jolt and a stagger, and for six seconds a hobbled limp: dragging scuff marks in the dust behind them and a dull iron shackle of strain round the ankle.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "control",
+    "hamstring",
+    "slow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Crippling Shot: 1.0 s draw, 40% slower movement for 6 s"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 500,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A low arrow, a jolt at the leg, then dragging dust at the feet.",
+      "side": "The arrow arrives low, at knee height; the stagger and the dragging scuffs read well.",
+      "top": "Scuffed drag marks trailing behind the target.",
+      "three_quarter": "Hero view. Low arrow, leg hit, dull ankle shackle and drag marks while slowed."
+    }
+  },
+  "palette": {
+    "core": "#F2EEE6",
+    "primary": "#A9A196",
+    "secondary": "#5B5248",
+    "accent": "#C8D4E0",
+    "shadow": "#1F1A15"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.7
+      },
+      "intent": "A low aim; the glint drops to the target's legs."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1030,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "Release."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1010,
+      "end_ms": 1250,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "The arrow flies flat and low."
+    },
+    {
+      "id": "hit",
+      "phase": "impact",
+      "start_ms": 1230,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.4
+      },
+      "intent": "Takes the leg: a jolt, a red fleck, a stagger of dust."
+    },
+    {
+      "id": "hobbled",
+      "phase": "impact",
+      "start_ms": 1450,
+      "end_ms": 2900,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.35,
+        "to": 0.35
+      },
+      "intent": "Hobbled: an iron ring of strain round the ankle, scuffs dragging in the dust."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 2900,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.35,
+        "to": 0.0
+      },
+      "intent": "The limp eases."
+    }
+  ],
+  "layers": [
+    {
+      "id": "draw-glint",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "speed": 0,
+        "lifetime_ms": 400,
+        "size_px": 10,
+        "spread_deg": 0,
+        "emit_ms": 1
+      },
+      "shader": {
+        "material": "organic",
+        "look": "The bowstring creaks back to the cheek; a pinpoint glint of focus catches on the arrowhead.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "draw-motes",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 30,
+        "speed_spread": 0.6,
+        "gravity": -10,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 500,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few sunlit dust motes stirred by the draw, drifting round the bow hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight",
+        "hit",
+        "hobbled"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 180,
+        "arc_height_px": 0,
+        "travel_ease": "linear",
+        "stick": true
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A broadhead arrow aimed low, a faint dark red streak behind it.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "leg-fleck",
+      "type": "sparks",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 6,
+        "speed": 120,
+        "speed_spread": 0.5,
+        "gravity": 600,
+        "lifetime_ms": 400,
+        "size_px": 3,
+        "spread_deg": 70,
+        "height_px": 25,
+        "look": "droplet"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few dark red flecks off the leg.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "stagger-dust",
+      "type": "smoke",
+      "beats": [
+        "hit"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 3,
+      "params": {
+        "count": 5,
+        "size_px": 35,
+        "rise_speed": 15,
+        "spread_px": 20,
+        "spread_speed": 60,
+        "opacity": 0.3,
+        "lifetime_ms": 800
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "Dust from the stagger.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "ankle-shackle",
+      "type": "motif",
+      "beats": [
+        "hobbled",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "shape": "banner",
+        "count": 1,
+        "height_px": 8,
+        "orbit_radius_px": 12,
+        "orbit_hz": 0.15,
+        "glow": 0.2
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A dull iron-grey ring of strain round the hurt ankle, like a shackle.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 0.3
+        },
+        "emissive": {
+          "hdr": 1.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "drag-scuffs",
+      "type": "decal",
+      "beats": [
+        "hobbled",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "swept",
+        "radius_px": 40,
+        "lifetime_ms": 1700,
+        "fade_ms": 500
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Scuffed drag marks in the dust trailing behind the hobbled target.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-sound",
+      "type": "sound_cue",
+      "beats": [
+        "hit"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.4,
+        "pitch": 1.3,
+        "size": "small"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Drag-mark direction follows the target's movement."
+  },
+  "director_notes": "Crippling Shot: -40% movement for 6 s. Read: HOBBLED. A low hit, then a heavy iron shackle at one ankle and drag marks. Grey Control family, with only a fleck of red at the hit (it is still an arrow wound). Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

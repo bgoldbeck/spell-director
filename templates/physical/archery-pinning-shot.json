@@ -1,0 +1,472 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-pinning-shot",
+  "name": "Pinning Shot",
+  "description": "A Sparkfall archery shot. A long iron bodkin arrow is driven down through the target's footing: on the hit an iron-grey ring of cracked earth slams out round their feet as if the ground were nailed, and for two seconds a cold grey glint holds in the cracks and grit trembles at their feet.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "control",
+    "root",
+    "single-target",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Pinning Shot: 1.1 s draw, 30% weapon damage plus 3-5, roots 2 s"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 600,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A dark arrow, then an iron-grey crack ring nailing the target's feet in place.",
+      "side": "The ring of cracks reads flat on the ground; grit jumps at the feet while they are held.",
+      "top": "Best read: a hard grey crack ring under the target with the arrow hole at its centre.",
+      "three_quarter": "Hero view. Bodkin arrow, crack ring slam, a quiet cold glint in the cracks while rooted."
+    }
+  },
+  "palette": {
+    "core": "#F2EEE6",
+    "primary": "#A9A196",
+    "secondary": "#5B5248",
+    "accent": "#C8D4E0",
+    "shadow": "#1F1A15"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1050,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "A measured draw; the bodkin's needle tip glints."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 1050,
+      "end_ms": 1130,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "Release."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1110,
+      "end_ms": 1350,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "The bodkin flies with a thin grey streak."
+    },
+    {
+      "id": "pin",
+      "phase": "impact",
+      "start_ms": 1330,
+      "end_ms": 1700,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.4
+      },
+      "intent": "Thunk into the footing: a ring of cracked earth slams out; grit jumps."
+    },
+    {
+      "id": "held",
+      "phase": "impact",
+      "start_ms": 1650,
+      "end_ms": 3300,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4
+      },
+      "intent": "Held: a cold glint in the cracks, grit trembling at the feet."
+    },
+    {
+      "id": "release-hold",
+      "phase": "dissipation",
+      "start_ms": 3300,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The root breaks; the cracks dull."
+    }
+  ],
+  "layers": [
+    {
+      "id": "draw-glint",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "speed": 0,
+        "lifetime_ms": 400,
+        "size_px": 10,
+        "spread_deg": 0,
+        "emit_ms": 1
+      },
+      "shader": {
+        "material": "organic",
+        "look": "The bowstring creaks back to the cheek; a pinpoint glint of focus catches on the arrowhead.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "draw-motes",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 30,
+        "speed_spread": 0.6,
+        "gravity": -10,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 500,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few sunlit dust motes stirred by the draw, drifting round the bow hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "arrow",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight",
+        "pin",
+        "held"
+      ],
+      "anchor": "caster_hand",
+      "color": "shadow",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 3,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 180,
+        "arc_height_px": 0,
+        "travel_ease": "linear",
+        "stick": true
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "A long dark iron bodkin arrow.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "pin-ring",
+      "type": "decal",
+      "beats": [
+        "pin",
+        "held",
+        "release-hold"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "params": {
+        "shape": "cracks",
+        "radius_px": 45,
+        "grow_ms": 120,
+        "lifetime_ms": 2300,
+        "fade_ms": 300
+      },
+      "shader": {
+        "material": "stone",
+        "look": "An iron-grey ring of compressed, cracked earth with straight radial cracks round a central arrow hole.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "pin-slam",
+      "type": "ring",
+      "beats": [
+        "pin"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "start_radius_px": 10,
+        "end_radius_px": 80,
+        "thickness_px": 8,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A hard grey ring of air slamming out across the ground.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "pin-grit",
+      "type": "sparks",
+      "beats": [
+        "pin"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 11,
+      "params": {
+        "count": 14,
+        "speed": 160,
+        "speed_spread": 0.6,
+        "gravity": 500,
+        "lifetime_ms": 450,
+        "size_px": 3,
+        "spread_deg": 360,
+        "drag": 0.3,
+        "emit_radius_px": 15,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Grit and chips thrown up by the slam.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "held-tremble",
+      "type": "sparks",
+      "beats": [
+        "held"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 40,
+        "speed_spread": 0.6,
+        "gravity": 500,
+        "lifetime_ms": 300,
+        "size_px": 2,
+        "spread_deg": 30,
+        "emit_ms": 1500,
+        "emit_radius_px": 20,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Grit trembling and hopping at the pinned feet.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "cold-glint",
+      "type": "glow",
+      "beats": [
+        "held"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 2,
+      "params": {
+        "radius_px": 22,
+        "softness": 0.85
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A faint cold silver sheen in the cracks.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "release-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.45,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "pin-sound",
+      "type": "sound_cue",
+      "beats": [
+        "pin"
+      ],
+      "params": {
+        "cue": "crash",
+        "gain": 0.6,
+        "pitch": 1.2,
+        "size": "small"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Crack angles change per shot; the ring lasts the root."
+  },
+  "director_notes": "Pinning Shot roots for 2 s. The read is NAILED TO THE GROUND: an iron crack ring under the feet, visible from the top camera, that stays exactly as long as the root. Grey, not gold: Control shots are iron. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

@@ -1,0 +1,457 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-multishot",
+  "name": "Multishot",
+  "description": "A Sparkfall archery volley. The archer nocks five arrows at once and looses them in a fan: five silver streaks race out across a 50 degree cone, skimming low, and every enemy in it is struck with a thunk and a dust pop; five lines of kicked-up dust trace the fan on the ground.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "emanate",
+    "area": "cone",
+    "duration": "instant"
+  },
+  "tags": [
+    "archery",
+    "arrow",
+    "bow",
+    "cone",
+    "multi-target",
+    "sparkfall",
+    "volley"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Multishot: 12 m, 50 degree cone, up to 5 enemies"
+  },
+  "timing": {
+    "duration_ms": 1800,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "arc",
+      "radius": 3.0,
+      "angle_deg": 50
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 500,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "From behind: five streaks fan out ahead of the archer.",
+      "side": "Low flat streaks skimming over the ground.",
+      "top": "Best read: a 50 degree fan of five dust lines with a pop on each enemy.",
+      "three_quarter": "Hero view. Five arrows, five streaks, dust lines and hit pops across the cone."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#D9E2EC",
+    "secondary": "#7D8A99",
+    "accent": "#FFE9B0",
+    "shadow": "#2B2620"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "Five arrows fanned on the string; glints along the heads."
+    },
+    {
+      "id": "release",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1030,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Release: the fan of arrows leaves at once."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1010,
+      "end_ms": 1300,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Five streaks race out across the cone."
+    },
+    {
+      "id": "hits",
+      "phase": "impact",
+      "start_ms": 1250,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.2
+      },
+      "intent": "Thunks across the cone; dust lines settle."
+    },
+    {
+      "id": "settle",
+      "phase": "dissipation",
+      "start_ms": 1450,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "Dust settles."
+    }
+  ],
+  "layers": [
+    {
+      "id": "draw-glint",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "count": 1,
+        "speed": 0,
+        "lifetime_ms": 400,
+        "size_px": 10,
+        "spread_deg": 0,
+        "emit_ms": 1
+      },
+      "shader": {
+        "material": "organic",
+        "look": "The bowstring creaks back to the cheek; a pinpoint glint of focus catches on the arrowhead.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "draw-motes",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 10,
+        "speed": 30,
+        "speed_spread": 0.6,
+        "gravity": -10,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 500,
+        "look": "ember"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A few sunlit dust motes stirred by the draw, drifting round the bow hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "fan-arrows",
+      "type": "orb",
+      "beats": [
+        "release",
+        "flight"
+      ],
+      "anchor": "caster_hand",
+      "color": "secondary",
+      "z": 7,
+      "params": {
+        "look": "weapon",
+        "shape": "spear",
+        "radius_px": 22,
+        "spin_hz": 0,
+        "spin_axis": "roll",
+        "crackle_count": 0,
+        "trail_ms": 200,
+        "side_offset_px": 82,
+        "travel_ease": "linear"
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "Five broadhead arrows flying out in a fan, each with its silver streak.",
+        "technique": "mesh",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "fan-trace",
+      "type": "decal",
+      "beats": [
+        "flight",
+        "hits",
+        "settle"
+      ],
+      "anchor": "caster",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "swept",
+        "radius_px": 660,
+        "arc_deg": 50,
+        "lifetime_ms": 800,
+        "fade_ms": 400
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Five long lines of kicked-up dust fanning across 50 degrees in front of the archer.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-ring",
+      "type": "ring",
+      "beats": [
+        "hits"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "start_radius_px": 8,
+        "end_radius_px": 50,
+        "thickness_px": 6,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A short ring of displaced air popping off the target as the arrow strikes.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hit-splinters",
+      "type": "sparks",
+      "beats": [
+        "hits"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 11,
+      "params": {
+        "count": 12,
+        "speed": 220,
+        "speed_spread": 0.6,
+        "gravity": 400,
+        "lifetime_ms": 500,
+        "size_px": 3,
+        "spread_deg": 140,
+        "drag": 0.3,
+        "look": "debris"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Wood splinters, bark chips and grit thrown back off the hit.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-dust",
+      "type": "smoke",
+      "beats": [
+        "hits"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 3,
+      "params": {
+        "count": 6,
+        "size_px": 40,
+        "rise_speed": 25,
+        "spread_px": 30,
+        "spread_speed": 90,
+        "opacity": 0.35,
+        "lifetime_ms": 900
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "A sunlit puff of dust kicked off the target.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "hit-scuff",
+      "type": "decal",
+      "beats": [
+        "hits"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 0,
+      "params": {
+        "shape": "crater",
+        "radius_px": 30,
+        "lifetime_ms": 1600,
+        "fade_ms": 600
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A small fresh scuff of thrown grit where the arrow hit.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "release-sound",
+      "type": "sound_cue",
+      "beats": [
+        "release"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.6,
+        "pitch": 1.0,
+        "size": "large"
+      }
+    },
+    {
+      "id": "hits-sound",
+      "type": "sound_cue",
+      "beats": [
+        "hits"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.6,
+        "pitch": 1.1,
+        "repeat_ms": 60
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "The five arrows are evenly spaced; dust varies per cast."
+  },
+  "director_notes": "Multishot is the archer's cone (0.6 s draw, 10 s cooldown, 10 stamina): five arrows in a 12 m, 50 degree fan, nearest five enemies. The fan trace on the ground shows exactly where it hits from the top camera. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}

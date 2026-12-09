@@ -1,0 +1,279 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "physical-archery-hunters-mark",
+  "name": "Hunter's Mark",
+  "description": "A Sparkfall archery technique. The archer sights down an empty bow at the quarry; a thin pale-gold ring with four arrowhead ticks closes in on them like a sight settling, and for twenty seconds a faint gold mark circles at their feet and a small ember-red tick hangs over them, so every archer can see whom the hunter has chosen.",
+  "element": "physical",
+  "line": "Archery",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "archery",
+    "armor",
+    "arrow",
+    "bow",
+    "debuff",
+    "mark",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Archery Hunter's Mark: -15 armor on the target for 20 s"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.2,
+    "footprint": {
+      "shape": "circle",
+      "radius": 0.9,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 200,
+        "duration_ms": 450,
+        "hold_ms": 80
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A gold sight ring closes on the quarry; a red tick hangs over them.",
+      "side": "The tick over the head reads from any distance.",
+      "top": "Best read: a gold ring with four arrowhead ticks under the quarry.",
+      "three_quarter": "Hero view. Closing sight ring, settling ground mark, overhead tick."
+    }
+  },
+  "palette": {
+    "core": "#FFF6DC",
+    "primary": "#F2C35B",
+    "secondary": "#B5452A",
+    "accent": "#FFE7A8",
+    "shadow": "#1E1208"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.35,
+    "saturation": 0.6,
+    "bloom": 0.35,
+    "notes": "A hunter's craft shot like a slow-motion nature documentary: a real cedar arrow with grey-goose fletching, torn air streaking behind it, wood splinters, feathers, dust and grit at the hit, warm daylight on everything. Light only where skill shows: a silver-white glint of focus at the bow, a pale-gold hunter's mark, the fire of a fire arrow. Never neon, never cartoon outlines; air is pale and translucent, dust is lit from the sun."
+  },
+  "beats": [
+    {
+      "id": "sight",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 650,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "The archer sights the quarry; a gold ring closes in round them."
+    },
+    {
+      "id": "mark",
+      "phase": "release",
+      "start_ms": 650,
+      "end_ms": 800,
+      "intensity": {
+        "shape": "spike",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "The ring snaps tight and settles to the ground; a tick appears over them."
+    },
+    {
+      "id": "marked",
+      "phase": "impact",
+      "start_ms": 750,
+      "end_ms": 3700,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4
+      },
+      "intent": "Marked: a faint gold ring at the feet, a small red tick overhead."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3700,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The mark fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "sight-ring",
+      "type": "ring",
+      "beats": [
+        "sight"
+      ],
+      "anchor": "target",
+      "plane": "billboard",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "start_radius_px": 120,
+        "end_radius_px": 30,
+        "thickness_px": 3,
+        "softness": 0.6,
+        "ease": "ease_in",
+        "height_px": 55
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A thin pale-gold ring with four arrowhead ticks closing in on the quarry like a sight settling.",
+        "technique": "procedural",
+        "noise": {
+          "type": "streaks",
+          "scale": 6,
+          "speed": 2,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "distortion": 0.35,
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-mark",
+      "type": "decal",
+      "beats": [
+        "mark",
+        "marked",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 0,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 45,
+        "spin_deg_per_s": 6,
+        "lifetime_ms": 3200,
+        "fade_ms": 300
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A hunter's mark of pale gold and ember red: a thin circle with four inward arrowhead ticks and tally scratches.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "blend": "add"
+    },
+    {
+      "id": "overhead-tick",
+      "type": "sparks",
+      "beats": [
+        "mark",
+        "marked",
+        "fade"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 10,
+      "params": {
+        "glyph": "exclaim",
+        "count": 1,
+        "steady": true,
+        "height_px": 125,
+        "size_px": 7,
+        "bob_px": 2,
+        "bob_hz": 0.8,
+        "look": "glyph"
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A small ember-red arrowhead tick hanging over the quarry.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sight-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sight"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.2,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "mark-sound",
+      "type": "sound_cue",
+      "beats": [
+        "mark"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.25,
+        "pitch": 1.8,
+        "size": "small"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "The ground mark turns slowly; fixed timing."
+  },
+  "director_notes": "Hunter's Mark: -15 armour for 20 s, no damage, 40 m. The only archery skill that is mostly light, so it stays THIN and pale: a sight ring, a ground mark readable from the top camera and a tiny overhead tick. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Archery skill line. Every Archery technique shares one visual language so the line reads at a glance: it is physical, not magic. The arrow is a real Blender model (broadhead, barbed, blunt, bodkin, fire or blast head), the streak behind it is torn air, the hit throws dust, splinters and grit, and the only light is the archer's focus (a silver glint at the bow) and the few trick arrows (fire, powder). Families are told apart by the arrowhead AND the mark it leaves: Precision shots are silver and clean, Control shots crack and nail the ground in iron grey, Wounding shots leave red, trick arrows burn or blast. Textures are Codex paintings (gpt-6.2-sol, high); sounds come from Lisa's SparkfallSources audio library (bow loading, bow-and-arrow, arrow through the air, arrow impact)."
+}
