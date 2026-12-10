@@ -1,0 +1,492 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-crimson-nova",
+  "name": "Crimson Nova",
+  "description": "A Sparkfall Vampire spell. Blood wells up round the vampire's feet and is sucked inward into a throbbing knot of crimson light at their chest; then it bursts outward in a ring of blood and light that splashes every enemy within six metres. Thin pale threads of life-light run back from each one (Bled Dry), and a splatter stays on the ground.",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "applied",
+    "area": "pbae",
+    "duration": "lingering",
+    "also": [
+      "heal"
+    ]
+  },
+  "tags": [
+    "area",
+    "blood",
+    "damage",
+    "drain",
+    "life steal",
+    "nova",
+    "sparkfall",
+    "vampire"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Vampire Crimson Nova: 1 s cast, 12-18 mind damage to enemies within 6 m, Bled Dry heals the caster"
+  },
+  "timing": {
+    "duration_ms": 2600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 6.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6.0,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 300,
+        "hold_ms": 200
+      }
+    ],
+    "targets": {
+      "count": 4,
+      "layout": "splash",
+      "radius": 3,
+      "side": "enemies",
+      "ripple_ms": 60
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Blood drawn in, a throbbing knot, then a big ring of blood bursting out.",
+      "side": "The burst reads as a flat wave of blood skimming the ground.",
+      "top": "Best read: a big ring and the splatter it leaves, six metres across.",
+      "three_quarter": "Hero view. Draw-in, knot, burst ring, splatter and threads back."
+    }
+  },
+  "palette": {
+    "core": "#FFE0E4",
+    "primary": "#D3122C",
+    "secondary": "#6A0612",
+    "accent": "#FF7A8A",
+    "shadow": "#1E0408"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.7,
+    "bloom": 0.45,
+    "notes": "Gothic, predatory and beautiful, like a dark period film lit by candles and the moon: real glossy blood that moves like liquid, crimson light that pulses with a slow heartbeat, black smoke and pale night mist. Light only where the vampire's power shows: the stolen pale-rose life-light, burning crimson eyes, a brand on the ground. Never neon, never cartoon outlines; blood is wet and dark, not glowing paint."
+  },
+  "beats": [
+    {
+      "id": "well",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 950,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "Blood wells up round the feet and is sucked into a knot of light at the chest."
+    },
+    {
+      "id": "burst",
+      "phase": "release",
+      "start_ms": 950,
+      "end_ms": 1150,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The knot bursts: a ring of blood and light blasts outward."
+    },
+    {
+      "id": "splash",
+      "phase": "impact",
+      "start_ms": 1100,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.4
+      },
+      "intent": "The wave splashes over every enemy within six metres."
+    },
+    {
+      "id": "threads",
+      "phase": "dissipation",
+      "start_ms": 1550,
+      "end_ms": 2600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "Pale threads of life-light run back from the victims; a splatter stays."
+    }
+  ],
+  "layers": [
+    {
+      "id": "well-pool",
+      "type": "decal",
+      "beats": [
+        "well"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 0,
+      "blend": "alpha",
+      "params": {
+        "shape": "puddle",
+        "radius_px": 70,
+        "opacity": 0.85,
+        "fade_in_ms": 250,
+        "grow_ms": 900,
+        "start_scale": 0.3,
+        "lifetime_ms": 1200,
+        "fade_ms": 1500,
+        "detail": 0.5
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A glossy pool welling up round the vampire's feet.",
+        "technique": "decal",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "draw-in",
+      "type": "sparks",
+      "beats": [
+        "well"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "droplet",
+        "count": 60,
+        "speed": 120,
+        "gravity": 0,
+        "lifetime_ms": 600,
+        "size_px": 3,
+        "spread_deg": 360,
+        "emit_ms": 800,
+        "gather_px": 180
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "Blood drawn inward along the ground into the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "knot",
+      "type": "glow",
+      "beats": [
+        "well",
+        "burst"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 3
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A throbbing knot of crimson light at the chest.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "burst-flash",
+      "type": "flash",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 200,
+        "peak": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A crimson heartbeat flash as the knot bursts.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blood-wave",
+      "type": "ring",
+      "beats": [
+        "burst",
+        "splash"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 330,
+        "thickness_px": 22,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A wave of blood and crimson light skimming outward over the ground.",
+        "technique": "procedural",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 2
+        },
+        "distortion": 0.2,
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spray",
+      "type": "sparks",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "droplet",
+        "count": 150,
+        "speed": 620,
+        "speed_spread": 0.5,
+        "gravity": 1100,
+        "lifetime_ms": 700,
+        "size_px": 3.6,
+        "spread_deg": 360,
+        "drag": 0.15,
+        "emit_ms": 120,
+        "height_px": 50
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A wide spray of blood flung outward.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "splatter",
+      "type": "decal",
+      "beats": [
+        "splash",
+        "threads"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 0,
+      "blend": "alpha",
+      "params": {
+        "shape": "splash",
+        "radius_px": 300,
+        "opacity": 0.8,
+        "fade_in_ms": 80,
+        "grow_ms": 250,
+        "start_scale": 0.3,
+        "lifetime_ms": 5000,
+        "fade_ms": 2000,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A wide splatter of blood left on the ground.",
+        "technique": "decal",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "threads",
+      "type": "sparks",
+      "beats": [
+        "threads"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 30,
+        "speed": 160,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 30,
+        "emit_ms": 700,
+        "home_to": "caster",
+        "streak_ms": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Thin pale threads of life-light running back from each victim to the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "nova-light",
+      "type": "light",
+      "beats": [
+        "well",
+        "burst",
+        "splash"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 7,
+        "energy": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A crimson light swelling then bursting.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "burst-shake",
+      "type": "camera_shake",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 20
+      }
+    },
+    {
+      "id": "well-sound",
+      "type": "sound_cue",
+      "beats": [
+        "well"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.55,
+        "pitch": 1.2
+      }
+    },
+    {
+      "id": "burst-sound",
+      "type": "sound_cue",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.75,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "splash-sound",
+      "type": "sound_cue",
+      "beats": [
+        "splash"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Spray, splatter and thread paths change per cast."
+  },
+  "director_notes": "Crimson Nova (1 s cast, 12 s cooldown, 20 mana): point-blank area drain. The ring must show the six-metre radius from the top camera; the threads back are what make it a DRAIN and not a fire nova. Built for Sparkfall (Lisa, 2026-12-10) as part of the full Vampire skill line. Every Vampire spell shares one language so the line reads at a glance: blood is real liquid (glossy, dark, it falls and pools), power is crimson light that throbs like a slow heartbeat, and four families are told apart by colour and material. DRAIN pulls pale rose life-light out of the victim into the vampire's left hand (the Bloodstone Reliquary); DOMINION is black-violet smoke round burning crimson eyes; BLOODCRAFT hardens blood into dark ruby glass thorns and plates; NIGHT is grey silver mist and moonlight. Every cast draws the family's brand on the ground so it also reads from above. Textures are Codex paintings (gpt-6.2-sol, high); meshes are Blender (blood thorns, wards, tendrils, fangs); sounds come from Lisa's SparkfallSources audio library (vampire hisses, heartbeats, dark-magic and curse hits, wind)."
+}

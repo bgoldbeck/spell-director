@@ -1,0 +1,450 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-blood-communion",
+  "name": "Blood Communion",
+  "description": "A Sparkfall Vampire group spell. The vampire raises the Reliquary and opens their palm: a chalice of blood-light swells above their hand and spills over; crimson streams arc out to every member of their group and their pets within ten metres and sink into their chests, closing wounds. The vampire pays for it with their own health.",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "heal",
+    "delivery": "applied",
+    "area": "group",
+    "duration": "instant"
+  },
+  "tags": [
+    "blood",
+    "group",
+    "heal",
+    "party",
+    "sacrifice",
+    "sparkfall",
+    "vampire"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Vampire Blood Communion: 1.5 s cast, costs 20 health, heals group within 10 m for 25-35"
+  },
+  "timing": {
+    "duration_ms": 3000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 10.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 10.0,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 500,
+        "hold_ms": 800
+      }
+    ],
+    "targets": {
+      "count": 4,
+      "layout": "splash",
+      "radius": 4,
+      "side": "allies",
+      "ripple_ms": 60
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A swelling chalice of light above the hand, streams arcing out to allies.",
+      "side": "The streams read as arcs from above the vampire down into allies' chests.",
+      "top": "Best read: spokes of red light from the vampire to each ally inside a wide ring.",
+      "three_quarter": "Hero view. Chalice, spill, arcing streams and allies' chest glow."
+    }
+  },
+  "palette": {
+    "core": "#FFC9C2",
+    "primary": "#A0101E",
+    "secondary": "#4A0309",
+    "accent": "#FF4A3A",
+    "shadow": "#140203"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.7,
+    "bloom": 0.45,
+    "notes": "Gothic, predatory and beautiful, like a dark period film lit by candles and the moon: real glossy blood that moves like liquid, crimson light that pulses with a slow heartbeat, black smoke and pale night mist. Light only where the vampire's power shows: the stolen pale-rose life-light, burning crimson eyes, a brand on the ground. Never neon, never cartoon outlines; blood is wet and dark, not glowing paint."
+  },
+  "beats": [
+    {
+      "id": "offer",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1450,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "A chalice of blood-light swells above the raised hand."
+    },
+    {
+      "id": "spill",
+      "phase": "release",
+      "start_ms": 1450,
+      "end_ms": 1650,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "It spills over."
+    },
+    {
+      "id": "streams",
+      "phase": "travel",
+      "start_ms": 1600,
+      "end_ms": 2100,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.9,
+        "to": 0.9
+      },
+      "intent": "Crimson streams arc out to every ally and pet within ten metres."
+    },
+    {
+      "id": "mend",
+      "phase": "impact",
+      "start_ms": 2050,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "They sink into the allies' chests; a warm glow closes wounds."
+    }
+  ],
+  "layers": [
+    {
+      "id": "reliquary-glow",
+      "type": "glow",
+      "beats": [
+        "offer"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.85,
+        "pulse_hz": 1.2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The Reliquary raised high, glowing bright crimson.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "gather-motes",
+      "type": "sparks",
+      "beats": [
+        "offer"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 24,
+        "speed": 40,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 600,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 800,
+        "gather_px": 90
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Crimson motes spiralling into the Reliquary from the air round the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "heartbeat",
+      "type": "sound_cue",
+      "beats": [
+        "offer"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "communion-brand",
+      "type": "decal",
+      "beats": [
+        "offer",
+        "spill"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 1,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 100,
+        "opacity": 0.85,
+        "fade_in_ms": 150,
+        "grow_ms": 250,
+        "start_scale": 0.5,
+        "spin_deg_per_s": 10,
+        "lifetime_ms": 1900,
+        "fade_ms": 400,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A wide bloodcraft brand drawn under the vampire, ten metres across in spirit.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "inward",
+          "speed": 0.3
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "chalice",
+      "type": "glow",
+      "beats": [
+        "offer",
+        "spill"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 35,
+        "softness": 0.7,
+        "pulse_hz": 1.2,
+        "height_px": 140
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A brimming chalice shape of blood-light swelling above the raised hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "streams",
+      "type": "beam",
+      "beats": [
+        "streams"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "width_px": 4,
+        "grow_ms": 300,
+        "wobble": 0.2,
+        "flow_speed": 4
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "Arcing streams of crimson blood-light reaching to each ally.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "along_path",
+          "speed": 4
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ally-glow",
+      "type": "glow",
+      "beats": [
+        "mend"
+      ],
+      "anchor": "splash",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A warm crimson glow sinking into each ally's chest.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "reach-ring",
+      "type": "ring",
+      "beats": [
+        "spill"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 7,
+      "params": {
+        "start_radius_px": 40,
+        "end_radius_px": 550,
+        "thickness_px": 8,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A faint ring rolling out to the ten-metre reach.",
+        "technique": "procedural",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 2
+        },
+        "distortion": 0.2,
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "communion-light",
+      "type": "light",
+      "beats": [
+        "offer",
+        "spill"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 5,
+        "energy": 1.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A deep crimson light above the vampire.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "offer-sound",
+      "type": "sound_cue",
+      "beats": [
+        "offer"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.35,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "spill-sound",
+      "type": "sound_cue",
+      "beats": [
+        "spill"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.45,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "mend-sound",
+      "type": "sound_cue",
+      "beats": [
+        "mend"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.35,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Stream arcs change per cast."
+  },
+  "director_notes": "Blood Communion (1.5 s cast, 30 s cooldown, costs 20 HEALTH): the vampire's only group heal; it reaches the caster's party and their pets (Sparkfall PartyGroups). Read: GIVING blood. The streams must go TO allies, the opposite of a drain. Built for Sparkfall (Lisa, 2026-12-10) as part of the full Vampire skill line. Every Vampire spell shares one language so the line reads at a glance: blood is real liquid (glossy, dark, it falls and pools), power is crimson light that throbs like a slow heartbeat, and four families are told apart by colour and material. DRAIN pulls pale rose life-light out of the victim into the vampire's left hand (the Bloodstone Reliquary); DOMINION is black-violet smoke round burning crimson eyes; BLOODCRAFT hardens blood into dark ruby glass thorns and plates; NIGHT is grey silver mist and moonlight. Every cast draws the family's brand on the ground so it also reads from above. Textures are Codex paintings (gpt-6.2-sol, high); meshes are Blender (blood thorns, wards, tendrils, fangs); sounds come from Lisa's SparkfallSources audio library (vampire hisses, heartbeats, dark-magic and curse hits, wind)."
+}

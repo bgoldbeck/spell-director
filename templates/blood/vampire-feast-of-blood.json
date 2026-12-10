@@ -1,0 +1,557 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-feast-of-blood",
+  "name": "Feast of Blood",
+  "description": "A Sparkfall Vampire spell, the line's finisher. The vampire lunges into a two-second feeding: two crimson fang-arcs snap shut on the target, and a thick torrent of blood and pale life-light is torn out of them and pours into the vampire's mouth and chest, which blaze crimson. The target staggers drained (Devoured) while the vampire glows sated.",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "beam",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "beam",
+    "area": "single",
+    "duration": "channeled",
+    "also": [
+      "heal"
+    ]
+  },
+  "tags": [
+    "bite",
+    "blood",
+    "damage",
+    "drain",
+    "finisher",
+    "life steal",
+    "sparkfall",
+    "vampire"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Vampire Feast of Blood: 2 s cast, 20-28 mind damage, Devoured heals the caster for all of it"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "beam",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "channel",
+        "at_ms": 0,
+        "duration_ms": 400,
+        "hold_ms": 1600
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Fang arcs snapping on the target, a thick torrent pouring back into the vampire.",
+      "side": "Best read: the torrent's thick band from the target's chest to the vampire.",
+      "top": "A thick red line, a drain brand under the target and a ring at the vampire.",
+      "three_quarter": "Hero view. Fang arcs, torrent, blazing vampire, staggering target."
+    }
+  },
+  "palette": {
+    "core": "#FFE0E4",
+    "primary": "#D3122C",
+    "secondary": "#6A0612",
+    "accent": "#FF7A8A",
+    "shadow": "#1E0408"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.7,
+    "bloom": 0.45,
+    "notes": "Gothic, predatory and beautiful, like a dark period film lit by candles and the moon: real glossy blood that moves like liquid, crimson light that pulses with a slow heartbeat, black smoke and pale night mist. Light only where the vampire's power shows: the stolen pale-rose life-light, burning crimson eyes, a brand on the ground. Never neon, never cartoon outlines; blood is wet and dark, not glowing paint."
+  },
+  "beats": [
+    {
+      "id": "lunge",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 1.0
+      },
+      "intent": "The vampire lunges; their eyes and mouth flare crimson."
+    },
+    {
+      "id": "bite",
+      "phase": "release",
+      "start_ms": 500,
+      "end_ms": 700,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Two crimson fang-arcs snap shut on the target."
+    },
+    {
+      "id": "feast",
+      "phase": "travel",
+      "start_ms": 650,
+      "end_ms": 2400,
+      "intensity": {
+        "shape": "ease_in_out",
+        "from": 0.9,
+        "to": 1.0
+      },
+      "intent": "A thick torrent of blood and life-light pours from the target into the vampire."
+    },
+    {
+      "id": "sated",
+      "phase": "impact",
+      "start_ms": 2350,
+      "end_ms": 2900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.4
+      },
+      "intent": "The vampire blazes crimson; the target staggers drained."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 2850,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "Motes rise off the sated vampire."
+    }
+  ],
+  "layers": [
+    {
+      "id": "feast-eyes",
+      "type": "sparks",
+      "beats": [
+        "lunge",
+        "bite",
+        "feast"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "count": 2,
+        "steady": true,
+        "height_px": 95,
+        "size_px": 4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The vampire's eyes blazing crimson.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 4.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "fangs",
+      "type": "slash",
+      "beats": [
+        "bite"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "reach_px": 45,
+        "width_px": 10,
+        "trace_ms": 150,
+        "edge": 0.8
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "Two curved crimson fang-arcs snapping shut on the target like jaws.",
+        "technique": "mesh",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "feast-brand",
+      "type": "decal",
+      "beats": [
+        "bite",
+        "feast"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 1,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 75,
+        "opacity": 0.85,
+        "fade_in_ms": 150,
+        "grow_ms": 250,
+        "start_scale": 0.5,
+        "spin_deg_per_s": -25,
+        "lifetime_ms": 2000,
+        "fade_ms": 400,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A drain brand under the victim, barbs pointing inward, turning.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "inward",
+          "speed": 0.3
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "torrent",
+      "type": "beam",
+      "beats": [
+        "feast"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "style": "water",
+        "width_px": 14,
+        "wobble": 0.3,
+        "wobble_hz": 3,
+        "grow_ms": 150,
+        "flow_speed": -5,
+        "turbulence": 0.5
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A thick torrent of blood with a pale rose life-light core pouring from the target into the vampire.",
+        "technique": "ribbon",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 5
+        },
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "life-stream",
+      "type": "sparks",
+      "beats": [
+        "feast"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 80,
+        "speed": 160,
+        "lifetime_ms": 600,
+        "size_px": 2.4,
+        "spread_deg": 360,
+        "emit_ms": 1700,
+        "home_to": "caster",
+        "height_px": 70,
+        "streak_ms": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Pale life-light motes streaming along the torrent into the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bite-spray",
+      "type": "sparks",
+      "beats": [
+        "bite"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "droplet",
+        "count": 40,
+        "speed": 300,
+        "gravity": 900,
+        "lifetime_ms": 600,
+        "size_px": 3.4,
+        "spread_deg": 120,
+        "emit_ms": 80,
+        "height_px": 80
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A short spray of blood where the fangs bite.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sate-flash",
+      "type": "flash",
+      "beats": [
+        "sated"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 140,
+        "peak": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The vampire blazing crimson as the feast ends.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sate-ring",
+      "type": "ring",
+      "beats": [
+        "sated"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 170,
+        "thickness_px": 12,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A ring of crimson light bursting off the sated vampire.",
+        "technique": "procedural",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 2
+        },
+        "distortion": 0.2,
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sated-motes",
+      "type": "sparks",
+      "beats": [
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 30,
+        "speed": 60,
+        "gravity": -80,
+        "lifetime_ms": 900,
+        "size_px": 2.4,
+        "spread_deg": 120,
+        "emit_ms": 600,
+        "emit_radius_px": 30
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Crimson motes rising lazily off the sated vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "feast-light",
+      "type": "light",
+      "beats": [
+        "feast",
+        "sated"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 5,
+        "energy": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A strong crimson light swelling on the vampire.",
+        "technique": "light",
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bite-shake",
+      "type": "camera_shake",
+      "beats": [
+        "bite"
+      ],
+      "params": {
+        "amplitude_px": 4,
+        "frequency_hz": 20
+      }
+    },
+    {
+      "id": "lunge-sound",
+      "type": "sound_cue",
+      "beats": [
+        "lunge"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.65,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "bite-sound",
+      "type": "sound_cue",
+      "beats": [
+        "bite"
+      ],
+      "params": {
+        "cue": "crack",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "feast-sound",
+      "type": "sound_cue",
+      "beats": [
+        "feast"
+      ],
+      "params": {
+        "cue": "drain",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "sate-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sated"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.6,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Torrent wobble and mote paths change per cast."
+  },
+  "director_notes": "Feast of Blood (2 s cast, 30 s cooldown, 28 mana): the finisher. Read: FEEDING. The fang-arcs are the one shape nothing else in the line uses; the torrent is thick and wet, pouring the opposite way to a projectile. Built for Sparkfall (Lisa, 2026-12-10) as part of the full Vampire skill line. Every Vampire spell shares one language so the line reads at a glance: blood is real liquid (glossy, dark, it falls and pools), power is crimson light that throbs like a slow heartbeat, and four families are told apart by colour and material. DRAIN pulls pale rose life-light out of the victim into the vampire's left hand (the Bloodstone Reliquary); DOMINION is black-violet smoke round burning crimson eyes; BLOODCRAFT hardens blood into dark ruby glass thorns and plates; NIGHT is grey silver mist and moonlight. Every cast draws the family's brand on the ground so it also reads from above. Textures are Codex paintings (gpt-6.2-sol, high); meshes are Blender (blood thorns, wards, tendrils, fangs); sounds come from Lisa's SparkfallSources audio library (vampire hisses, heartbeats, dark-magic and curse hits, wind)."
+}
