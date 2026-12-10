@@ -1,0 +1,443 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-hemorrhage",
+  "name": "Hemorrhage",
+  "description": "A Sparkfall Vampire curse. The vampire closes their fist: a crimson brand snaps shut round the target, veins of red light crack across their body and blood spurts from them in three pulses. For fifteen seconds they keep bleeding (Open Veins): a drip every two seconds and a dark pool spreading at their feet.",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "bleed",
+    "blood",
+    "curse",
+    "damage over time",
+    "physical",
+    "sparkfall",
+    "vampire"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Vampire Hemorrhage: 1 s cast, Open Veins 15 s physical bleed"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1500,
+      "end_ms": 3700
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 3.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 400,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A brand closing round the target, red veins, three spurts and a pool.",
+      "side": "The spurts read as fountains off the body; the pool grows underneath.",
+      "top": "Best read: the brand closing in and the pool spreading.",
+      "three_quarter": "Hero view. Closing brand, vein crack, spurts, dripping pool."
+    }
+  },
+  "palette": {
+    "core": "#FFC9C2",
+    "primary": "#A0101E",
+    "secondary": "#4A0309",
+    "accent": "#FF4A3A",
+    "shadow": "#140203"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.7,
+    "bloom": 0.45,
+    "notes": "Gothic, predatory and beautiful, like a dark period film lit by candles and the moon: real glossy blood that moves like liquid, crimson light that pulses with a slow heartbeat, black smoke and pale night mist. Light only where the vampire's power shows: the stolen pale-rose life-light, burning crimson eyes, a brand on the ground. Never neon, never cartoon outlines; blood is wet and dark, not glowing paint."
+  },
+  "beats": [
+    {
+      "id": "curse",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The vampire closes their fist; a brand closes in round the target."
+    },
+    {
+      "id": "rupture",
+      "phase": "impact",
+      "start_ms": 900,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.6
+      },
+      "intent": "Veins of red light crack across the body; blood spurts three times."
+    },
+    {
+      "id": "bleed",
+      "phase": "impact",
+      "start_ms": 1450,
+      "end_ms": 3700,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4,
+        "flicker_hz": 0.5
+      },
+      "intent": "Open Veins: drips every two seconds, a dark pool spreading."
+    },
+    {
+      "id": "clot",
+      "phase": "dissipation",
+      "start_ms": 3700,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The bleeding slows."
+    }
+  ],
+  "layers": [
+    {
+      "id": "reliquary-glow",
+      "type": "glow",
+      "beats": [
+        "curse"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.85,
+        "pulse_hz": 1.2
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The Reliquary glowing between closing fingers.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "gather-motes",
+      "type": "sparks",
+      "beats": [
+        "curse"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 24,
+        "speed": 40,
+        "speed_spread": 0.5,
+        "gravity": 0,
+        "lifetime_ms": 600,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 800,
+        "gather_px": 90
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Crimson motes spiralling into the Reliquary from the air round the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "heartbeat",
+      "type": "sound_cue",
+      "beats": [
+        "curse"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "closing-brand",
+      "type": "ring",
+      "beats": [
+        "curse"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "start_radius_px": 110,
+        "end_radius_px": 30,
+        "thickness_px": 6,
+        "softness": 0.6,
+        "ease": "ease_in"
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A crimson ring of thorns snapping shut round the target.",
+        "technique": "procedural",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 2
+        },
+        "distortion": 0.2,
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "vein-crack",
+      "type": "crackle",
+      "beats": [
+        "rupture"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "count": 6,
+        "length_px": 40,
+        "jaggedness": 0.6,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Veins of red light cracking across the victim's body.",
+        "technique": "procedural",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spurts",
+      "type": "sparks",
+      "beats": [
+        "rupture"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "droplet",
+        "count": 60,
+        "speed": 340,
+        "speed_spread": 0.5,
+        "gravity": 1000,
+        "lifetime_ms": 650,
+        "size_px": 3.4,
+        "spread_deg": 120,
+        "drag": 0.15,
+        "emit_ms": 500,
+        "height_px": 70
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "Three spurts of glossy blood jetting off the body.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "drips",
+      "type": "sparks",
+      "beats": [
+        "bleed"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 10,
+      "params": {
+        "look": "droplet",
+        "count": 12,
+        "speed": 10,
+        "gravity": 600,
+        "lifetime_ms": 600,
+        "size_px": 3,
+        "spread_deg": 40,
+        "emit_ms": 2200,
+        "height_px": 70
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "Slow drips of blood falling from the target every two seconds.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "bleed-pool",
+      "type": "decal",
+      "beats": [
+        "rupture",
+        "bleed",
+        "clot"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 0,
+      "blend": "alpha",
+      "params": {
+        "shape": "puddle",
+        "radius_px": 60,
+        "opacity": 0.85,
+        "fade_in_ms": 250,
+        "grow_ms": 900,
+        "start_scale": 0.3,
+        "lifetime_ms": 6000,
+        "fade_ms": 1500,
+        "detail": 0.5
+      },
+      "shader": {
+        "material": "liquid",
+        "look": "A dark pool of blood spreading at the target's feet.",
+        "technique": "decal",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "curse-sound",
+      "type": "sound_cue",
+      "beats": [
+        "curse"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.4,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "rupture-sound",
+      "type": "sound_cue",
+      "beats": [
+        "rupture"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.6,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "bleed-sound",
+      "type": "sound_cue",
+      "beats": [
+        "bleed"
+      ],
+      "params": {
+        "cue": "splash",
+        "gain": 0.2,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Spurt directions change per cast."
+  },
+  "director_notes": "Hemorrhage (1 s cast, 8 s cooldown, 12 mana): a physical bleed for 15 s. Read: WOUNDING. The rupture is a short sharp beat; the linger is quiet drips and a growing pool. Built for Sparkfall (Lisa, 2026-12-10) as part of the full Vampire skill line. Every Vampire spell shares one language so the line reads at a glance: blood is real liquid (glossy, dark, it falls and pools), power is crimson light that throbs like a slow heartbeat, and four families are told apart by colour and material. DRAIN pulls pale rose life-light out of the victim into the vampire's left hand (the Bloodstone Reliquary); DOMINION is black-violet smoke round burning crimson eyes; BLOODCRAFT hardens blood into dark ruby glass thorns and plates; NIGHT is grey silver mist and moonlight. Every cast draws the family's brand on the ground so it also reads from above. Textures are Codex paintings (gpt-6.2-sol, high); meshes are Blender (blood thorns, wards, tendrils, fangs); sounds come from Lisa's SparkfallSources audio library (vampire hisses, heartbeats, dark-magic and curse hits, wind)."
+}

@@ -1,0 +1,331 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "blood-vampire-predators-senses",
+  "name": "Predator's Senses",
+  "description": "A Sparkfall Vampire spell. The vampire breathes in the night: their eyes kindle crimson, a ring of pale mist rolls out across the ground and faint red heat-trails rise off every living thing nearby. For sixty seconds their eyes keep a low crimson glow (Predatory: sharper crits, a quicker step).",
+  "element": "blood",
+  "line": "Vampire",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "blood",
+    "buff",
+    "eyes",
+    "night",
+    "self",
+    "senses",
+    "sparkfall",
+    "speed",
+    "vampire"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Vampire Predator's Senses: instant, Predatory 60 s (+crit, +move speed)"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1700,
+      "end_ms": 3300
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 1.5,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.0,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 300,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Eyes kindling, a mist ring rolling out, red trails rising round it.",
+      "side": "The mist ring reads low and wide along the ground.",
+      "top": "Best read: a ring of mist rolling out over a night brand.",
+      "three_quarter": "Hero view. Kindling eyes, mist ring, heat trails, steady eye glow."
+    }
+  },
+  "palette": {
+    "core": "#F2F0FA",
+    "primary": "#B9B6C8",
+    "secondary": "#4C4A5C",
+    "accent": "#E0283E",
+    "shadow": "#0D0C14"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.7,
+    "bloom": 0.45,
+    "notes": "Gothic, predatory and beautiful, like a dark period film lit by candles and the moon: real glossy blood that moves like liquid, crimson light that pulses with a slow heartbeat, black smoke and pale night mist. Light only where the vampire's power shows: the stolen pale-rose life-light, burning crimson eyes, a brand on the ground. Never neon, never cartoon outlines; blood is wet and dark, not glowing paint."
+  },
+  "beats": [
+    {
+      "id": "breathe",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "The vampire breathes in; their eyes kindle."
+    },
+    {
+      "id": "sense",
+      "phase": "release",
+      "start_ms": 500,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.7
+      },
+      "intent": "A ring of pale mist rolls out over the ground."
+    },
+    {
+      "id": "trails",
+      "phase": "impact",
+      "start_ms": 850,
+      "end_ms": 1700,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.7,
+        "to": 0.2
+      },
+      "intent": "Faint red heat-trails rise round the vampire as if from hidden prey."
+    },
+    {
+      "id": "hunt",
+      "phase": "impact",
+      "start_ms": 1650,
+      "end_ms": 3300,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.3,
+        "to": 0.3
+      },
+      "intent": "Predatory: a low crimson glow in the eyes."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3300,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "The senses dull."
+    }
+  ],
+  "layers": [
+    {
+      "id": "kindled-eyes",
+      "type": "sparks",
+      "beats": [
+        "breathe",
+        "sense",
+        "trails",
+        "hunt",
+        "fade"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "count": 2,
+        "steady": true,
+        "height_px": 95,
+        "size_px": 4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The vampire's eyes kindled crimson, burning low while it lasts.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "night-brand",
+      "type": "decal",
+      "beats": [
+        "breathe",
+        "sense"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 1,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 60,
+        "opacity": 0.85,
+        "fade_in_ms": 150,
+        "grow_ms": 250,
+        "start_scale": 0.5,
+        "spin_deg_per_s": 10,
+        "lifetime_ms": 1100,
+        "fade_ms": 400,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "organic",
+        "look": "A silver crescent-moon brand with bat-wing curves under the vampire.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 3,
+          "speed": 0.3,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "inward",
+          "speed": 0.3
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "mist-ring",
+      "type": "smoke",
+      "beats": [
+        "sense"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 3,
+      "blend": "screen",
+      "params": {
+        "count": 26,
+        "size_px": 45,
+        "rise_speed": 2,
+        "spread_px": 20,
+        "spread_speed": 220,
+        "opacity": 0.4,
+        "lifetime_ms": 1100,
+        "height_px": 10
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A low ring of pale silver mist rolling out across the ground.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.5,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 0.4
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "heat-trails",
+      "type": "sparks",
+      "beats": [
+        "trails"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 20,
+        "speed": 50,
+        "gravity": -60,
+        "lifetime_ms": 900,
+        "size_px": 2,
+        "spread_deg": 30,
+        "emit_ms": 700,
+        "emit_radius_px": 160,
+        "streak_ms": 120
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Faint red heat-trails rising like scent off hidden prey round the vampire.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breathe-sound",
+      "type": "sound_cue",
+      "beats": [
+        "breathe"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.3,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sense-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sense"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.35,
+        "pitch": 1.1
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Trail positions change per cast."
+  },
+  "director_notes": "Predator's Senses (instant, 90 s cooldown, 8 mana): +5% critical chance and +10% movement for 60 s. Read: the HUNT beginning. Quiet and cool: mist and eyes, the only red is the eyes and the prey's trails. Built for Sparkfall (Lisa, 2026-12-10) as part of the full Vampire skill line. Every Vampire spell shares one language so the line reads at a glance: blood is real liquid (glossy, dark, it falls and pools), power is crimson light that throbs like a slow heartbeat, and four families are told apart by colour and material. DRAIN pulls pale rose life-light out of the victim into the vampire's left hand (the Bloodstone Reliquary); DOMINION is black-violet smoke round burning crimson eyes; BLOODCRAFT hardens blood into dark ruby glass thorns and plates; NIGHT is grey silver mist and moonlight. Every cast draws the family's brand on the ground so it also reads from above. Textures are Codex paintings (gpt-6.2-sol, high); meshes are Blender (blood thorns, wards, tendrils, fangs); sounds come from Lisa's SparkfallSources audio library (vampire hisses, heartbeats, dark-magic and curse hits, wind)."
+}
