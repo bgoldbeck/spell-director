@@ -1,0 +1,314 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-bone-armor",
+  "name": "Bone Armor",
+  "description": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "emanate",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "buff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Bone Armor: self, +20 armour +10 Fortitude for 60 s"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1600,
+      "end_ms": 3600
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 2.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise",
+        "at_ms": 0,
+        "duration_ms": 1000,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
+      "front": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
+      "side": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
+      "top": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "summon",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "Bones tear up out of the ground and orbit."
+    },
+    {
+      "id": "lock",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.8
+      },
+      "intent": "They lock on as plates of bone."
+    },
+    {
+      "id": "armored",
+      "phase": "impact",
+      "start_ms": 1600,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4
+      },
+      "intent": "A few small bones keep circling."
+    },
+    {
+      "id": "crumble",
+      "phase": "dissipation",
+      "start_ms": 3600,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "When it ends the plates crumble to dust."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "summon"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "summon"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bone-swarm",
+      "type": "sparks",
+      "beats": [
+        "summon"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "look": "bone",
+        "count": 14,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 1000,
+        "size_px": 8,
+        "emit_radius_px": 60
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Real old bones torn up from the ground, orbiting the necromancer.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "plates",
+      "type": "coat",
+      "beats": [
+        "lock",
+        "armored"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "cover_px": 100,
+        "pattern": "plates",
+        "edge_glow": 0.3,
+        "opacity": 0.95
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Curved plates of yellowed bone locked over chest, shoulders and forearms, teal runes in the seams.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "orbit",
+      "type": "motif",
+      "beats": [
+        "armored"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "shape": "gem",
+        "size_px": 8,
+        "count": 4,
+        "orbit_radius_px": 45,
+        "orbit_hz": 0.3,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A few small bones circling slowly.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "lock-flash",
+      "type": "flash",
+      "beats": [
+        "lock"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 60,
+        "peak": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A cold teal flash as the plates lock.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-bones",
+      "type": "sound_cue",
+      "beats": [
+        "summon"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.4,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "sfx-lock",
+      "type": "sound_cue",
+      "beats": [
+        "lock"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.4,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

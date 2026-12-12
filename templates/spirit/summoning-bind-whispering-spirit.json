@@ -1,0 +1,307 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "spirit-summoning-bind-whispering-spirit",
+  "name": "Bind Whispering Spirit",
+  "description": "A pinch of ash at a spot up to 40 m away; a tiny hollow-faced wisp curls up out of it, seen only by its binder, and murmurs what it sees.",
+  "element": "spirit",
+  "line": "Summoning",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "utility",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "sparkfall",
+    "spirit",
+    "summoning",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Summoning: an unseen whispering scout spirit for 1-2 min"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.5
+    },
+    "caster_gestures": [
+      {
+        "kind": "channel",
+        "at_ms": 0,
+        "duration_ms": 500,
+        "hold_ms": 1800
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A small rift ring on the ground and a spirit rising out of it.",
+      "side": "The spirit rises out of the ring.",
+      "top": "Best read: the binding ring.",
+      "three_quarter": "Hero view. Ring, chains of violet light, spirit taking shape."
+    }
+  },
+  "palette": {
+    "core": "#F0D8FF",
+    "primary": "#7A2CC8",
+    "secondary": "#2B0B45",
+    "accent": "#D45BFF",
+    "shadow": "#0B0410"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Grim rift magic: glittering grey-violet Rift Ash poured in rings, black tears in the air with ragged violet edges, cold ghosts of pale mist. Wrong, cold and quiet; the only light is the rift's violet and the spirits' own pale glow. Realistic, never neon or cartoon."
+  },
+  "beats": [
+    {
+      "id": "pour",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2300,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "Ash poured, a ring of runes, violet chains reach down into it."
+    },
+    {
+      "id": "rise",
+      "phase": "impact",
+      "start_ms": 2300,
+      "end_ms": 2700,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The spirit tears up out of the ring."
+    },
+    {
+      "id": "bound",
+      "phase": "dissipation",
+      "start_ms": 2700,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The chains snap tight and fade; the spirit is bound."
+    }
+  ],
+  "layers": [
+    {
+      "id": "bind-ring",
+      "type": "decal",
+      "beats": [
+        "pour",
+        "rise",
+        "bound"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 50,
+        "opacity": 0.9,
+        "reveal_ms": 2000,
+        "fade_ms": 500,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "A small summoning circle of violet rune lines in poured Rift Ash.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "chains",
+      "type": "beam",
+      "beats": [
+        "pour",
+        "rise"
+      ],
+      "anchor": "caster_hands",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "width_px": 3,
+        "grow_ms": 1500,
+        "wobble": 0.15,
+        "line_count": 3
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "Thin chains of violet light reaching from the summoner's hands down into the ring.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spirit-rise",
+      "type": "smoke",
+      "beats": [
+        "rise",
+        "bound"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "count": 14,
+        "size_px": 34,
+        "rise_speed": 50,
+        "spread_px": 15,
+        "opacity": 0.5,
+        "lifetime_ms": 900,
+        "height_px": 80
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A tiny pale wisp with a hollow face curling up like smoke.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "ash-burst",
+      "type": "sparks",
+      "beats": [
+        "rise"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "ember",
+        "count": 30,
+        "speed": 120,
+        "lifetime_ms": 600,
+        "size_px": 2,
+        "spread_deg": 360
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "Rift ash flung out as the spirit tears free of the ground.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rise-flash",
+      "type": "flash",
+      "beats": [
+        "rise"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 60,
+        "peak": 0.7
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "A violet flash.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-pour",
+      "type": "sound_cue",
+      "beats": [
+        "pour"
+      ],
+      "params": {
+        "cue": "stream",
+        "gain": 0.25,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "sfx-rise",
+      "type": "sound_cue",
+      "beats": [
+        "rise"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.5,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "sfx-bound",
+      "type": "sound_cue",
+      "beats": [
+        "bound"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.25,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa's list: whispering spirit, an invisible scout. Only the binder sees any of this."
+}

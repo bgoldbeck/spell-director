@@ -1,0 +1,267 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "light-prayer-cleansing",
+  "name": "Cleansing",
+  "description": "The priest kneels before a Sunburst Shrine. A column of pure gold light comes down from the shrine's sun onto them; every five seconds a coil of black-red corruption smoke is drawn out of their chest, rises into the column and burns away to nothing in a gentle flare.",
+  "element": "light",
+  "line": "Prayer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "utility",
+    "delivery": "emanate",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "light",
+    "prayer",
+    "sparkfall",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Prayer Cleansing (Grandmaster): channel up to 60 s at a Sunburst Shrine, slowly lowers your own corruption"
+  },
+  "timing": {
+    "duration_ms": 6000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1000,
+      "end_ms": 5400
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "channel",
+        "at_ms": 0,
+        "duration_ms": 600,
+        "hold_ms": 5400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A column of gold light and a dark coil leaving the chest.",
+      "side": "The coil rises out of the chest into the column.",
+      "top": "A bright circle on the kneeling priest.",
+      "three_quarter": "Hero view. Column, coil of corruption burning away."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#F2C14E",
+    "secondary": "#A8742A",
+    "accent": "#FFFFFF",
+    "shadow": "#2A1E10"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Realistic and solemn, like dawn through a ruined chapel: warm gold light, drifting dust motes, pale incense smoke and sigils of light engraved into stone and earth. Holy light is gentle on the living and burns the dead. Light comes from the prayer itself, never neon, never cartoon outlines."
+  },
+  "beats": [
+    {
+      "id": "kneel",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 0.6
+      },
+      "intent": "The column of light comes down."
+    },
+    {
+      "id": "cleanse",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 5400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "Every five seconds a coil of corruption is drawn out and burnt away."
+    },
+    {
+      "id": "end",
+      "phase": "dissipation",
+      "start_ms": 5400,
+      "end_ms": 6000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The column lifts."
+    }
+  ],
+  "layers": [
+    {
+      "id": "column",
+      "type": "beam",
+      "beats": [
+        "kneel",
+        "cleanse",
+        "end"
+      ],
+      "anchor": "sky",
+      "color": "primary",
+      "z": 4,
+      "params": {
+        "width_px": 60,
+        "grow_ms": 800,
+        "wobble": 0.03,
+        "flow_speed": 0.6,
+        "edge_softness": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A column of pure gold light from above onto the kneeling priest.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "corruption-coil",
+      "type": "smoke",
+      "beats": [
+        "cleanse"
+      ],
+      "anchor": "caster",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 6,
+      "params": {
+        "count": 12,
+        "size_px": 22,
+        "rise_speed": 40,
+        "spread_px": 6,
+        "opacity": 0.7,
+        "lifetime_ms": 1200,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A coil of black-red corruption smoke drawn out of the chest, rising into the light.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "burn-off",
+      "type": "flash",
+      "beats": [
+        "cleanse"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "scope": "local",
+        "radius_px": 50,
+        "peak": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A gentle flare as the coil burns away at the top.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "motes",
+      "type": "sparks",
+      "beats": [
+        "cleanse"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "look": "dust",
+        "count": 30,
+        "speed": 10,
+        "lifetime_ms": 2000,
+        "size_px": 2,
+        "steady": true,
+        "emit_radius_px": 35
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Gold motes in the column.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-choir",
+      "type": "sound_cue",
+      "beats": [
+        "cleanse"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.25,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-burn",
+      "type": "sound_cue",
+      "beats": [
+        "cleanse"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.2,
+        "pitch": 0.8,
+        "repeat_ms": 5000
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa picked Cleansing for Grandmaster (2026-12-12). The black-red coil leaving the chest on each 5 s pulse is the read that corruption is going down."
+}

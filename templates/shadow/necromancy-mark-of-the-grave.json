@@ -1,0 +1,266 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-mark-of-the-grave",
+  "name": "Mark of the Grave",
+  "description": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "debuff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Mark of the Grave: curse, -15 Fortitude for 20 s"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1000,
+      "end_ms": 3200
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 20.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 0,
+        "duration_ms": 700,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
+      "front": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
+      "side": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
+      "top": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "mark",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 700,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 0.9
+      },
+      "intent": "The book points."
+    },
+    {
+      "id": "brand",
+      "phase": "impact",
+      "start_ms": 700,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The sigil brands the brow."
+    },
+    {
+      "id": "marked",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5
+      },
+      "intent": "It smokes faintly; dust sifts down."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 3200,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "It fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "mark"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "mark"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "brand",
+      "type": "motif",
+      "beats": [
+        "brand",
+        "marked"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "shape": "gem",
+        "size_px": 16,
+        "count": 1,
+        "height_px": 95,
+        "appear_ms": 150,
+        "glow": 0.8,
+        "face": "out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A teal skull-and-tombstone sigil branded on the brow.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sift",
+      "type": "sparks",
+      "beats": [
+        "marked"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 8,
+      "params": {
+        "look": "dust",
+        "count": 16,
+        "speed": 6,
+        "gravity": 0.2,
+        "lifetime_ms": 1600,
+        "size_px": 2,
+        "steady": true,
+        "emit_radius_px": 25,
+        "height_px": 110
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust sifting down over the marked.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 0.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-brand",
+      "type": "sound_cue",
+      "beats": [
+        "brand"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.4,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

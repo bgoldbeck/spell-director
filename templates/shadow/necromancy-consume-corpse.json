@@ -1,0 +1,276 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-consume-corpse",
+  "name": "Consume Corpse",
+  "description": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "heal",
+    "delivery": "emanate",
+    "area": "self",
+    "duration": "instant"
+  },
+  "tags": [
+    "heal",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Consume Corpse: a fresh corpse within 6 m crumbles; heal and restore mana"
+  },
+  "timing": {
+    "duration_ms": 2600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 6.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "gather",
+        "at_ms": 0,
+        "duration_ms": 1200,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
+      "front": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
+      "side": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
+      "top": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "pull",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "Life-light tears out of the corpse."
+    },
+    {
+      "id": "drink",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "It pours into the palm."
+    },
+    {
+      "id": "ash",
+      "phase": "dissipation",
+      "start_ms": 1800,
+      "end_ms": 2600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "The body crumbles to ash."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "pull"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "pull"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "life-stream",
+      "type": "beam",
+      "beats": [
+        "pull",
+        "drink"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "width_px": 6,
+        "grow_ms": 600,
+        "wobble": 0.3,
+        "flow_speed": -3
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A stream of pale green life-light pulled from the corpse to the palm.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crumble",
+      "type": "smoke",
+      "beats": [
+        "ash"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 4,
+      "params": {
+        "count": 18,
+        "size_px": 40,
+        "rise_speed": 8,
+        "spread_px": 40,
+        "opacity": 0.55,
+        "lifetime_ms": 1400,
+        "height_px": 10
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "The corpse collapsing into grey ash.",
+        "technique": "particles",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sated",
+      "type": "glow",
+      "beats": [
+        "drink"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "radius_px": 40,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A pale green glow over the necromancer as they drink.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-drain",
+      "type": "sound_cue",
+      "beats": [
+        "pull"
+      ],
+      "params": {
+        "cue": "drain",
+        "gain": 0.5,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

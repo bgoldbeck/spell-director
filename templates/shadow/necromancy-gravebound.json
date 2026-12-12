@@ -1,0 +1,283 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-gravebound",
+  "name": "Gravebound",
+  "description": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "group",
+    "duration": "instant"
+  },
+  "tags": [
+    "buff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Gravebound: your undead within 25 m are mended and empowered (+attack) for 30 s"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 25.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 25.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise",
+        "at_ms": 0,
+        "duration_ms": 1500,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
+      "front": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
+      "side": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
+      "top": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "raise",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "The book is raised high, burning teal."
+    },
+    {
+      "id": "threads",
+      "phase": "travel",
+      "start_ms": 1500,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Threads of teal light reach to each servant."
+    },
+    {
+      "id": "empower",
+      "phase": "impact",
+      "start_ms": 1900,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.2
+      },
+      "intent": "Their eyes flare; their bones knit."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "raise"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "raise"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "threads",
+      "type": "beam",
+      "beats": [
+        "threads"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "width_px": 3,
+        "grow_ms": 300,
+        "wobble": 0.2,
+        "flow_speed": 3
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Threads of cold teal light from the book to each undead servant.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "eye-flare",
+      "type": "glow",
+      "beats": [
+        "empower"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "radius_px": 10,
+        "softness": 0.5,
+        "pulse_hz": 3.0,
+        "height_px": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Each servant's eye sockets flaring bright teal.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "knit",
+      "type": "coat",
+      "beats": [
+        "empower"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "cover_px": 90,
+        "edge_glow": 0.6,
+        "opacity": 0.4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Teal light running along each servant's bones as they knit.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-call",
+      "type": "sound_cue",
+      "beats": [
+        "raise"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.35,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-flare",
+      "type": "sound_cue",
+      "beats": [
+        "empower"
+      ],
+      "params": {
+        "cue": "ignite",
+        "gain": 0.4,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

@@ -1,0 +1,327 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "light-prayer-last-rites",
+  "name": "Last Rites",
+  "description": "The priest lifts one hand over the fallen and traces the sign of the sun. A thread of warm light runs from their fingers to the body; a sun-sigil blooms on the ground under it and a single candle flame of light stands over the heart. When the rite completes, a soft wash of gold rises from the corpse like a sigh. Read over a living pact-bearer, the same light finds the violet pact and burns it out in a puff of rift ash.",
+  "element": "light",
+  "line": "Prayer",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "utility",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "light",
+    "prayer",
+    "sparkfall",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Prayer Last Rites: 4 s read over a Shade or a pact-bearer, 8 m"
+  },
+  "timing": {
+    "duration_ms": 4600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "line",
+      "length": 8.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 600,
+        "hold_ms": 3400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A thread of light from hand to body, a sigil drawing itself underneath.",
+      "side": "The thread arcs gently down to the body.",
+      "top": "Best read: the sun-sigil drawing itself round the body.",
+      "three_quarter": "Hero view. Raised hand, thread of light, sigil, candle flame, rising sigh of gold."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#F2C14E",
+    "secondary": "#A8742A",
+    "accent": "#FFFFFF",
+    "shadow": "#2A1E10"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Realistic and solemn, like dawn through a ruined chapel: warm gold light, drifting dust motes, pale incense smoke and sigils of light engraved into stone and earth. Holy light is gentle on the living and burns the dead. Light comes from the prayer itself, never neon, never cartoon outlines."
+  },
+  "beats": [
+    {
+      "id": "read",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "The rite is read; the sigil draws itself under the fallen."
+    },
+    {
+      "id": "bless",
+      "phase": "impact",
+      "start_ms": 4000,
+      "end_ms": 4300,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The rite completes."
+    },
+    {
+      "id": "rest",
+      "phase": "dissipation",
+      "start_ms": 4300,
+      "end_ms": 4600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "A sigh of gold rises and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "hand-light",
+      "type": "glow",
+      "beats": [
+        "read"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 18,
+        "softness": 0.85,
+        "pulse_hz": 0.5
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Warm gold light cupped in the raised hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "thread",
+      "type": "beam",
+      "beats": [
+        "read"
+      ],
+      "anchor": "caster_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "width_px": 2,
+        "grow_ms": 900,
+        "wobble": 0.1,
+        "flow_speed": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A fine thread of gold light from the fingers to the body.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sun-sigil",
+      "type": "decal",
+      "beats": [
+        "read",
+        "bless",
+        "rest"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 60,
+        "opacity": 0.9,
+        "reveal_ms": 3800,
+        "fade_ms": 400,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A sun sigil of fine gold lines drawing itself on the ground under the fallen.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "heart-flame",
+      "type": "glow",
+      "beats": [
+        "read",
+        "bless"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "radius_px": 10,
+        "softness": 0.6,
+        "pulse_hz": 0.8,
+        "height_px": 30
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A single candle flame of light standing over the heart.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sigh",
+      "type": "sparks",
+      "beats": [
+        "bless",
+        "rest"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "look": "dust",
+        "count": 40,
+        "speed": 30,
+        "gravity": -0.2,
+        "lifetime_ms": 1200,
+        "size_px": 2,
+        "spread_deg": 40,
+        "emit_radius_px": 20
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A soft upward wash of gold motes rising from the body like a sigh.",
+        "technique": "particles",
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "pact-burn",
+      "type": "smoke",
+      "beats": [
+        "bless"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 6,
+      "params": {
+        "count": 10,
+        "size_px": 26,
+        "rise_speed": 30,
+        "spread_px": 20,
+        "opacity": 0.5,
+        "lifetime_ms": 900,
+        "height_px": 50
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "On a pact-bearer only: the violet pact burnt out of them in a puff of grey-violet rift ash.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-words",
+      "type": "sound_cue",
+      "beats": [
+        "read"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.25,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "sfx-bell",
+      "type": "sound_cue",
+      "beats": [
+        "bless"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa picked Last Rites (2026-12-12): shortens the target's next rising sickness; also breaks an enemy's Revenant Pact. The rite is long (4 s), so the cast must hold interest: the thread of light and the sigil drawing itself are the progress bar."
+}

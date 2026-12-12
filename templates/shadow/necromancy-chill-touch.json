@@ -1,0 +1,306 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-chill-touch",
+  "name": "Chill Touch",
+  "description": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "lingering"
+  },
+  "tags": [
+    "damage",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Chill Touch: 0.8 s, 4 m, necrotic 8-12 and Gravechill slow"
+  },
+  "timing": {
+    "duration_ms": 2200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 4.0,
+    "footprint": {
+      "shape": "line",
+      "length": 4.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 0,
+        "duration_ms": 800,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
+      "front": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
+      "side": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
+      "top": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "reach",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "A grey frost-rimed hand reaches out."
+    },
+    {
+      "id": "touch",
+      "phase": "impact",
+      "start_ms": 800,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Cold vapour leaps to the victim; hoarfrost races over them."
+    },
+    {
+      "id": "chill",
+      "phase": "dissipation",
+      "start_ms": 1100,
+      "end_ms": 2200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "Frost clings and steams off."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "reach"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "reach"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "frost-hand",
+      "type": "coat",
+      "beats": [
+        "reach"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "cover_px": 30,
+        "edge_glow": 0.5,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Frost rime spreading over the casting hand.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "vapour",
+      "type": "beam",
+      "beats": [
+        "touch"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "width_px": 10,
+        "grow_ms": 150,
+        "wobble": 0.4,
+        "flow_speed": 3
+      },
+      "shader": {
+        "material": "icy",
+        "look": "A short breath of cold teal vapour from the hand to the victim.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "along_path",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hoarfrost",
+      "type": "coat",
+      "beats": [
+        "touch",
+        "chill"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "cover_px": 90,
+        "edge_glow": 0.4,
+        "opacity": 0.7
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Hoarfrost racing over the victim's body.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "steam",
+      "type": "smoke",
+      "beats": [
+        "chill"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "core",
+      "z": 4,
+      "params": {
+        "count": 8,
+        "size_px": 22,
+        "rise_speed": 15,
+        "opacity": 0.35,
+        "lifetime_ms": 900,
+        "height_px": 50
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Cold steam rising off the frosted victim.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-hiss",
+      "type": "sound_cue",
+      "beats": [
+        "touch"
+      ],
+      "params": {
+        "cue": "freeze",
+        "gain": 0.5,
+        "pitch": 1.2
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

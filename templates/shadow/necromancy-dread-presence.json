@@ -1,0 +1,229 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-dread-presence",
+  "name": "Dread Presence",
+  "description": "While it is held, a slow churn of black smoke laced with cold teal light rolls off the necromancer along the ground to six metres, faint screaming faces turning in it; enemies inside it are dimmed and shaken.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "sustained"
+  },
+  "tags": [
+    "debuff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Dread Presence: toggle aura 6 m, enemies -10 attack power and -10 Willpower"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 600,
+      "end_ms": 3600
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 6.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6.0
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Black smoke rolling off a figure, faint faces in it.",
+      "side": "Low smoke along the ground.",
+      "top": "Best read: the 6 m pool of smoke.",
+      "three_quarter": "Hero view. Churning smoke, teal light, faces."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "rise",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 600,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 0.7
+      },
+      "intent": "Smoke begins to roll off the necromancer."
+    },
+    {
+      "id": "dread",
+      "phase": "impact",
+      "start_ms": 600,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.7,
+        "to": 0.7
+      },
+      "intent": "A churning pool of dread to 6 m."
+    },
+    {
+      "id": "lift",
+      "phase": "dissipation",
+      "start_ms": 3600,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.7,
+        "to": 0.0
+      },
+      "intent": "It draws back in."
+    }
+  ],
+  "layers": [
+    {
+      "id": "smoke-pool",
+      "type": "smoke",
+      "beats": [
+        "dread"
+      ],
+      "anchor": "caster",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 4,
+      "params": {
+        "count": 24,
+        "size_px": 80,
+        "rise_speed": 3,
+        "spread_px": 300,
+        "spread_speed": 40,
+        "opacity": 0.45,
+        "lifetime_ms": 2400,
+        "height_px": 25
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A slow churn of black smoke laced with teal rolling out along the ground to 6 m.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "faces",
+      "type": "motif",
+      "beats": [
+        "dread"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 6,
+      "params": {
+        "shape": "gem",
+        "size_px": 18,
+        "count": 5,
+        "orbit_radius_px": 200,
+        "orbit_hz": 0.1,
+        "height_px": 30,
+        "opacity": 0.4
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Faint screaming faces turning in the smoke.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 1.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "dim",
+      "type": "coat",
+      "beats": [
+        "dread"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 8,
+      "params": {
+        "cover_px": 90,
+        "edge_glow": 0.2,
+        "opacity": 0.25
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "On each enemy inside: a dark shadow clinging to them.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-drone",
+      "type": "sound_cue",
+      "beats": [
+        "dread"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.25,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-whispers",
+      "type": "sound_cue",
+      "beats": [
+        "dread"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.15,
+        "pitch": 0.7,
+        "repeat_ms": 3000
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}
