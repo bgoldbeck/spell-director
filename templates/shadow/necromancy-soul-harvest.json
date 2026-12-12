@@ -1,0 +1,329 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-soul-harvest",
+  "name": "Soul Harvest",
+  "description": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "instant"
+  },
+  "tags": [
+    "damage",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Soul Harvest (finisher): 8 m around you, necrotic 14-20, each enemy hit restores 2 mana"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 8.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise_both",
+        "at_ms": 0,
+        "duration_ms": 2000,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
+      "front": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
+      "side": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
+      "top": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "open",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "The book floats open; the air turns cold."
+    },
+    {
+      "id": "tear",
+      "phase": "travel",
+      "start_ms": 2000,
+      "end_ms": 2800,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Souls are torn from every enemy and spiral inward."
+    },
+    {
+      "id": "blaze",
+      "phase": "impact",
+      "start_ms": 2800,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "The necromancer blazes cold as they take them."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "soul-vortex",
+      "type": "vortex",
+      "beats": [
+        "tear"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "base_radius_px": 440,
+        "top_radius_px": 40,
+        "height_px": 120,
+        "spin_hz": 0.8,
+        "strands": 6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A vortex of pale teal souls spiralling in from 8 m to the necromancer.",
+        "technique": "ribbon",
+        "flow": {
+          "direction": "inward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "soul-faces",
+      "type": "sparks",
+      "beats": [
+        "tear"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 30,
+        "speed": 80,
+        "lifetime_ms": 800,
+        "size_px": 10,
+        "home_to": "caster",
+        "swirl": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Wailing soul faces torn from each enemy, flying inward.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blaze",
+      "type": "flash",
+      "beats": [
+        "blaze"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 120,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The necromancer blazing cold teal.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "frost",
+      "type": "decal",
+      "beats": [
+        "open",
+        "tear",
+        "blaze"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "core",
+      "z": 1,
+      "params": {
+        "shape": "frost",
+        "radius_px": 440,
+        "opacity": 0.6,
+        "grow_ms": 1800,
+        "fade_ms": 800
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Hoarfrost spreading over the ground to 8 m.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 0.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-cold",
+      "type": "sound_cue",
+      "beats": [
+        "open"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.4,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-tear",
+      "type": "sound_cue",
+      "beats": [
+        "tear"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "sfx-take",
+      "type": "sound_cue",
+      "beats": [
+        "blaze"
+      ],
+      "params": {
+        "cue": "drain",
+        "gain": 0.6,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

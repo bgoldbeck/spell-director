@@ -1,0 +1,305 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-grave-rot",
+  "name": "Grave Rot",
+  "description": "The necromancer flings a handful of grave earth at a spot; it bursts into a low cloud of sickly yellow-green rot spores over five metres of blackening, dying grass, flies buzzing in it. Everyone caught in the burst carries the rot with them, a faint green haze clinging for ten seconds.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "debuff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Grave Rot: ground 5 m, disease over 10 s to everyone caught"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 10.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 5.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "throw",
+        "at_ms": 0,
+        "duration_ms": 1200,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer flings a handful of grave earth at a spot; it bursts into a low cloud of sickly yellow-green rot spores over five metres of blackening, dying grass, flies buzzing in it.",
+      "front": "The necromancer flings a handful of grave earth at a spot; it bursts into a low cloud of sickly yellow-green rot spores over five metres of blackening, dying grass, flies buzzing in it.",
+      "side": "The necromancer flings a handful of grave earth at a spot; it bursts into a low cloud of sickly yellow-green rot spores over five metres of blackening, dying grass, flies buzzing in it.",
+      "top": "The necromancer flings a handful of grave earth at a spot; it bursts into a low cloud of sickly yellow-green rot spores over five metres of blackening, dying grass, flies buzzing in it."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "fling",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 0.8
+      },
+      "intent": "Grave earth gathered and flung."
+    },
+    {
+      "id": "burst",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "It bursts into a rot cloud."
+    },
+    {
+      "id": "rot",
+      "phase": "impact",
+      "start_ms": 1500,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "The cloud hangs over dying grass."
+    },
+    {
+      "id": "settle",
+      "phase": "dissipation",
+      "start_ms": 3200,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "It settles."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "fling"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "fling"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rot-cloud",
+      "type": "smoke",
+      "beats": [
+        "burst",
+        "rot"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 5,
+      "params": {
+        "count": 30,
+        "size_px": 70,
+        "rise_speed": 4,
+        "spread_px": 200,
+        "spread_speed": 120,
+        "opacity": 0.4,
+        "lifetime_ms": 2200,
+        "height_px": 30
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "A low cloud of sickly yellow-green rot spores over 5 m.",
+        "technique": "particles",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "dying-grass",
+      "type": "decal",
+      "beats": [
+        "burst",
+        "rot",
+        "settle"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 1,
+      "params": {
+        "shape": "burn",
+        "radius_px": 260,
+        "opacity": 0.7,
+        "grow_ms": 600,
+        "fade_ms": 600
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Blackened, dying grass and mud under the cloud.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "flies",
+      "type": "sparks",
+      "beats": [
+        "rot"
+      ],
+      "anchor": "point",
+      "color": "shadow",
+      "z": 9,
+      "params": {
+        "look": "dust",
+        "count": 20,
+        "speed": 40,
+        "lifetime_ms": 1200,
+        "size_px": 2,
+        "swirl": 1.0,
+        "steady": true,
+        "emit_radius_px": 150
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Flies buzzing in the rot.",
+        "technique": "particles",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-burst",
+      "type": "sound_cue",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.5,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "sfx-buzz",
+      "type": "sound_cue",
+      "beats": [
+        "rot"
+      ],
+      "params": {
+        "cue": "buzz",
+        "gain": 0.2,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

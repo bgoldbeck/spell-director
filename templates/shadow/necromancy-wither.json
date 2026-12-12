@@ -1,0 +1,300 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-wither",
+  "name": "Wither",
+  "description": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "debuff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Wither: curse, necrotic over 16 s and -10 armour"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1200,
+      "end_ms": 3600
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 20.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 900,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
+      "front": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
+      "side": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
+      "top": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "word",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.8
+      },
+      "intent": "A word of withering is spoken."
+    },
+    {
+      "id": "settle",
+      "phase": "impact",
+      "start_ms": 900,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "A dull sigil settles over the victim."
+    },
+    {
+      "id": "wither",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5
+      },
+      "intent": "Their body greys and cracks, flaking teal dust."
+    },
+    {
+      "id": "lift",
+      "phase": "dissipation",
+      "start_ms": 3600,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "The curse lifts."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "word"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "word"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "curse-sigil",
+      "type": "decal",
+      "beats": [
+        "settle",
+        "wither"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 35,
+        "opacity": 0.7,
+        "reveal_ms": 300,
+        "spin_deg_per_s": 6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A dull teal curse sigil hovering flat over the victim's head.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "withering",
+      "type": "coat",
+      "beats": [
+        "wither"
+      ],
+      "anchor": "target",
+      "color": "secondary",
+      "z": 9,
+      "params": {
+        "cover_px": 90,
+        "pattern": "cracks",
+        "edge_glow": 0.3,
+        "opacity": 0.5
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "Greying cracked skin like dry parchment over the victim.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "flakes",
+      "type": "sparks",
+      "beats": [
+        "wither"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "ash",
+        "count": 20,
+        "speed": 10,
+        "gravity": 0.1,
+        "lifetime_ms": 1400,
+        "size_px": 3,
+        "steady": true,
+        "emit_radius_px": 20,
+        "height_px": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Flakes of withered skin drifting off as teal dust.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-word",
+      "type": "sound_cue",
+      "beats": [
+        "word"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.4,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-crackle",
+      "type": "sound_cue",
+      "beats": [
+        "wither"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.15,
+        "pitch": 0.7,
+        "repeat_ms": 2000
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

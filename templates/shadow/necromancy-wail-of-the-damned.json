@@ -1,0 +1,309 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-wail-of-the-damned",
+  "name": "Wail of the Damned",
+  "description": "The necromancer throws back their head and the book screams: a ring of translucent teal ghost faces bursts out of it in every direction, a shockwave of cold light flattening the grass to eight metres, and every enemy it passes through recoils in terror.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "control",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "instant"
+  },
+  "tags": [
+    "control",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Wail of the Damned: 8 m around you, necrotic 10-14 and feared 4 s"
+  },
+  "timing": {
+    "duration_ms": 2800,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 8.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "roar",
+        "at_ms": 0,
+        "duration_ms": 1200,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer throws back their head and the book screams: a ring of translucent teal ghost faces bursts out of it in every direction, a shockwave of cold light flattening the grass to eight metres, and every enemy it passes through recoils in terror.",
+      "front": "The necromancer throws back their head and the book screams: a ring of translucent teal ghost faces bursts out of it in every direction, a shockwave of cold light flattening the grass to eight metres, and every enemy it passes through recoils in terror.",
+      "side": "The necromancer throws back their head and the book screams: a ring of translucent teal ghost faces bursts out of it in every direction, a shockwave of cold light flattening the grass to eight metres, and every enemy it passes through recoils in terror.",
+      "top": "The necromancer throws back their head and the book screams: a ring of translucent teal ghost faces bursts out of it in every direction, a shockwave of cold light flattening the grass to eight metres, and every enemy it passes through recoils in terror."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "Souls gather in the book."
+    },
+    {
+      "id": "wail",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "A ring of ghost faces bursts outward."
+    },
+    {
+      "id": "echo",
+      "phase": "dissipation",
+      "start_ms": 1800,
+      "end_ms": 2800,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The wail echoes away."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "souls",
+      "type": "motif",
+      "beats": [
+        "wail",
+        "echo"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "shape": "gem",
+        "size_px": 24,
+        "count": 12,
+        "orbit_radius_px": 60,
+        "height_px": 50,
+        "appear_ms": 100,
+        "opacity": 0.7
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Translucent teal ghost faces bursting outward, mouths open in a scream.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shockwave",
+      "type": "ring",
+      "beats": [
+        "wail"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "start_radius_px": 30,
+        "end_radius_px": 440,
+        "thickness_px": 24,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A shockwave of cold light flattening the grass to 8 m.",
+        "technique": "procedural",
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "terror",
+      "type": "smoke",
+      "beats": [
+        "echo"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "core",
+      "z": 5,
+      "params": {
+        "count": 8,
+        "size_px": 25,
+        "rise_speed": 20,
+        "opacity": 0.3,
+        "lifetime_ms": 900,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "On each struck enemy: a shudder of pale mist.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "amplitude_px": 4,
+        "frequency_hz": 22
+      }
+    },
+    {
+      "id": "sfx-wail",
+      "type": "sound_cue",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.8,
+        "pitch": 0.6
+      }
+    },
+    {
+      "id": "sfx-boom",
+      "type": "sound_cue",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.4,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

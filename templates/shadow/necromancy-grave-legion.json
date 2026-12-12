@@ -1,0 +1,318 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-grave-legion",
+  "name": "Grave Legion",
+  "description": "The necromancer slams the book shut and the ground over a whole patch of the battlefield cracks with frost and teal light; every fresh corpse in it heaves, and skeletal hands and skulls break up out of the soil as a small legion of the dead rises together.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "utility",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "instant"
+  },
+  "tags": [
+    "necromancy",
+    "shadow",
+    "sparkfall",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Grave Legion (finisher): every fresh corpse (up to 3) within 6 m of the point rises"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 12.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "slam",
+        "at_ms": 0,
+        "duration_ms": 2500,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The necromancer slams the book shut and the ground over a whole patch of the battlefield cracks with frost and teal light; every fresh corpse in it heaves, and skeletal hands and skulls break up out of the soil as a small legion of the dead rises together.",
+      "front": "The necromancer slams the book shut and the ground over a whole patch of the battlefield cracks with frost and teal light; every fresh corpse in it heaves, and skeletal hands and skulls break up out of the soil as a small legion of the dead rises together.",
+      "side": "The necromancer slams the book shut and the ground over a whole patch of the battlefield cracks with frost and teal light; every fresh corpse in it heaves, and skeletal hands and skulls break up out of the soil as a small legion of the dead rises together.",
+      "top": "The necromancer slams the book shut and the ground over a whole patch of the battlefield cracks with frost and teal light; every fresh corpse in it heaves, and skeletal hands and skulls break up out of the soil as a small legion of the dead rises together."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "gather",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "The book draws the grave's power."
+    },
+    {
+      "id": "slam",
+      "phase": "impact",
+      "start_ms": 2500,
+      "end_ms": 2900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The book slams; the ground cracks wide."
+    },
+    {
+      "id": "legion",
+      "phase": "impact",
+      "start_ms": 2900,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.9,
+        "to": 0.2
+      },
+      "intent": "Hands and skulls break up; the legion rises."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crack-field",
+      "type": "decal",
+      "beats": [
+        "slam",
+        "legion"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "cracks",
+        "radius_px": 320,
+        "opacity": 0.9,
+        "grow_ms": 300,
+        "fade_ms": 900
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Frost-edged cracks glowing teal across 6 m of ground.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hands",
+      "type": "eruption",
+      "beats": [
+        "legion"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "shape": "spikes",
+        "arc_deg": 360,
+        "rows": 3,
+        "start_radius_px": 40,
+        "end_radius_px": 300,
+        "height_px": 50,
+        "width_px": 14,
+        "spacing_px": 40,
+        "rise_ms": 500
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Skeletal hands and skulls breaking up through the soil.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "dust",
+      "type": "smoke",
+      "beats": [
+        "slam",
+        "legion"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "secondary",
+      "z": 4,
+      "params": {
+        "count": 26,
+        "size_px": 70,
+        "rise_speed": 20,
+        "spread_px": 300,
+        "spread_speed": 100,
+        "opacity": 0.45,
+        "lifetime_ms": 1600,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "Grave dust and frost mist rolling over the field.",
+        "technique": "particles",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "slam"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 14
+      }
+    },
+    {
+      "id": "sfx-drone",
+      "type": "sound_cue",
+      "beats": [
+        "gather"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.4,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-slam",
+      "type": "sound_cue",
+      "beats": [
+        "slam"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.7,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "sfx-rise",
+      "type": "sound_cue",
+      "beats": [
+        "legion"
+      ],
+      "params": {
+        "cue": "rumble",
+        "gain": 0.5,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

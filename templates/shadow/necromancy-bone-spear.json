@@ -1,0 +1,292 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-bone-spear",
+  "name": "Bone Spear",
+  "description": "Bones tear out of the ground at the necromancer's feet and fuse in the air into a long jagged spear of bone that flies straight at the enemy trailing teal sparks and grave dust, and shatters through them in a spray of splinters.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact"
+    ],
+    "category": "damage",
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "instant"
+  },
+  "tags": [
+    "damage",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Bone Spear: 1.5 s, flies 24 m/s, 20-28 physical"
+  },
+  "timing": {
+    "duration_ms": 2400,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 24.0,
+    "footprint": {
+      "shape": "line",
+      "length": 24.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "throw",
+        "at_ms": 0,
+        "duration_ms": 1500,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. Bones tear out of the ground at the necromancer's feet and fuse in the air into a long jagged spear of bone that flies straight at the enemy trailing teal sparks and grave dust, and shatters through them in a spray of splinters.",
+      "front": "Bones tear out of the ground at the necromancer's feet and fuse in the air into a long jagged spear of bone that flies straight at the enemy trailing teal sparks and grave dust, and shatters through them in a spray of splinters.",
+      "side": "Bones tear out of the ground at the necromancer's feet and fuse in the air into a long jagged spear of bone that flies straight at the enemy trailing teal sparks and grave dust, and shatters through them in a spray of splinters.",
+      "top": "Bones tear out of the ground at the necromancer's feet and fuse in the air into a long jagged spear of bone that flies straight at the enemy trailing teal sparks and grave dust, and shatters through them in a spray of splinters."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "fuse",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "Bones fuse into a spear in the air."
+    },
+    {
+      "id": "flight",
+      "phase": "travel",
+      "start_ms": 1500,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The spear flies."
+    },
+    {
+      "id": "pierce",
+      "phase": "impact",
+      "start_ms": 1900,
+      "end_ms": 2400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "It shatters through the target."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "fuse"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "fuse"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spear",
+      "type": "orb",
+      "beats": [
+        "fuse",
+        "flight"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 8,
+        "shape": "spear",
+        "trail_ms": 200,
+        "travel_ease": "linear",
+        "squash": 4.0
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A long jagged spear of fused yellowed bone, splintered at the tip.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "trail",
+      "type": "sparks",
+      "beats": [
+        "flight"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "look": "ember",
+        "count": 30,
+        "speed": 20,
+        "lifetime_ms": 400,
+        "size_px": 2,
+        "streak_ms": 80
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Teal sparks and grave dust trailing the spear.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      },
+      "tracking": "trail"
+    },
+    {
+      "id": "splinters",
+      "type": "sparks",
+      "beats": [
+        "pierce"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 11,
+      "params": {
+        "look": "bone",
+        "count": 30,
+        "speed": 200,
+        "gravity": 1.0,
+        "lifetime_ms": 600,
+        "size_px": 4,
+        "spread_deg": 90
+      },
+      "shader": {
+        "material": "stone",
+        "look": "A spray of bone splinters through the target.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-fuse",
+      "type": "sound_cue",
+      "beats": [
+        "fuse"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.4,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-throw",
+      "type": "sound_cue",
+      "beats": [
+        "flight"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.5,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "sfx-pierce",
+      "type": "sound_cue",
+      "beats": [
+        "pierce"
+      ],
+      "params": {
+        "cue": "impact",
+        "gain": 0.6,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}

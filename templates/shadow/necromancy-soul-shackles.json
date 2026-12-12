@@ -1,0 +1,312 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-soul-shackles",
+  "name": "Soul Shackles",
+  "description": "Spectral chains of teal light burst up out of the ground round the victim, held by ghostly hands, and wrap their legs and wrists tight; the chains rattle and strain for four seconds before they snap into mist.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "lingering"
+  },
+  "tags": [
+    "control",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Soul Shackles: necrotic 6-9 and rooted 4 s"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 900,
+      "end_ms": 2800
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 20.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 800,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. Spectral chains of teal light burst up out of the ground round the victim, held by ghostly hands, and wrap their legs and wrists tight; the chains rattle and strain for four seconds before they snap into mist.",
+      "front": "Spectral chains of teal light burst up out of the ground round the victim, held by ghostly hands, and wrap their legs and wrists tight; the chains rattle and strain for four seconds before they snap into mist.",
+      "side": "Spectral chains of teal light burst up out of the ground round the victim, held by ghostly hands, and wrap their legs and wrists tight; the chains rattle and strain for four seconds before they snap into mist.",
+      "top": "Spectral chains of teal light burst up out of the ground round the victim, held by ghostly hands, and wrap their legs and wrists tight; the chains rattle and strain for four seconds before they snap into mist."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "call",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "The book calls the chains."
+    },
+    {
+      "id": "bind",
+      "phase": "impact",
+      "start_ms": 800,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Chains burst from the ground and wrap the victim."
+    },
+    {
+      "id": "hold",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 2800,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "They strain and rattle."
+    },
+    {
+      "id": "snap",
+      "phase": "dissipation",
+      "start_ms": 2800,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "They snap into mist."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-glow",
+      "type": "glow",
+      "beats": [
+        "call"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 24,
+        "softness": 0.8,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-dust",
+      "type": "sparks",
+      "beats": [
+        "call"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "dust",
+        "count": 24,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "gather_px": 80,
+        "drag": 0.6
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Grave dust and teal motes drawn in to the book.",
+        "technique": "particles",
+        "flow": {
+          "direction": "toward_target",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "chains",
+      "type": "vortex",
+      "beats": [
+        "bind",
+        "hold"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "base_radius_px": 35,
+        "top_radius_px": 20,
+        "height_px": 70,
+        "spin_hz": 0.0,
+        "strands": 4,
+        "grow_ms": 200
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "Spectral chains of teal light wrapped round legs and wrists.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hands",
+      "type": "eruption",
+      "beats": [
+        "bind"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "shape": "spikes",
+        "arc_deg": 360,
+        "rows": 1,
+        "start_radius_px": 30,
+        "end_radius_px": 35,
+        "height_px": 40,
+        "width_px": 12,
+        "spacing_px": 20
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Ghostly hands reaching up out of the ground gripping the chains.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "snap-mist",
+      "type": "smoke",
+      "beats": [
+        "snap"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "count": 10,
+        "size_px": 25,
+        "rise_speed": 25,
+        "opacity": 0.4,
+        "lifetime_ms": 700,
+        "height_px": 40
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "The chains snapping into teal mist.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-chains",
+      "type": "sound_cue",
+      "beats": [
+        "bind"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.6,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-rattle",
+      "type": "sound_cue",
+      "beats": [
+        "hold"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.2,
+        "pitch": 1.2,
+        "repeat_ms": 700
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": ""
+}
