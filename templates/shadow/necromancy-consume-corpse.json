@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-consume-corpse",
   "name": "Consume Corpse",
-  "description": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
+  "description": "The necromancer rips the soul out of a corpse: a wailing wraith is dragged out of the body in a tearing stream of glowing gas and sucked into their chest with a flash; the body caves in to ash under a puff of fog.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "strike",
@@ -24,10 +24,10 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Consume Corpse: a fresh corpse within 6 m crumbles; heal and restore mana"
+    "prompt": "Sparkfall Necromancy Consume Corpse: heal and mana from a corpse"
   },
   "timing": {
-    "duration_ms": 2600,
+    "duration_ms": 2800,
     "fps_hint": 30
   },
   "space": {
@@ -42,7 +42,7 @@
       {
         "kind": "gather",
         "at_ms": 0,
-        "duration_ms": 1200,
+        "duration_ms": 1500,
         "hold_ms": 300
       }
     ]
@@ -50,10 +50,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
-      "front": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
-      "side": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it.",
-      "top": "The necromancer kneels by a fresh corpse and pulls; a stream of pale green life-light tears out of it into their open palm and the body collapses into grey ash behind it."
+      "three_quarter": "Hero view. The necromancer rips the soul out of a corpse: a wailing wraith is dragged out of the body in a tearing stream of glowing gas and sucked into their chest with a flash; the body caves in to ash under a puff of fog.",
+      "front": "The necromancer rips the soul out of a corpse: a wailing wraith is dragged out of the body in a tearing stream of glowing gas and sucked into their chest with a flash; the body caves in to ash under a puff of fog.",
+      "side": "The necromancer rips the soul out of a corpse: a wailing wraith is dragged out of the body in a tearing stream of glowing gas and sucked into their chest with a flash; the body caves in to ash under a puff of fog.",
+      "top": "The necromancer rips the soul out of a corpse: a wailing wraith is dragged out of the body in a tearing stream of glowing gas and sucked into their chest with a flash; the body caves in to ash under a puff of fog."
     }
   },
   "palette": {
@@ -68,49 +68,49 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
       "id": "pull",
       "phase": "anticipation",
       "start_ms": 0,
-      "end_ms": 1200,
+      "end_ms": 1500,
       "intensity": {
         "shape": "ease_in",
         "from": 0.3,
         "to": 1.0
       },
-      "intent": "Life-light tears out of the corpse."
+      "intent": "A wraith is dragged out of the corpse."
     },
     {
       "id": "drink",
       "phase": "impact",
-      "start_ms": 1200,
-      "end_ms": 1800,
+      "start_ms": 1500,
+      "end_ms": 2000,
       "intensity": {
-        "shape": "hold",
+        "shape": "spike",
         "from": 1.0,
         "to": 1.0
       },
-      "intent": "It pours into the palm."
+      "intent": "It is sucked into the necromancer."
     },
     {
       "id": "ash",
       "phase": "dissipation",
-      "start_ms": 1800,
-      "end_ms": 2600,
+      "start_ms": 2000,
+      "end_ms": 2800,
       "intensity": {
         "shape": "ease_out",
         "from": 0.8,
         "to": 0.0
       },
-      "intent": "The body crumbles to ash."
+      "intent": "The body caves to ash."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "pull"
@@ -119,45 +119,46 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
         "pull"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -168,29 +169,28 @@
       }
     },
     {
-      "id": "life-stream",
-      "type": "beam",
+      "id": "book-wraiths",
+      "type": "sparks",
       "beats": [
-        "pull",
-        "drink"
+        "pull"
       ],
-      "anchor": "caster_hand",
-      "color": "core",
-      "z": 9,
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
       "params": {
-        "width_px": 6,
-        "grow_ms": 600,
-        "wobble": 0.3,
-        "flow_speed": -3
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A stream of pale green life-light pulled from the corpse to the palm.",
-        "technique": "ribbon",
-        "flow": {
-          "direction": "toward_target",
-          "speed": 1
-        },
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
           "hdr": 2.0,
           "falloff": "soft"
@@ -199,72 +199,129 @@
       }
     },
     {
-      "id": "crumble",
-      "type": "smoke",
+      "id": "soul-stream",
+      "type": "beam",
       "beats": [
-        "ash"
-      ],
-      "anchor": "point",
-      "blend": "alpha",
-      "color": "shadow",
-      "z": 4,
-      "params": {
-        "count": 18,
-        "size_px": 40,
-        "rise_speed": 8,
-        "spread_px": 40,
-        "opacity": 0.55,
-        "lifetime_ms": 1400,
-        "height_px": 10
-      },
-      "shader": {
-        "material": "ashen",
-        "look": "The corpse collapsing into grey ash.",
-        "technique": "particles",
-        "noise": {
-          "type": "fbm",
-          "scale": 4,
-          "speed": 0.6,
-          "contrast": 0.5
-        },
-        "lighting": "lit"
-      }
-    },
-    {
-      "id": "sated",
-      "type": "glow",
-      "beats": [
+        "pull",
         "drink"
       ],
       "anchor": "caster",
-      "color": "core",
-      "z": 8,
+      "color": "primary",
+      "z": 9,
       "params": {
-        "radius_px": 40,
-        "softness": 0.8,
-        "pulse_hz": 1.0
+        "width_px": 12,
+        "grow_ms": 500,
+        "wobble": 0.5,
+        "flow_speed": 4,
+        "turbulence": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "A pale green glow over the necromancer as they drink.",
-        "technique": "light",
+        "material": "smoky",
+        "look": "A tearing stream of glowing gas from the corpse to the chest.",
+        "technique": "ribbon",
         "emissive": {
-          "hdr": 1.4,
+          "hdr": 2.0,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "sfx-drain",
+      "id": "dragged-wraith",
+      "type": "orb",
+      "beats": [
+        "drink"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "radius_px": 18,
+        "trail_ms": 300
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A wailing wraith dragged into the necromancer.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "drink-flash",
+      "type": "flash",
+      "beats": [
+        "drink"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 100,
+        "peak": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A flash as they drink.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ash-fog",
+      "type": "smoke",
+      "beats": [
+        "ash"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 60,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A puff of grey fog as the body caves to ash.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-pull",
       "type": "sound_cue",
       "beats": [
         "pull"
       ],
       "params": {
         "cue": "drain",
-        "gain": 0.5,
-        "pitch": 0.8
+        "gain": 0.6,
+        "pitch": 0.7
       }
     }
   ],
@@ -272,5 +329,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

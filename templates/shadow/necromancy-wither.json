@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-wither",
   "name": "Wither",
-  "description": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
+  "description": "A ring of three wraiths drops out of the air and circles the victim's head, feeding on them; their skin greys and flakes while sickly gas seeps out of them and coils up around the wraiths, which keep circling for as long as the curse lasts.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "status",
@@ -25,14 +25,14 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Wither: curse, necrotic over 16 s and -10 armour"
+    "prompt": "Sparkfall Necromancy Wither: curse, necrotic over 16 s, -10 armour"
   },
   "timing": {
-    "duration_ms": 4000,
+    "duration_ms": 4400,
     "fps_hint": 30,
     "loop_range": {
-      "start_ms": 1200,
-      "end_ms": 3600
+      "start_ms": 1400,
+      "end_ms": 4000
     }
   },
   "space": {
@@ -47,7 +47,7 @@
       {
         "kind": "sign",
         "at_ms": 0,
-        "duration_ms": 900,
+        "duration_ms": 1000,
         "hold_ms": 200
       }
     ]
@@ -55,10 +55,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
-      "front": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
-      "side": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds.",
-      "top": "The necromancer turns the book toward the victim and speaks a word; a dull teal sigil settles over them and their skin greys and cracks like old parchment, flakes of it drifting off as teal dust for as long as the curse holds."
+      "three_quarter": "Hero view. A ring of three wraiths drops out of the air and circles the victim's head, feeding on them; their skin greys and flakes while sickly gas seeps out of them and coils up around the wraiths, which keep circling for as long as the curse lasts.",
+      "front": "A ring of three wraiths drops out of the air and circles the victim's head, feeding on them; their skin greys and flakes while sickly gas seeps out of them and coils up around the wraiths, which keep circling for as long as the curse lasts.",
+      "side": "A ring of three wraiths drops out of the air and circles the victim's head, feeding on them; their skin greys and flakes while sickly gas seeps out of them and coils up around the wraiths, which keep circling for as long as the curse lasts.",
+      "top": "A ring of three wraiths drops out of the air and circles the victim's head, feeding on them; their skin greys and flakes while sickly gas seeps out of them and coils up around the wraiths, which keep circling for as long as the curse lasts."
     }
   },
   "palette": {
@@ -73,61 +73,61 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
       "id": "word",
       "phase": "anticipation",
       "start_ms": 0,
-      "end_ms": 900,
+      "end_ms": 1000,
       "intensity": {
         "shape": "ease_in",
-        "from": 0.2,
-        "to": 0.8
+        "from": 0.3,
+        "to": 1.0
       },
-      "intent": "A word of withering is spoken."
+      "intent": "The book whispers."
     },
     {
-      "id": "settle",
+      "id": "descend",
       "phase": "impact",
-      "start_ms": 900,
-      "end_ms": 1200,
+      "start_ms": 1000,
+      "end_ms": 1400,
       "intensity": {
         "shape": "spike",
         "from": 1.0,
-        "to": 1.0
+        "to": 0.8
       },
-      "intent": "A dull sigil settles over the victim."
+      "intent": "Wraiths drop onto the victim with a flash."
     },
     {
-      "id": "wither",
+      "id": "feed",
       "phase": "impact",
-      "start_ms": 1200,
-      "end_ms": 3600,
+      "start_ms": 1400,
+      "end_ms": 4000,
       "intensity": {
         "shape": "hold",
-        "from": 0.5,
-        "to": 0.5
+        "from": 0.6,
+        "to": 0.6
       },
-      "intent": "Their body greys and cracks, flaking teal dust."
+      "intent": "Wraiths circle the head; gas seeps and coils; flakes drift."
     },
     {
       "id": "lift",
       "phase": "dissipation",
-      "start_ms": 3600,
-      "end_ms": 4000,
+      "start_ms": 4000,
+      "end_ms": 4400,
       "intensity": {
         "shape": "ease_out",
-        "from": 0.5,
+        "from": 0.6,
         "to": 0.0
       },
-      "intent": "The curse lifts."
+      "intent": "They scatter."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "word"
@@ -136,45 +136,46 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
         "word"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -185,64 +186,107 @@
       }
     },
     {
-      "id": "curse-sigil",
-      "type": "decal",
+      "id": "book-wraiths",
+      "type": "sparks",
       "beats": [
-        "settle",
-        "wither"
+        "word"
       ],
-      "anchor": "target",
-      "plane": "ground",
-      "color": "primary",
-      "z": 11,
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
       "params": {
-        "shape": "rune_circle",
-        "radius_px": 35,
-        "opacity": 0.7,
-        "reveal_ms": 300,
-        "spin_deg_per_s": 6
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A dull teal curse sigil hovering flat over the victim's head.",
-        "technique": "decal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
-          "hdr": 1.4,
+          "hdr": 2.0,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "withering",
-      "type": "coat",
+      "id": "feeding-wraiths",
+      "type": "sparks",
       "beats": [
-        "wither"
+        "descend",
+        "feed"
       ],
       "anchor": "target",
-      "color": "secondary",
-      "z": 9,
+      "color": "accent",
+      "z": 11,
       "params": {
-        "cover_px": 90,
-        "pattern": "cracks",
-        "edge_glow": 0.3,
+        "look": "wisp",
+        "count": 3,
+        "orbit_hz": 0.5,
+        "size_px": 16,
+        "emit_radius_px": 30,
+        "height_px": 100,
+        "steady": true,
+        "lifetime_ms": 3000
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Three translucent wraiths circling the victim's head, mouths open, feeding.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "seep",
+      "type": "vortex",
+      "beats": [
+        "feed"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 25,
+        "top_radius_px": 40,
+        "height_px": 110,
+        "spin_hz": 0.4,
+        "strands": 2,
+        "turbulence": 0.8,
         "opacity": 0.5
       },
       "shader": {
-        "material": "ashen",
-        "look": "Greying cracked skin like dry parchment over the victim.",
-        "technique": "mesh",
-        "lighting": "lit"
+        "material": "smoky",
+        "look": "Sickly teal gas seeping out of the body and coiling upward into the wraiths.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
       }
     },
     {
       "id": "flakes",
       "type": "sparks",
       "beats": [
-        "wither"
+        "feed"
       ],
       "anchor": "target",
-      "color": "accent",
+      "color": "secondary",
       "z": 10,
       "params": {
         "look": "ash",
@@ -257,38 +301,58 @@
       },
       "shader": {
         "material": "ethereal",
-        "look": "Flakes of withered skin drifting off as teal dust.",
+        "look": "Withered skin flaking away.",
         "technique": "particles",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "drop-flash",
+      "type": "flash",
+      "beats": [
+        "descend"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 70,
+        "peak": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A cold flash as they land.",
+        "technique": "light",
         "emissive": {
-          "hdr": 1.2,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "sfx-word",
+      "id": "sfx-whisper",
       "type": "sound_cue",
       "beats": [
         "word"
       ],
       "params": {
         "cue": "whisper",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.8
       }
     },
     {
-      "id": "sfx-crackle",
+      "id": "sfx-curse",
       "type": "sound_cue",
       "beats": [
-        "wither"
+        "descend"
       ],
       "params": {
-        "cue": "crackle",
-        "gain": 0.15,
-        "pitch": 0.7,
-        "repeat_ms": 2000
+        "cue": "drain",
+        "gain": 0.5,
+        "pitch": 0.8
       }
     }
   ],
@@ -296,5 +360,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

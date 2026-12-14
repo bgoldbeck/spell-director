@@ -2,13 +2,14 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-chill-touch",
   "name": "Chill Touch",
-  "description": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
+  "description": "The necromancer's hand ices over in teal ghost-fire; a shrieking wraith tears out of the palm, wraps the victim in a gust of freezing grave gas and burrows into their chest; hoarfrost glows in on their body and the gas keeps coiling round them, slowing them.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "strike",
   "classification": {
     "stages": [
       "cast",
+      "travel",
       "impact",
       "linger"
     ],
@@ -25,10 +26,10 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Chill Touch: 0.8 s, 4 m, necrotic 8-12 and Gravechill slow"
+    "prompt": "Sparkfall Necromancy Chill Touch: 0.8 s, 4 m, necrotic 8-12 and Gravechill"
   },
   "timing": {
-    "duration_ms": 2200,
+    "duration_ms": 2400,
     "fps_hint": 30
   },
   "space": {
@@ -52,10 +53,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
-      "front": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
-      "side": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold.",
-      "top": "The necromancer reaches out with a grey, frost-rimed hand; a breath of cold teal vapour leaps the short gap and hoarfrost races across the victim's body where it lands, leaving them stiff and slow with grave-cold."
+      "three_quarter": "Hero view. The necromancer's hand ices over in teal ghost-fire; a shrieking wraith tears out of the palm, wraps the victim in a gust of freezing grave gas and burrows into their chest; hoarfrost glows in on their body and the gas keeps coiling round them, slowing them.",
+      "front": "The necromancer's hand ices over in teal ghost-fire; a shrieking wraith tears out of the palm, wraps the victim in a gust of freezing grave gas and burrows into their chest; hoarfrost glows in on their body and the gas keeps coiling round them, slowing them.",
+      "side": "The necromancer's hand ices over in teal ghost-fire; a shrieking wraith tears out of the palm, wraps the victim in a gust of freezing grave gas and burrows into their chest; hoarfrost glows in on their body and the gas keeps coiling round them, slowing them.",
+      "top": "The necromancer's hand ices over in teal ghost-fire; a shrieking wraith tears out of the palm, wraps the victim in a gust of freezing grave gas and burrows into their chest; hoarfrost glows in on their body and the gas keeps coiling round them, slowing them."
     }
   },
   "palette": {
@@ -70,7 +71,7 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
@@ -80,39 +81,51 @@
       "end_ms": 800,
       "intensity": {
         "shape": "ease_in",
-        "from": 0.2,
-        "to": 0.9
+        "from": 0.3,
+        "to": 1.0
       },
-      "intent": "A grey frost-rimed hand reaches out."
+      "intent": "Hand ices over; gas gathers."
     },
     {
-      "id": "touch",
-      "phase": "impact",
+      "id": "lunge",
+      "phase": "travel",
       "start_ms": 800,
-      "end_ms": 1100,
+      "end_ms": 1000,
       "intensity": {
         "shape": "spike",
         "from": 1.0,
         "to": 1.0
       },
-      "intent": "Cold vapour leaps to the victim; hoarfrost races over them."
+      "intent": "A wraith tears out of the palm and lunges."
+    },
+    {
+      "id": "seize",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 1400,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.8
+      },
+      "intent": "It wraps the victim and burrows in; flash of cold light."
     },
     {
       "id": "chill",
       "phase": "dissipation",
-      "start_ms": 1100,
-      "end_ms": 2200,
+      "start_ms": 1400,
+      "end_ms": 2400,
       "intensity": {
         "shape": "ease_out",
-        "from": 0.5,
+        "from": 0.6,
         "to": 0.0
       },
-      "intent": "Frost clings and steams off."
+      "intent": "Frost glows on them; gas coils and fades."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "reach"
@@ -121,14 +134,78 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "reach"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "reach"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
           "hdr": 2.0,
           "falloff": "soft"
@@ -137,84 +214,80 @@
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "wraith",
+      "type": "orb",
       "beats": [
-        "reach"
+        "lunge"
       ],
-      "anchor": "caster_off_hand",
+      "anchor": "caster_hand",
       "color": "accent",
-      "z": 10,
+      "z": 11,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "radius_px": 14,
+        "trail_ms": 250,
+        "travel_ease": "ease_in"
       },
       "shader": {
         "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
-        "flow": {
-          "direction": "toward_target",
-          "speed": 1
-        },
+        "look": "A shrieking wraith with a long tattered mist tail.",
+        "technique": "flipbook",
         "emissive": {
-          "hdr": 1.6,
+          "hdr": 2.4,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "frost-hand",
-      "type": "coat",
+      "id": "seize-flash",
+      "type": "flash",
       "beats": [
-        "reach"
+        "seize"
       ],
-      "anchor": "caster_hand",
+      "anchor": "target",
       "color": "core",
-      "z": 10,
+      "z": 12,
       "params": {
-        "cover_px": 30,
-        "edge_glow": 0.5,
+        "scope": "local",
+        "radius_px": 80,
+        "peak": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A cold teal flash as it strikes.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "gas-wrap",
+      "type": "vortex",
+      "beats": [
+        "seize",
+        "chill"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "base_radius_px": 35,
+        "top_radius_px": 25,
+        "height_px": 90,
+        "spin_hz": 1.2,
+        "strands": 3,
+        "turbulence": 0.7,
         "opacity": 0.6
       },
       "shader": {
-        "material": "icy",
-        "look": "Frost rime spreading over the casting hand.",
-        "technique": "mesh",
-        "emissive": {
-          "hdr": 1.2,
-          "falloff": "soft"
-        },
-        "lighting": "emits_light"
-      }
-    },
-    {
-      "id": "vapour",
-      "type": "beam",
-      "beats": [
-        "touch"
-      ],
-      "anchor": "caster_hand",
-      "color": "accent",
-      "z": 9,
-      "params": {
-        "width_px": 10,
-        "grow_ms": 150,
-        "wobble": 0.4,
-        "flow_speed": 3
-      },
-      "shader": {
-        "material": "icy",
-        "look": "A short breath of cold teal vapour from the hand to the victim.",
-        "technique": "ribbon",
+        "material": "smoky",
+        "look": "Freezing grave gas coiling round the victim.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "along_path",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -225,10 +298,10 @@
       }
     },
     {
-      "id": "hoarfrost",
+      "id": "frost",
       "type": "coat",
       "beats": [
-        "touch",
+        "seize",
         "chill"
       ],
       "anchor": "target",
@@ -236,65 +309,42 @@
       "z": 9,
       "params": {
         "cover_px": 90,
-        "edge_glow": 0.4,
+        "edge_glow": 0.6,
         "opacity": 0.7
       },
       "shader": {
         "material": "icy",
-        "look": "Hoarfrost racing over the victim's body.",
+        "look": "Hoarfrost glowing in over the body.",
         "technique": "mesh",
         "emissive": {
-          "hdr": 1.0,
+          "hdr": 1.4,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "steam",
-      "type": "smoke",
+      "id": "sfx-shriek",
+      "type": "sound_cue",
       "beats": [
-        "chill"
+        "lunge"
       ],
-      "anchor": "target",
-      "blend": "alpha",
-      "color": "core",
-      "z": 4,
       "params": {
-        "count": 8,
-        "size_px": 22,
-        "rise_speed": 15,
-        "opacity": 0.35,
-        "lifetime_ms": 900,
-        "height_px": 50
-      },
-      "shader": {
-        "material": "icy",
-        "look": "Cold steam rising off the frosted victim.",
-        "technique": "particles",
-        "noise": {
-          "type": "curl",
-          "scale": 4,
-          "speed": 0.6,
-          "contrast": 0.5
-        },
-        "flow": {
-          "direction": "upward",
-          "speed": 1
-        },
-        "lighting": "lit"
+        "cue": "whisper",
+        "gain": 0.6,
+        "pitch": 1.3
       }
     },
     {
-      "id": "sfx-hiss",
+      "id": "sfx-freeze",
       "type": "sound_cue",
       "beats": [
-        "touch"
+        "seize"
       ],
       "params": {
         "cue": "freeze",
-        "gain": 0.5,
-        "pitch": 1.2
+        "gain": 0.6,
+        "pitch": 1.0
       }
     }
   ],
@@ -302,5 +352,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

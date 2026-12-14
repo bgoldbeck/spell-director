@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-bone-armor",
   "name": "Bone Armor",
-  "description": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
+  "description": "Bones tear out of a swirl of grave gas round the necromancer, spin in a whirlwind with two wraiths riding it, and slam onto them as armour with a cold flash; afterwards a thin wisp of gas and a few bones keep orbiting.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "status",
@@ -25,14 +25,14 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Bone Armor: self, +20 armour +10 Fortitude for 60 s"
+    "prompt": "Sparkfall Necromancy Bone Armor: +15 armour +15 Fortitude 60 s"
   },
   "timing": {
-    "duration_ms": 4000,
+    "duration_ms": 4200,
     "fps_hint": 30,
     "loop_range": {
-      "start_ms": 1600,
-      "end_ms": 3600
+      "start_ms": 1800,
+      "end_ms": 3800
     }
   },
   "space": {
@@ -47,7 +47,7 @@
       {
         "kind": "raise",
         "at_ms": 0,
-        "duration_ms": 1000,
+        "duration_ms": 1100,
         "hold_ms": 300
       }
     ]
@@ -55,10 +55,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
-      "front": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
-      "side": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts.",
-      "top": "Old yellowed bones tear up out of the ground round the necromancer, orbit once and lock onto their chest, shoulders and forearms as plates of bone armour, faint teal runes glowing in the seams; a few small bones keep circling slowly while it lasts."
+      "three_quarter": "Hero view. Bones tear out of a swirl of grave gas round the necromancer, spin in a whirlwind with two wraiths riding it, and slam onto them as armour with a cold flash; afterwards a thin wisp of gas and a few bones keep orbiting.",
+      "front": "Bones tear out of a swirl of grave gas round the necromancer, spin in a whirlwind with two wraiths riding it, and slam onto them as armour with a cold flash; afterwards a thin wisp of gas and a few bones keep orbiting.",
+      "side": "Bones tear out of a swirl of grave gas round the necromancer, spin in a whirlwind with two wraiths riding it, and slam onto them as armour with a cold flash; afterwards a thin wisp of gas and a few bones keep orbiting.",
+      "top": "Bones tear out of a swirl of grave gas round the necromancer, spin in a whirlwind with two wraiths riding it, and slam onto them as armour with a cold flash; afterwards a thin wisp of gas and a few bones keep orbiting."
     }
   },
   "palette": {
@@ -73,108 +73,109 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
-      "id": "summon",
+      "id": "swirl",
       "phase": "anticipation",
       "start_ms": 0,
-      "end_ms": 1000,
+      "end_ms": 1300,
       "intensity": {
         "shape": "ease_in",
-        "from": 0.2,
-        "to": 0.9
+        "from": 0.3,
+        "to": 1.0
       },
-      "intent": "Bones tear up out of the ground and orbit."
+      "intent": "A whirlwind of gas, bones and wraiths."
     },
     {
       "id": "lock",
       "phase": "impact",
-      "start_ms": 1000,
-      "end_ms": 1600,
+      "start_ms": 1300,
+      "end_ms": 1800,
       "intensity": {
         "shape": "spike",
         "from": 1.0,
-        "to": 0.8
+        "to": 0.7
       },
-      "intent": "They lock on as plates of bone."
+      "intent": "They slam on as armour; flash."
     },
     {
       "id": "armored",
       "phase": "impact",
-      "start_ms": 1600,
-      "end_ms": 3600,
+      "start_ms": 1800,
+      "end_ms": 3800,
       "intensity": {
         "shape": "hold",
         "from": 0.4,
         "to": 0.4
       },
-      "intent": "A few small bones keep circling."
+      "intent": "A thin gas wisp and bones orbit."
     },
     {
       "id": "crumble",
       "phase": "dissipation",
-      "start_ms": 3600,
-      "end_ms": 4000,
+      "start_ms": 3800,
+      "end_ms": 4200,
       "intensity": {
         "shape": "ease_out",
         "from": 0.4,
         "to": 0.0
       },
-      "intent": "When it ends the plates crumble to dust."
+      "intent": "It crumbles."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
-        "summon"
+        "swirl"
       ],
       "anchor": "caster_off_hand",
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
-        "summon"
+        "swirl"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -185,73 +186,88 @@
       }
     },
     {
-      "id": "bone-swarm",
+      "id": "book-wraiths",
       "type": "sparks",
       "beats": [
-        "summon"
+        "swirl"
       ],
       "anchor": "caster",
-      "color": "core",
-      "z": 9,
+      "color": "accent",
+      "z": 10,
       "params": {
-        "look": "bone",
-        "count": 14,
+        "look": "wisp",
+        "count": 4,
         "speed": 60,
         "orbit_hz": 0.8,
-        "lifetime_ms": 1000,
-        "size_px": 8,
-        "emit_radius_px": 60
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
-        "material": "stone",
-        "look": "Real old bones torn up from the ground, orbiting the necromancer.",
-        "technique": "mesh",
-        "lighting": "lit"
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
       }
     },
     {
-      "id": "plates",
-      "type": "coat",
+      "id": "whirlwind",
+      "type": "vortex",
       "beats": [
-        "lock",
-        "armored"
+        "swirl"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 70,
+        "top_radius_px": 50,
+        "height_px": 130,
+        "spin_hz": 1.6,
+        "strands": 4,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A whirlwind of teal grave gas round the necromancer.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bones",
+      "type": "sparks",
+      "beats": [
+        "swirl"
       ],
       "anchor": "caster",
       "color": "core",
       "z": 10,
       "params": {
-        "cover_px": 100,
-        "pattern": "plates",
-        "edge_glow": 0.3,
-        "opacity": 0.95
+        "look": "bone",
+        "count": 12,
+        "orbit_hz": 1.2,
+        "size_px": 10,
+        "emit_radius_px": 60,
+        "lifetime_ms": 1300
       },
       "shader": {
         "material": "stone",
-        "look": "Curved plates of yellowed bone locked over chest, shoulders and forearms, teal runes in the seams.",
-        "technique": "mesh",
-        "lighting": "lit"
-      }
-    },
-    {
-      "id": "orbit",
-      "type": "motif",
-      "beats": [
-        "armored"
-      ],
-      "anchor": "caster",
-      "color": "core",
-      "z": 8,
-      "params": {
-        "shape": "gem",
-        "size_px": 8,
-        "count": 4,
-        "orbit_radius_px": 45,
-        "orbit_hz": 0.3,
-        "height_px": 60
-      },
-      "shader": {
-        "material": "stone",
-        "look": "A few small bones circling slowly.",
+        "look": "Bones spinning in the whirlwind.",
         "technique": "mesh",
         "lighting": "lit"
       }
@@ -267,15 +283,47 @@
       "z": 12,
       "params": {
         "scope": "local",
-        "radius_px": 60,
-        "peak": 0.6
+        "radius_px": 90,
+        "peak": 1.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "A cold teal flash as the plates lock.",
+        "look": "A cold flash as the plates lock.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "orbit-wisp",
+      "type": "vortex",
+      "beats": [
+        "armored"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "base_radius_px": 40,
+        "top_radius_px": 40,
+        "height_px": 60,
+        "spin_hz": 0.5,
+        "strands": 1,
+        "opacity": 0.35
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A thin wisp of gas orbiting the waist.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.0,
           "falloff": "soft"
         },
         "lighting": "emits_light"
@@ -285,11 +333,11 @@
       "id": "sfx-bones",
       "type": "sound_cue",
       "beats": [
-        "summon"
+        "swirl"
       ],
       "params": {
         "cue": "crackle",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.9
       }
     },
@@ -301,7 +349,7 @@
       ],
       "params": {
         "cue": "clang",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.6
       }
     }
@@ -310,5 +358,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

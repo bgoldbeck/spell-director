@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-soul-harvest",
   "name": "Soul Harvest",
-  "description": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
+  "description": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "nova",
@@ -10,12 +10,13 @@
     "stages": [
       "cast",
       "travel",
-      "impact"
+      "impact",
+      "linger"
     ],
     "category": "damage",
     "delivery": "emanate",
     "area": "pbae",
-    "duration": "instant"
+    "duration": "lingering"
   },
   "tags": [
     "damage",
@@ -25,10 +26,10 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Soul Harvest (finisher): 8 m around you, necrotic 14-20, each enemy hit restores 2 mana"
+    "prompt": "Sparkfall Necromancy Soul Harvest: 8 m, 14-20 necrotic, mana per soul"
   },
   "timing": {
-    "duration_ms": 3600,
+    "duration_ms": 4000,
     "fps_hint": 30
   },
   "space": {
@@ -52,10 +53,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
-      "front": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
-      "side": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat.",
-      "top": "The necromancer spreads their arms and the book floats open before them; a vortex of pale teal souls is torn out of every enemy within eight metres and spirals inward into the necromancer, who blazes cold for a heartbeat."
+      "three_quarter": "Hero view. A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "front": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "side": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "top": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading."
     }
   },
   "palette": {
@@ -70,7 +71,7 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
@@ -80,10 +81,10 @@
       "end_ms": 2000,
       "intensity": {
         "shape": "ease_in",
-        "from": 0.2,
+        "from": 0.3,
         "to": 1.0
       },
-      "intent": "The book floats open; the air turns cold."
+      "intent": "A hurricane of gas spins up."
     },
     {
       "id": "tear",
@@ -95,24 +96,36 @@
         "from": 1.0,
         "to": 1.0
       },
-      "intent": "Souls are torn from every enemy and spiral inward."
+      "intent": "Wraiths torn from every enemy whirl inward."
     },
     {
       "id": "blaze",
       "phase": "impact",
       "start_ms": 2800,
-      "end_ms": 3600,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "They are swallowed in a blaze."
+    },
+    {
+      "id": "flood",
+      "phase": "dissipation",
+      "start_ms": 3200,
+      "end_ms": 4000,
       "intensity": {
         "shape": "ease_out",
-        "from": 1.0,
+        "from": 0.7,
         "to": 0.0
       },
-      "intent": "The necromancer blazes cold as they take them."
+      "intent": "Gas floods out along the ground and fades."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "open"
@@ -121,45 +134,46 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
         "open"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -170,60 +184,93 @@
       }
     },
     {
-      "id": "soul-vortex",
-      "type": "vortex",
+      "id": "book-wraiths",
+      "type": "sparks",
       "beats": [
-        "tear"
+        "open"
       ],
       "anchor": "caster",
       "color": "accent",
-      "z": 9,
+      "z": 10,
       "params": {
-        "base_radius_px": 440,
-        "top_radius_px": 40,
-        "height_px": 120,
-        "spin_hz": 0.8,
-        "strands": 6
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A vortex of pale teal souls spiralling in from 8 m to the necromancer.",
-        "technique": "ribbon",
-        "flow": {
-          "direction": "inward",
-          "speed": 1
-        },
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
-          "hdr": 2.2,
+          "hdr": 2.0,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "soul-faces",
+      "id": "hurricane",
+      "type": "vortex",
+      "beats": [
+        "open",
+        "tear"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 400,
+        "top_radius_px": 120,
+        "height_px": 220,
+        "spin_hz": 1.2,
+        "strands": 6,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A hurricane of grave gas spinning round the necromancer to 8 m.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "inward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "torn-souls",
       "type": "sparks",
       "beats": [
         "tear"
       ],
       "anchor": "target",
-      "color": "core",
-      "z": 10,
+      "color": "accent",
+      "z": 11,
       "params": {
         "look": "wisp",
-        "count": 30,
-        "speed": 80,
+        "count": 14,
+        "speed": 90,
         "lifetime_ms": 800,
-        "size_px": 10,
+        "size_px": 18,
         "home_to": "caster",
         "swirl": 1.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Wailing soul faces torn from each enemy, flying inward.",
+        "look": "Wailing wraiths torn from each enemy and whirled in.",
         "technique": "flipbook",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.4,
           "falloff": "soft"
         },
         "lighting": "emits_light"
@@ -236,50 +283,57 @@
         "blaze"
       ],
       "anchor": "caster",
-      "color": "accent",
-      "z": 12,
+      "color": "core",
+      "z": 13,
       "params": {
         "scope": "local",
-        "radius_px": 120,
+        "radius_px": 260,
         "peak": 1.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "The necromancer blazing cold teal.",
+        "look": "A blinding cold blaze.",
         "technique": "light",
         "emissive": {
-          "hdr": 3.0,
+          "hdr": 4.0,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "frost",
-      "type": "decal",
+      "id": "flood-fog",
+      "type": "smoke",
       "beats": [
-        "open",
-        "tear",
-        "blaze"
+        "flood"
       ],
       "anchor": "caster",
-      "plane": "ground",
-      "color": "core",
-      "z": 1,
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
       "params": {
-        "shape": "frost",
-        "radius_px": 440,
-        "opacity": 0.6,
-        "grow_ms": 1800,
-        "fade_ms": 800
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 380,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
       },
       "shader": {
-        "material": "icy",
-        "look": "Hoarfrost spreading over the ground to 8 m.",
-        "technique": "decal",
-        "emissive": {
-          "hdr": 0.8,
-          "falloff": "soft"
+        "material": "smoky",
+        "look": "Low rolling teal-green grave fog that fades in and out in place, coiling in slow eddies.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
         },
         "lighting": "emits_light"
       }
@@ -292,7 +346,7 @@
       ],
       "params": {
         "cue": "drone",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.5
       }
     },
@@ -304,7 +358,7 @@
       ],
       "params": {
         "cue": "wind",
-        "gain": 0.6,
+        "gain": 0.7,
         "pitch": 1.0
       }
     },
@@ -316,7 +370,7 @@
       ],
       "params": {
         "cue": "drain",
-        "gain": 0.6,
+        "gain": 0.7,
         "pitch": 0.6
       }
     }
@@ -325,5 +379,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

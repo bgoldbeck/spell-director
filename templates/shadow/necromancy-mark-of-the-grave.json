@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-mark-of-the-grave",
   "name": "Mark of the Grave",
-  "description": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
+  "description": "A wraith screams down onto the victim and claws a glowing skull brand onto their brow; the brand burns and a slow, thin spiral of grave gas trails up from it for as long as they are marked, with a ghostly skull flickering above them now and then.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "status",
@@ -25,14 +25,14 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Mark of the Grave: curse, -15 Fortitude for 20 s"
+    "prompt": "Sparkfall Necromancy Mark of the Grave: -15 Fortitude 20 s"
   },
   "timing": {
-    "duration_ms": 3600,
+    "duration_ms": 3800,
     "fps_hint": 30,
     "loop_range": {
-      "start_ms": 1000,
-      "end_ms": 3200
+      "start_ms": 1200,
+      "end_ms": 3400
     }
   },
   "space": {
@@ -47,7 +47,7 @@
       {
         "kind": "point",
         "at_ms": 0,
-        "duration_ms": 700,
+        "duration_ms": 800,
         "hold_ms": 200
       }
     ]
@@ -55,10 +55,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
-      "front": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
-      "side": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death.",
-      "top": "A cold teal sigil of a skull over a tombstone brands itself on the victim's brow and stays there, smoking faintly, while grave dust sifts down around them: a target marked for death."
+      "three_quarter": "Hero view. A wraith screams down onto the victim and claws a glowing skull brand onto their brow; the brand burns and a slow, thin spiral of grave gas trails up from it for as long as they are marked, with a ghostly skull flickering above them now and then.",
+      "front": "A wraith screams down onto the victim and claws a glowing skull brand onto their brow; the brand burns and a slow, thin spiral of grave gas trails up from it for as long as they are marked, with a ghostly skull flickering above them now and then.",
+      "side": "A wraith screams down onto the victim and claws a glowing skull brand onto their brow; the brand burns and a slow, thin spiral of grave gas trails up from it for as long as they are marked, with a ghostly skull flickering above them now and then.",
+      "top": "A wraith screams down onto the victim and claws a glowing skull brand onto their brow; the brand burns and a slow, thin spiral of grave gas trails up from it for as long as they are marked, with a ghostly skull flickering above them now and then."
     }
   },
   "palette": {
@@ -73,50 +73,50 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
       "id": "mark",
       "phase": "anticipation",
       "start_ms": 0,
-      "end_ms": 700,
+      "end_ms": 800,
       "intensity": {
         "shape": "ease_in",
         "from": 0.3,
-        "to": 0.9
+        "to": 1.0
       },
-      "intent": "The book points."
+      "intent": "The book marks its victim."
     },
     {
       "id": "brand",
       "phase": "impact",
-      "start_ms": 700,
-      "end_ms": 1000,
+      "start_ms": 800,
+      "end_ms": 1200,
       "intensity": {
         "shape": "spike",
         "from": 1.0,
-        "to": 1.0
+        "to": 0.8
       },
-      "intent": "The sigil brands the brow."
+      "intent": "A wraith claws the brand on; flash."
     },
     {
       "id": "marked",
       "phase": "impact",
-      "start_ms": 1000,
-      "end_ms": 3200,
+      "start_ms": 1200,
+      "end_ms": 3400,
       "intensity": {
         "shape": "hold",
         "from": 0.5,
         "to": 0.5
       },
-      "intent": "It smokes faintly; dust sifts down."
+      "intent": "The brand smokes; a ghost skull flickers above."
     },
     {
       "id": "fade",
       "phase": "dissipation",
-      "start_ms": 3200,
-      "end_ms": 3600,
+      "start_ms": 3400,
+      "end_ms": 3800,
       "intensity": {
         "shape": "ease_out",
         "from": 0.5,
@@ -127,7 +127,7 @@
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "mark"
@@ -136,45 +136,46 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
         "mark"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -185,28 +186,28 @@
       }
     },
     {
-      "id": "brand",
-      "type": "motif",
+      "id": "book-wraiths",
+      "type": "sparks",
       "beats": [
-        "brand",
-        "marked"
+        "mark"
       ],
-      "anchor": "target",
+      "anchor": "caster",
       "color": "accent",
-      "z": 12,
+      "z": 10,
       "params": {
-        "shape": "gem",
-        "size_px": 16,
-        "count": 1,
-        "height_px": 95,
-        "appear_ms": 150,
-        "glow": 0.8,
-        "face": "out"
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A teal skull-and-tombstone sigil branded on the brow.",
-        "technique": "mesh",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
           "hdr": 2.0,
           "falloff": "soft"
@@ -215,31 +216,83 @@
       }
     },
     {
-      "id": "sift",
-      "type": "sparks",
+      "id": "brand-wraith",
+      "type": "orb",
+      "beats": [
+        "brand"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "radius_px": 14,
+        "trail_ms": 200,
+        "arc_height_px": 120
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A wraith screaming down onto the victim.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "skull",
+      "type": "glow",
       "beats": [
         "marked"
       ],
       "anchor": "target",
-      "color": "secondary",
-      "z": 8,
+      "color": "accent",
+      "z": 11,
       "params": {
-        "look": "dust",
-        "count": 16,
-        "speed": 6,
-        "gravity": 0.2,
-        "lifetime_ms": 1600,
-        "size_px": 2,
-        "steady": true,
-        "emit_radius_px": 25,
-        "height_px": 110
+        "radius_px": 22,
+        "softness": 0.4,
+        "pulse_hz": 0.7,
+        "height_px": 130
       },
       "shader": {
         "material": "ethereal",
-        "look": "Grave dust sifting down over the marked.",
-        "technique": "particles",
+        "look": "A ghostly skull flickering above the marked victim.",
+        "technique": "flipbook",
         "emissive": {
-          "hdr": 0.8,
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "brand-gas",
+      "type": "vortex",
+      "beats": [
+        "marked"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "base_radius_px": 10,
+        "top_radius_px": 30,
+        "height_px": 60,
+        "spin_hz": 0.6,
+        "strands": 1,
+        "opacity": 0.5
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A thin spiral of gas trailing up from the brand.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.4,
           "falloff": "soft"
         },
         "lighting": "emits_light"
@@ -253,7 +306,7 @@
       ],
       "params": {
         "cue": "sizzle",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.7
       }
     }
@@ -262,5 +315,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }

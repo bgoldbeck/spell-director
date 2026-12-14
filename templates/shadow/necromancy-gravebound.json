@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "shadow-necromancy-gravebound",
   "name": "Gravebound",
-  "description": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
+  "description": "The book blazes and a host of wraiths pours out of it, streaking across the battlefield to each of the necromancer's undead and diving into them; each servant bursts into a cloak of swirling ghost-fire, eyes blazing, bones knitting.",
   "element": "shadow",
   "line": "Necromancy",
   "archetype": "nova",
@@ -10,12 +10,13 @@
     "stages": [
       "cast",
       "travel",
-      "impact"
+      "impact",
+      "linger"
     ],
     "category": "buff",
     "delivery": "applied",
     "area": "group",
-    "duration": "instant"
+    "duration": "lingering"
   },
   "tags": [
     "buff",
@@ -25,10 +26,10 @@
   ],
   "source": {
     "kind": "director_text",
-    "prompt": "Sparkfall Necromancy Gravebound: your undead within 25 m are mended and empowered (+attack) for 30 s"
+    "prompt": "Sparkfall Necromancy Gravebound: undead within 25 m mended and empowered"
   },
   "timing": {
-    "duration_ms": 3200,
+    "duration_ms": 3600,
     "fps_hint": 30
   },
   "space": {
@@ -37,8 +38,7 @@
     "travel": "instant",
     "scale": 25.0,
     "footprint": {
-      "shape": "circle",
-      "radius": 25.0
+      "shape": "point"
     },
     "caster_gestures": [
       {
@@ -52,10 +52,10 @@
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "three_quarter": "Hero view. The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
-      "front": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
-      "side": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit.",
-      "top": "The necromancer raises the book high; threads of cold teal light reach out from it to each of their undead servants, whose eye sockets flare bright as the grave's strength pours into them and their cracked bones knit."
+      "three_quarter": "Hero view. The book blazes and a host of wraiths pours out of it, streaking across the battlefield to each of the necromancer's undead and diving into them; each servant bursts into a cloak of swirling ghost-fire, eyes blazing, bones knitting.",
+      "front": "The book blazes and a host of wraiths pours out of it, streaking across the battlefield to each of the necromancer's undead and diving into them; each servant bursts into a cloak of swirling ghost-fire, eyes blazing, bones knitting.",
+      "side": "The book blazes and a host of wraiths pours out of it, streaking across the battlefield to each of the necromancer's undead and diving into them; each servant bursts into a cloak of swirling ghost-fire, eyes blazing, bones knitting.",
+      "top": "The book blazes and a host of wraiths pours out of it, streaking across the battlefield to each of the necromancer's undead and diving into them; each servant bursts into a cloak of swirling ghost-fire, eyes blazing, bones knitting."
     }
   },
   "palette": {
@@ -70,7 +70,7 @@
     "depth": 0.45,
     "saturation": 0.65,
     "bloom": 0.45,
-    "notes": "Funeral teal and dark bone, the Bone Tempest language: cold teal ghost-fire, real old yellowed bones, grave dust, hoarfrost and wailing souls with faint hollow faces. Realistic and heavy; the dead move with weight. Never neon, never cartoon."
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
   },
   "beats": [
     {
@@ -80,39 +80,39 @@
       "end_ms": 1500,
       "intensity": {
         "shape": "ease_in",
-        "from": 0.2,
+        "from": 0.3,
         "to": 1.0
       },
-      "intent": "The book is raised high, burning teal."
+      "intent": "The book blazes; wraiths gather."
     },
     {
-      "id": "threads",
+      "id": "pour",
       "phase": "travel",
       "start_ms": 1500,
-      "end_ms": 1900,
+      "end_ms": 2000,
       "intensity": {
-        "shape": "hold",
+        "shape": "spike",
         "from": 1.0,
         "to": 1.0
       },
-      "intent": "Threads of teal light reach to each servant."
+      "intent": "Wraiths streak out to each servant."
     },
     {
       "id": "empower",
       "phase": "impact",
-      "start_ms": 1900,
-      "end_ms": 3200,
+      "start_ms": 2000,
+      "end_ms": 3600,
       "intensity": {
         "shape": "ease_out",
         "from": 1.0,
-        "to": 0.2
+        "to": 0.3
       },
-      "intent": "Their eyes flare; their bones knit."
+      "intent": "Each bursts into swirling ghost-fire."
     }
   ],
   "layers": [
     {
-      "id": "book-glow",
+      "id": "book-fire",
       "type": "glow",
       "beats": [
         "raise"
@@ -121,45 +121,46 @@
       "color": "primary",
       "z": 9,
       "params": {
-        "radius_px": 24,
+        "radius_px": 30,
         "softness": 0.8,
-        "pulse_hz": 1.0
+        "pulse_hz": 2.0
       },
       "shader": {
         "material": "ethereal",
-        "look": "Cold teal light pooling over the Book of the Dead in the off hand.",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
         "technique": "light",
         "emissive": {
-          "hdr": 2.0,
+          "hdr": 2.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
       }
     },
     {
-      "id": "grave-dust",
-      "type": "sparks",
+      "id": "book-gas",
+      "type": "vortex",
       "beats": [
         "raise"
       ],
       "anchor": "caster_off_hand",
-      "color": "accent",
-      "z": 10,
+      "color": "primary",
+      "z": 7,
       "params": {
-        "look": "dust",
-        "count": 24,
-        "speed": 30,
-        "lifetime_ms": 700,
-        "size_px": 2,
-        "gather_px": 80,
-        "drag": 0.6
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
       },
       "shader": {
-        "material": "ethereal",
-        "look": "Grave dust and teal motes drawn in to the book.",
-        "technique": "particles",
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
         "flow": {
-          "direction": "toward_target",
+          "direction": "swirl",
           "speed": 1
         },
         "emissive": {
@@ -170,28 +171,28 @@
       }
     },
     {
-      "id": "threads",
-      "type": "beam",
+      "id": "book-wraiths",
+      "type": "sparks",
       "beats": [
-        "threads"
+        "raise"
       ],
-      "anchor": "caster_off_hand",
+      "anchor": "caster",
       "color": "accent",
-      "z": 9,
+      "z": 10,
       "params": {
-        "width_px": 3,
-        "grow_ms": 300,
-        "wobble": 0.2,
-        "flow_speed": 3
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
       },
       "shader": {
         "material": "ethereal",
-        "look": "Threads of cold teal light from the book to each undead servant.",
-        "technique": "ribbon",
-        "flow": {
-          "direction": "along_path",
-          "speed": 1
-        },
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
         "emissive": {
           "hdr": 2.0,
           "falloff": "soft"
@@ -200,7 +201,64 @@
       }
     },
     {
-      "id": "eye-flare",
+      "id": "wraith-host",
+      "type": "orb",
+      "beats": [
+        "pour"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "radius_px": 14,
+        "trail_ms": 300,
+        "arc_height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Wraiths streaking out to each undead servant.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ghost-cloak",
+      "type": "vortex",
+      "beats": [
+        "empower"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "base_radius_px": 40,
+        "top_radius_px": 30,
+        "height_px": 100,
+        "spin_hz": 1.4,
+        "strands": 3,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A cloak of swirling teal ghost-fire round each servant.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "eyes",
       "type": "glow",
       "beats": [
         "empower"
@@ -212,39 +270,14 @@
         "radius_px": 10,
         "softness": 0.5,
         "pulse_hz": 3.0,
-        "height_px": 80
+        "height_px": 85
       },
       "shader": {
         "material": "ethereal",
-        "look": "Each servant's eye sockets flaring bright teal.",
+        "look": "Blazing eye sockets.",
         "technique": "light",
         "emissive": {
           "hdr": 3.0,
-          "falloff": "soft"
-        },
-        "lighting": "emits_light"
-      }
-    },
-    {
-      "id": "knit",
-      "type": "coat",
-      "beats": [
-        "empower"
-      ],
-      "anchor": "target",
-      "color": "primary",
-      "z": 10,
-      "params": {
-        "cover_px": 90,
-        "edge_glow": 0.6,
-        "opacity": 0.4
-      },
-      "shader": {
-        "material": "ethereal",
-        "look": "Teal light running along each servant's bones as they knit.",
-        "technique": "mesh",
-        "emissive": {
-          "hdr": 1.6,
           "falloff": "soft"
         },
         "lighting": "emits_light"
@@ -258,19 +291,19 @@
       ],
       "params": {
         "cue": "drone",
-        "gain": 0.35,
+        "gain": 0.5,
         "pitch": 0.8
       }
     },
     {
-      "id": "sfx-flare",
+      "id": "sfx-empower",
       "type": "sound_cue",
       "beats": [
         "empower"
       ],
       "params": {
         "cue": "ignite",
-        "gain": 0.4,
+        "gain": 0.5,
         "pitch": 0.7
       }
     }
@@ -279,5 +312,5 @@
     "seeded": true,
     "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
   },
-  "director_notes": ""
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
 }
