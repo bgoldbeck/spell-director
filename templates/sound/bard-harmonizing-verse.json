@@ -2,7 +2,7 @@
   "schema": "spelldirector.template/0.1.0",
   "id": "sound-bard-harmonizing-verse",
   "name": "Harmonizing Verse",
-  "description": "A Sparkfall Bard emergency group heal. The bard builds a rising chord for two seconds while three green-gold staves braid upward around them; on the final note the braid blooms into a dome of light that washes outward over the group, a wide ring of harmony rolls across the ground and a shower of notes and petals of light falls on everyone it touches.",
+  "description": "A Sparkfall Bard emergency group heal. The bard builds a rising chord for two seconds while three green-gold staves braid upward around them; on the final note the braid blooms into a dome of light and a standing front of harmony travels outward across the group, skimming motes and a low shimmer of dust along the ground. As the front reaches each ally a ring of stave light climbs their body, they glow and a chime sparkles over them, while notes and petals of light fall on everyone it touched.",
   "element": "sound",
   "line": "Bard",
   "archetype": "nova",
@@ -17,6 +17,7 @@
     "duration": "instant"
   },
   "tags": [
+    "allies",
     "bard",
     "burst",
     "dome",
@@ -25,7 +26,8 @@
     "heal",
     "melody",
     "song",
-    "sparkfall"
+    "sparkfall",
+    "wave"
   ],
   "source": {
     "kind": "director_text",
@@ -52,15 +54,36 @@
         "duration_ms": 300,
         "hold_ms": 300
       }
-    ]
+    ],
+    "targets": {
+      "layout": "splash",
+      "side": "allies",
+      "count": {
+        "min": 3,
+        "max": 4
+      },
+      "radius": {
+        "min": 1.5,
+        "max": 2.1
+      },
+      "ripple_ms": 230,
+      "react": {
+        "kind": "cheer",
+        "at_ms": 2080,
+        "duration_ms": 500,
+        "hops": 1,
+        "lift_px": 8,
+        "lean_deg": 4
+      }
+    }
   },
   "views": {
     "hero": "three_quarter",
     "reads": {
-      "front": "Three staves braid up round the bard, bloom into a dome of light and a ring rolls out under a shower of notes.",
-      "side": "The braid reads as a rising column; the dome swells and fades; the ring slides out flat.",
-      "top": "A wide ring of harmony rolls out from the bard over a large glyph circle; notes speckle the whole area.",
-      "three_quarter": "Hero view. The braid climbs, the dome blooms outward, the ring rolls, notes fall on the group."
+      "front": "Three staves braid up round the bard, bloom into a dome of light; a low front of light travels out and climbs each ally as it reaches them.",
+      "side": "The braid reads as a rising column; the dome swells and fades; the front slides out as a low wall with motes skimming in it.",
+      "top": "A thin travelling front and its echo cross the area with motes and dust riding them; each ally flashes as it arrives; notes speckle the area.",
+      "three_quarter": "Hero view. The braid climbs, the dome blooms, the front rolls out and lifts light up each ally, notes fall on the group."
     }
   },
   "palette": {
@@ -322,49 +345,6 @@
       }
     },
     {
-      "id": "glyph",
-      "type": "decal",
-      "beats": [
-        "build",
-        "bloom",
-        "wash"
-      ],
-      "anchor": "caster",
-      "color": "secondary",
-      "z": 0,
-      "params": {
-        "shape": "rune_circle",
-        "radius_px": 275,
-        "grow_ms": 1800,
-        "start_scale": 0.1,
-        "spin_deg_per_s": 14,
-        "lifetime_ms": 2900,
-        "fade_ms": 600,
-        "detail": 0.85
-      },
-      "shader": {
-        "material": "arcane",
-        "look": "A wide green-gold harmony circle drawing itself outward from the bard during the chord.",
-        "technique": "decal",
-        "noise": {
-          "type": "voronoi",
-          "scale": 3,
-          "speed": 0.3,
-          "contrast": 0.6
-        },
-        "flow": {
-          "direction": "swirl",
-          "speed": 0.4
-        },
-        "emissive": {
-          "hdr": 3,
-          "falloff": "soft"
-        },
-        "lighting": "emits_light"
-      },
-      "blend": "add"
-    },
-    {
       "id": "dome",
       "type": "orb",
       "beats": [
@@ -412,15 +392,15 @@
       "color": "accent",
       "z": 4,
       "params": {
-        "start_radius_px": 40,
+        "start_radius_px": 30,
         "end_radius_px": 275,
-        "thickness_px": 18,
-        "softness": 0.5,
+        "thickness_px": 12,
+        "softness": 0.65,
         "ease": "linear"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A wide ring of harmony rolling across the ground over the whole group.",
+        "look": "A standing front of harmony that travels outward over the group at a fixed thickness, bright at its leading edge with a fading interference trail behind it; in 3D a low wall of stave light, never a ground texture that is scaled up.",
         "technique": "procedural",
         "noise": {
           "type": "streaks",
@@ -455,15 +435,15 @@
       "color": "secondary",
       "z": 3,
       "params": {
-        "start_radius_px": 20,
-        "end_radius_px": 220,
-        "thickness_px": 30,
+        "start_radius_px": 10,
+        "end_radius_px": 240,
+        "thickness_px": 8,
         "softness": 0.9,
         "ease": "linear"
       },
       "shader": {
         "material": "ethereal",
-        "look": "A softer band trailing it.",
+        "look": "A fainter second front a beat behind, the chord's echo, the same fixed thickness.",
         "technique": "procedural",
         "noise": {
           "type": "streaks",
@@ -485,6 +465,217 @@
           "falloff": "soft"
         },
         "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wash-motes",
+      "type": "sparks",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "caster",
+      "color": "gradient_core_to_primary",
+      "z": 6,
+      "params": {
+        "count": 48,
+        "speed": 360,
+        "speed_spread": 0.1,
+        "gravity": 0,
+        "lifetime_ms": 650,
+        "size_px": 2,
+        "spread_deg": 360,
+        "drag": 0,
+        "emit_ms": 60,
+        "emit_radius_px": 30,
+        "emit_ring": true,
+        "streak_ms": 90
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Motes of light skimming outward along the ground with the front, carried by it.",
+        "technique": "particles",
+        "noise": {
+          "type": "perlin",
+          "scale": 5,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 3
+        },
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wash-dust",
+      "type": "smoke",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "z": 2,
+      "params": {
+        "count": 28,
+        "rise_speed": 8,
+        "size_px": 22,
+        "lifetime_ms": 560,
+        "opacity": 0.15,
+        "spread_px": 25,
+        "spread_speed": 330
+      },
+      "blend": "add",
+      "shader": {
+        "material": "ethereal",
+        "look": "A low shimmer of lit dust rolling out under the front, so its motion reads on the ground.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 3,
+          "speed": 0.6,
+          "contrast": 0.4
+        },
+        "flow": {
+          "direction": "outward",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "ally-lift",
+      "type": "coat",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "splash",
+      "color": "gradient_core_to_primary",
+      "z": 7,
+      "params": {
+        "pattern": "glow",
+        "fill": 0.25,
+        "rim": 0.9,
+        "opacity": 0.75,
+        "cover_px": 0,
+        "edge_glow": 1
+      },
+      "keyframes": [
+        {
+          "t_ms": 2050,
+          "param": "cover_px",
+          "value": 0
+        },
+        {
+          "t_ms": 2450,
+          "param": "cover_px",
+          "value": 135,
+          "ease": "ease_out"
+        }
+      ],
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of stave light climbing each ally from feet to crown, leaving a soft green-gold sheen.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 2.5,
+          "falloff": "soft"
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "ally-glow",
+      "type": "glow",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "radius_px": 45,
+        "softness": 0.9,
+        "height_px": 60
+      },
+      "keyframes": [
+        {
+          "t_ms": 2300,
+          "param": "radius_px",
+          "value": 45
+        },
+        {
+          "t_ms": 2650,
+          "param": "radius_px",
+          "value": 15,
+          "ease": "ease_out"
+        }
+      ],
+      "shader": {
+        "material": "ethereal",
+        "look": "Each healed ally glows briefly from the chest.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "gaussian"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ally-chime",
+      "type": "sparks",
+      "beats": [
+        "wash"
+      ],
+      "anchor": "splash",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "count": 6,
+        "speed": 35,
+        "speed_spread": 0.4,
+        "gravity": -20,
+        "lifetime_ms": 700,
+        "size_px": 5,
+        "spread_deg": 360,
+        "drag": 0.6,
+        "emit_ms": 120,
+        "emit_radius_px": 12,
+        "height_px": 115,
+        "look": "note"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A small chime of notes sparkling over each ally's head.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 3,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ally-sound",
+      "type": "sound_cue",
+      "beats": [
+        "wash"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.35,
+        "pitch": 1.5,
+        "offset_ms": 350,
+        "size": "small"
       }
     },
     {
@@ -637,5 +828,5 @@
     "seeded": true,
     "notes": "Braid phase and note fall change per cast; the bloom lands exactly at the end of the 2 s cast."
   },
-  "director_notes": "Harmonizing Verse is the Bard's emergency group heal: a 2 s cast, a long cooldown, one big heal on the bard and their group within 10 m (bard and pets until grouping lands). The 2 s braid is the telegraph that something big is coming; the payoff is the dome and the wide ring so everyone healed sees it reach them. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library."
+  "director_notes": "Harmonizing Verse is the Bard's emergency group heal: a 2 s cast, a long cooldown, one big heal on the bard and their group within 10 m (bard and pets until grouping lands). The 2 s braid is the telegraph that something big is coming; the payoff is the dome and the wide ring so everyone healed sees it reach them. Built for Sparkfall (Lisa, 2026-12-09) as part of the full Bardic Magic spellbook. Every Bard spell shares one visual language so a player can read the line at a glance: light made of sound. Stave lines (five thin parallel threads of light) and engraved notes hang in the air, rings roll out like ripples in still water and the lute glows while it is played. Families are told apart by colour AND shape: Melody (restoration) is soft green-gold with notes drifting DOWN like falling petals, Anthem (tempo and morale) is amber-gold with notes and rings driving UP and OUT on a strong beat, Discord (hostile) is violet-black with broken, jagged, off-beat ripples and notes that crack apart. In Sparkfall the textures are Codex paintings (gpt-6.2-sol, high) and the stave ribbon, ripple shell and cone fan are Blender meshes; sounds come from Lisa's SparkfallSources audio library. Revision (Sparkfall, 2026-12-14): the owner found the scaled-up ground projections read as a stretched texture, so the growing harmony circle under the bard is gone and the wash is a front that travels at a fixed thickness (in 3D: a low wall of stave light whose texture is mapped in world units, so it never stretches) with skimming motes and a dust shimmer riding it. The spell's reach now shows on the people it heals: as the front reaches an ally (ripple_ms 230 per unit, matching the front's speed) a ring of stave light climbs their body, their chest glows and a small chime of notes sparkles over their head."
 }
