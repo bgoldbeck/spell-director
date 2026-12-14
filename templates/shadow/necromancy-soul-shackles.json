@@ -1,0 +1,405 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-soul-shackles",
+  "name": "Soul Shackles",
+  "description": "Ghostly hands of gas burst from a glowing ring under the victim and drag them down by spectral chains; fog churns round their legs and the chains strain and rattle until they snap into mist.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "lingering"
+  },
+  "tags": [
+    "control",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Soul Shackles: rooted 4 s"
+  },
+  "timing": {
+    "duration_ms": 3400,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1000,
+      "end_ms": 3000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 20.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 900,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. Ghostly hands of gas burst from a glowing ring under the victim and drag them down by spectral chains; fog churns round their legs and the chains strain and rattle until they snap into mist.",
+      "front": "Ghostly hands of gas burst from a glowing ring under the victim and drag them down by spectral chains; fog churns round their legs and the chains strain and rattle until they snap into mist.",
+      "side": "Ghostly hands of gas burst from a glowing ring under the victim and drag them down by spectral chains; fog churns round their legs and the chains strain and rattle until they snap into mist.",
+      "top": "Ghostly hands of gas burst from a glowing ring under the victim and drag them down by spectral chains; fog churns round their legs and the chains strain and rattle until they snap into mist."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "call",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The ring glows in under the victim."
+    },
+    {
+      "id": "seize",
+      "phase": "impact",
+      "start_ms": 900,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Hands and chains burst up and seize them."
+    },
+    {
+      "id": "hold",
+      "phase": "impact",
+      "start_ms": 1100,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "Chains strain; fog churns."
+    },
+    {
+      "id": "snap",
+      "phase": "dissipation",
+      "start_ms": 3000,
+      "end_ms": 3400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "They snap into mist."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-fire",
+      "type": "glow",
+      "beats": [
+        "call"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "call"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "call"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hands",
+      "type": "eruption",
+      "beats": [
+        "seize",
+        "hold"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "shape": "spikes",
+        "arc_deg": 360,
+        "rows": 1,
+        "start_radius_px": 30,
+        "end_radius_px": 35,
+        "height_px": 60,
+        "width_px": 14,
+        "spacing_px": 18,
+        "rise_ms": 150
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Ghostly hands of gas gripping chains.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "chains",
+      "type": "vortex",
+      "beats": [
+        "seize",
+        "hold"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "base_radius_px": 35,
+        "top_radius_px": 25,
+        "height_px": 70,
+        "spin_hz": 0.1,
+        "strands": 4
+      },
+      "shader": {
+        "material": "metallic",
+        "look": "Spectral teal chains wrapped round legs and wrists.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "seize-flash",
+      "type": "flash",
+      "beats": [
+        "seize"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 90,
+        "peak": 0.9
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A flash as they seize.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shackle-ring",
+      "type": "decal",
+      "beats": [
+        "call",
+        "seize",
+        "hold",
+        "snap"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 45,
+        "opacity": 0.85,
+        "fade_in_ms": 350,
+        "fade_ms": 600,
+        "pulse_hz": 1.5,
+        "spin_deg_per_s": 8,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A glowing ring under the victim. It glows in and out in place; it never grows outward.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "leg-fog",
+      "type": "smoke",
+      "beats": [
+        "hold"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 30,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Fog churning round the victim's legs.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-chains",
+      "type": "sound_cue",
+      "beats": [
+        "seize"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.7,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-rattle",
+      "type": "sound_cue",
+      "beats": [
+        "hold"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.25,
+        "pitch": 1.2,
+        "repeat_ms": 700
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

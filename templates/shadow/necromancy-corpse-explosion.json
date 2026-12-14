@@ -1,0 +1,420 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-corpse-explosion",
+  "name": "Corpse Explosion",
+  "description": "The corpse swells, glowing from inside, wraiths clawing at it from within; it bursts in a blinding teal flash, bone shards and a towering mushroom of grave gas; screaming wraiths fly out of the cloud in every direction while the gas rolls and settles in place.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "damage",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Corpse Explosion: corpse bursts, 14-20 necrotic within 5 m"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 10.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 5.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "gather",
+        "at_ms": 0,
+        "duration_ms": 1000,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The corpse swells, glowing from inside, wraiths clawing at it from within; it bursts in a blinding teal flash, bone shards and a towering mushroom of grave gas; screaming wraiths fly out of the cloud in every direction while the gas rolls and settles in place.",
+      "front": "The corpse swells, glowing from inside, wraiths clawing at it from within; it bursts in a blinding teal flash, bone shards and a towering mushroom of grave gas; screaming wraiths fly out of the cloud in every direction while the gas rolls and settles in place.",
+      "side": "The corpse swells, glowing from inside, wraiths clawing at it from within; it bursts in a blinding teal flash, bone shards and a towering mushroom of grave gas; screaming wraiths fly out of the cloud in every direction while the gas rolls and settles in place.",
+      "top": "The corpse swells, glowing from inside, wraiths clawing at it from within; it bursts in a blinding teal flash, bone shards and a towering mushroom of grave gas; screaming wraiths fly out of the cloud in every direction while the gas rolls and settles in place."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "clench",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The corpse swells and glows."
+    },
+    {
+      "id": "burst",
+      "phase": "impact",
+      "start_ms": 1000,
+      "end_ms": 1300,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "It bursts."
+    },
+    {
+      "id": "cloud",
+      "phase": "dissipation",
+      "start_ms": 1300,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "The gas cloud rolls and settles; wraiths scatter."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-fire",
+      "type": "glow",
+      "beats": [
+        "clench"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "clench"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "clench"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "swell",
+      "type": "glow",
+      "beats": [
+        "clench"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 8,
+      "params": {
+        "radius_px": 50,
+        "softness": 0.6,
+        "pulse_hz": 5.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Teal light swelling inside the corpse.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "burst-flash",
+      "type": "flash",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 260,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A blinding teal flash.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 4.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "gas-mushroom",
+      "type": "smoke",
+      "beats": [
+        "burst",
+        "cloud"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "count": 30,
+        "size_px": 90,
+        "rise_speed": 40,
+        "spread_px": 120,
+        "spread_speed": 160,
+        "opacity": 0.6,
+        "lifetime_ms": 2200,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A towering cloud of luminous grave gas billowing up and rolling.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wraith-scatter",
+      "type": "sparks",
+      "beats": [
+        "burst",
+        "cloud"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "wisp",
+        "count": 6,
+        "speed": 200,
+        "lifetime_ms": 1000,
+        "size_px": 16
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Screaming wraiths flying out of the cloud.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shards",
+      "type": "sparks",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "look": "bone",
+        "count": 30,
+        "speed": 300,
+        "gravity": 1.0,
+        "lifetime_ms": 900,
+        "size_px": 6
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Bone shards.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 18
+      }
+    },
+    {
+      "id": "scorch-sigil",
+      "type": "decal",
+      "beats": [
+        "burst",
+        "cloud"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 220,
+        "opacity": 0.85,
+        "fade_in_ms": 350,
+        "fade_ms": 600,
+        "pulse_hz": 1.5,
+        "spin_deg_per_s": 8,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A necrotic scorch glowing on the ground over 5 m. It glows in and out in place; it never grows outward.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-swell",
+      "type": "sound_cue",
+      "beats": [
+        "clench"
+      ],
+      "params": {
+        "cue": "squelch",
+        "gain": 0.4,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-boom",
+      "type": "sound_cue",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.8,
+        "pitch": 0.8
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "light-prayer-turn-undead",
+  "name": "Turn Undead",
+  "description": "The priest thrusts their holy symbol forward and it blazes white-gold. A wave of light rolls out ten metres along the ground; every undead it touches that breaks is struck by a sunburst glare, its eyes go dark and it staggers back and runs, trailing thin smoke. Those that do not break only flinch.",
+  "element": "light",
+  "line": "Prayer",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "lingering"
+  },
+  "tags": [
+    "control",
+    "light",
+    "prayer",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Prayer Turn Undead: 1.5 s, undead within 10 m may break and flee for 6-12 s"
+  },
+  "timing": {
+    "duration_ms": 3000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 10.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 10.0,
+      "distribution": "edge_weighted"
+    },
+    "caster_gestures": [
+      {
+        "kind": "thrust",
+        "at_ms": 0,
+        "duration_ms": 1500,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A blinding white-gold symbol and a glare on fleeing undead.",
+      "side": "The wave hugs the ground outward.",
+      "top": "Best read: the 10 m wave front.",
+      "three_quarter": "Hero view. Blazing symbol, rolling wave, glare on the broken."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#F2C14E",
+    "secondary": "#A8742A",
+    "accent": "#FFFFFF",
+    "shadow": "#2A1E10"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Realistic and solemn, like dawn through a ruined chapel: warm gold light, drifting dust motes, pale incense smoke and sigils of light engraved into stone and earth. Holy light is gentle on the living and burns the dead. Light comes from the prayer itself, never neon, never cartoon outlines."
+  },
+  "beats": [
+    {
+      "id": "raise",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "The holy symbol brightens in the raised hand."
+    },
+    {
+      "id": "blaze",
+      "phase": "release",
+      "start_ms": 1500,
+      "end_ms": 1700,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "It blazes."
+    },
+    {
+      "id": "wave",
+      "phase": "impact",
+      "start_ms": 1700,
+      "end_ms": 2400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "A wave of light rolls out ten metres."
+    },
+    {
+      "id": "flee",
+      "phase": "dissipation",
+      "start_ms": 2400,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The broken undead run."
+    }
+  ],
+  "layers": [
+    {
+      "id": "symbol-glow",
+      "type": "glow",
+      "beats": [
+        "raise",
+        "blaze"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.7,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The iron sunburst symbol glowing hotter in the hand.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blaze-flash",
+      "type": "flash",
+      "beats": [
+        "blaze"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 140,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A white-gold blaze from the symbol.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wave",
+      "type": "ring",
+      "beats": [
+        "wave"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 5,
+      "params": {
+        "start_radius_px": 20,
+        "end_radius_px": 550,
+        "thickness_px": 26,
+        "softness": 0.5,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A wave of white-gold light rolling out along the ground to 10 m.",
+        "technique": "procedural",
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "glare",
+      "type": "motif",
+      "beats": [
+        "wave",
+        "flee"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 13,
+      "params": {
+        "shape": "gem",
+        "size_px": 30,
+        "count": 1,
+        "height_px": 50,
+        "appear_ms": 100,
+        "glow": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "On each undead that breaks: a sunburst glare over its face.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "flee-smoke",
+      "type": "smoke",
+      "beats": [
+        "flee"
+      ],
+      "anchor": "target",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 4,
+      "params": {
+        "count": 6,
+        "size_px": 20,
+        "rise_speed": 20,
+        "spread_px": 10,
+        "opacity": 0.4,
+        "lifetime_ms": 800,
+        "height_px": 40
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Thin smoke trailing off the fleeing.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "sfx-rise",
+      "type": "sound_cue",
+      "beats": [
+        "raise"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.4,
+        "pitch": 1.2
+      }
+    },
+    {
+      "id": "sfx-blaze",
+      "type": "sound_cue",
+      "beats": [
+        "blaze"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.5,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "sfx-wave",
+      "type": "sound_cue",
+      "beats": [
+        "wave"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa picked Turn Undead (2026-12-12), at higher skill. The wave is the reach (10 m); the sunburst glare on a target is the 'it broke' read, the flinch without glare is 'it held'."
+}

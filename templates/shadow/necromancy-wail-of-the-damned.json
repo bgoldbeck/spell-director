@@ -1,0 +1,340 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-wail-of-the-damned",
+  "name": "Wail of the Damned",
+  "description": "The book screams: a storm of a dozen wraiths explodes out of it and spirals outward around the necromancer in a howling vortex of gas, each wraith diving through an enemy before the storm tears apart into fog.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "lingering"
+  },
+  "tags": [
+    "control",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Wail of the Damned: 8 m necrotic + fear"
+  },
+  "timing": {
+    "duration_ms": 3200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 8.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "roar",
+        "at_ms": 0,
+        "duration_ms": 1200,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The book screams: a storm of a dozen wraiths explodes out of it and spirals outward around the necromancer in a howling vortex of gas, each wraith diving through an enemy before the storm tears apart into fog.",
+      "front": "The book screams: a storm of a dozen wraiths explodes out of it and spirals outward around the necromancer in a howling vortex of gas, each wraith diving through an enemy before the storm tears apart into fog.",
+      "side": "The book screams: a storm of a dozen wraiths explodes out of it and spirals outward around the necromancer in a howling vortex of gas, each wraith diving through an enemy before the storm tears apart into fog.",
+      "top": "The book screams: a storm of a dozen wraiths explodes out of it and spirals outward around the necromancer in a howling vortex of gas, each wraith diving through an enemy before the storm tears apart into fog."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "Souls gather in the book."
+    },
+    {
+      "id": "wail",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 2000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "A storm of wraiths explodes out and spirals."
+    },
+    {
+      "id": "tear",
+      "phase": "dissipation",
+      "start_ms": 2000,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.7,
+        "to": 0.0
+      },
+      "intent": "The storm tears into fog."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-fire",
+      "type": "glow",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wraith-storm",
+      "type": "vortex",
+      "beats": [
+        "wail",
+        "tear"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "base_radius_px": 120,
+        "top_radius_px": 200,
+        "height_px": 140,
+        "spin_hz": 1.6,
+        "strands": 6,
+        "turbulence": 0.7,
+        "opacity": 0.7
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A howling vortex of gas and a dozen wraiths spiralling out.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "wail-flash",
+      "type": "flash",
+      "beats": [
+        "wail"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 220,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A blinding flash.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 4.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "amplitude_px": 5,
+        "frequency_hz": 22
+      }
+    },
+    {
+      "id": "storm-fog",
+      "type": "smoke",
+      "beats": [
+        "tear"
+      ],
+      "anchor": "caster",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 300,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Low rolling teal-green grave fog that fades in and out in place, coiling in slow eddies.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-wail",
+      "type": "sound_cue",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.9,
+        "pitch": 0.6
+      }
+    },
+    {
+      "id": "sfx-boom",
+      "type": "sound_cue",
+      "beats": [
+        "wail"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.5,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

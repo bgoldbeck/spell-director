@@ -1,0 +1,444 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-grave-legion",
+  "name": "Grave Legion",
+  "description": "The air over the battlefield darkens into a slow whirlpool of grave gas; a ring of wraiths circles under it, then dives one by one into each corpse while a sigil glows in beneath them through rolling fog, and the dead claw up together in bursts of bone and light.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "utility",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "necromancy",
+    "shadow",
+    "sparkfall",
+    "utility"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Grave Legion: up to three corpses rise"
+  },
+  "timing": {
+    "duration_ms": 4600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 12.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "slam",
+        "at_ms": 0,
+        "duration_ms": 2500,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. The air over the battlefield darkens into a slow whirlpool of grave gas; a ring of wraiths circles under it, then dives one by one into each corpse while a sigil glows in beneath them through rolling fog, and the dead claw up together in bursts of bone and light.",
+      "front": "The air over the battlefield darkens into a slow whirlpool of grave gas; a ring of wraiths circles under it, then dives one by one into each corpse while a sigil glows in beneath them through rolling fog, and the dead claw up together in bursts of bone and light.",
+      "side": "The air over the battlefield darkens into a slow whirlpool of grave gas; a ring of wraiths circles under it, then dives one by one into each corpse while a sigil glows in beneath them through rolling fog, and the dead claw up together in bursts of bone and light.",
+      "top": "The air over the battlefield darkens into a slow whirlpool of grave gas; a ring of wraiths circles under it, then dives one by one into each corpse while a sigil glows in beneath them through rolling fog, and the dead claw up together in bursts of bone and light."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "gather",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "A whirlpool of gas forms overhead; wraiths circle."
+    },
+    {
+      "id": "dive",
+      "phase": "travel",
+      "start_ms": 2500,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Wraiths dive into the corpses."
+    },
+    {
+      "id": "legion",
+      "phase": "impact",
+      "start_ms": 3000,
+      "end_ms": 3800,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.8
+      },
+      "intent": "The dead claw up together."
+    },
+    {
+      "id": "haunt",
+      "phase": "dissipation",
+      "start_ms": 3800,
+      "end_ms": 4600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "Fog rolls and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-fire",
+      "type": "glow",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "whirlpool",
+      "type": "vortex",
+      "beats": [
+        "gather",
+        "dive"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 6,
+      "params": {
+        "base_radius_px": 260,
+        "top_radius_px": 300,
+        "height_px": 60,
+        "spin_hz": 0.3,
+        "strands": 5,
+        "turbulence": 0.5,
+        "opacity": 0.55
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A slow whirlpool of grave gas hanging over the field.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ring-wraiths",
+      "type": "sparks",
+      "beats": [
+        "gather",
+        "dive"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 6,
+        "orbit_hz": 0.4,
+        "size_px": 18,
+        "emit_radius_px": 220,
+        "height_px": 160,
+        "steady": true,
+        "lifetime_ms": 3000
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of wraiths circling under the whirlpool, then diving.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "legion-flash",
+      "type": "flash",
+      "beats": [
+        "legion"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 260,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Bursts of light as the dead rise.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "bones",
+      "type": "sparks",
+      "beats": [
+        "legion"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "look": "bone",
+        "count": 24,
+        "speed": 140,
+        "gravity": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 8,
+        "emit_radius_px": 200
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Bones and dust thrown up.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shake",
+      "type": "camera_shake",
+      "beats": [
+        "legion"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 14
+      }
+    },
+    {
+      "id": "legion-sigil",
+      "type": "decal",
+      "beats": [
+        "gather",
+        "dive",
+        "legion",
+        "haunt"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 320,
+        "opacity": 0.85,
+        "fade_in_ms": 350,
+        "fade_ms": 600,
+        "pulse_hz": 1.5,
+        "spin_deg_per_s": 8,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A great necromantic sigil glowing in beneath the field. It glows in and out in place; it never grows outward.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "legion-fog",
+      "type": "smoke",
+      "beats": [
+        "legion",
+        "haunt"
+      ],
+      "anchor": "point",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 300,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Low rolling teal-green grave fog that fades in and out in place, coiling in slow eddies.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-drone",
+      "type": "sound_cue",
+      "beats": [
+        "gather"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.5,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-slam",
+      "type": "sound_cue",
+      "beats": [
+        "legion"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.8,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

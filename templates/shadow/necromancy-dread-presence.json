@@ -1,0 +1,247 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-dread-presence",
+  "name": "Dread Presence",
+  "description": "While it is held, a thick churning fog of dark gas laced with teal spills off the necromancer's robes and pools to six metres, coiling in slow eddies; wraiths drift in circles through it, rising and sinking, and now and then one screams past an enemy.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "sustained"
+  },
+  "tags": [
+    "debuff",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Dread Presence: toggle 6 m aura"
+  },
+  "timing": {
+    "duration_ms": 4400,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 800,
+      "end_ms": 4000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 6.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6.0
+    }
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. While it is held, a thick churning fog of dark gas laced with teal spills off the necromancer's robes and pools to six metres, coiling in slow eddies; wraiths drift in circles through it, rising and sinking, and now and then one screams past an enemy.",
+      "front": "While it is held, a thick churning fog of dark gas laced with teal spills off the necromancer's robes and pools to six metres, coiling in slow eddies; wraiths drift in circles through it, rising and sinking, and now and then one screams past an enemy.",
+      "side": "While it is held, a thick churning fog of dark gas laced with teal spills off the necromancer's robes and pools to six metres, coiling in slow eddies; wraiths drift in circles through it, rising and sinking, and now and then one screams past an enemy.",
+      "top": "While it is held, a thick churning fog of dark gas laced with teal spills off the necromancer's robes and pools to six metres, coiling in slow eddies; wraiths drift in circles through it, rising and sinking, and now and then one screams past an enemy."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "rise",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 0.8
+      },
+      "intent": "Fog spills off the robes."
+    },
+    {
+      "id": "dread",
+      "phase": "impact",
+      "start_ms": 800,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.8,
+        "to": 0.8
+      },
+      "intent": "A churning pool of fog and circling wraiths."
+    },
+    {
+      "id": "lift",
+      "phase": "dissipation",
+      "start_ms": 4000,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "It draws back in."
+    }
+  ],
+  "layers": [
+    {
+      "id": "fog-pool",
+      "type": "smoke",
+      "beats": [
+        "rise",
+        "dread",
+        "lift"
+      ],
+      "anchor": "caster",
+      "blend": "alpha",
+      "color": "shadow",
+      "z": 4,
+      "params": {
+        "count": 30,
+        "size_px": 100,
+        "rise_speed": 3,
+        "spread_px": 300,
+        "spread_speed": 30,
+        "opacity": 0.55,
+        "lifetime_ms": 3000,
+        "height_px": 25
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Thick churning fog of dark gas laced with teal, coiling in eddies to 6 m.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 0.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "circling-wraiths",
+      "type": "sparks",
+      "beats": [
+        "dread"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "look": "wisp",
+        "count": 5,
+        "orbit_hz": 0.15,
+        "size_px": 18,
+        "steady": true,
+        "emit_radius_px": 220,
+        "bob_px": 30,
+        "bob_hz": 0.3,
+        "lifetime_ms": 3000
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Wraiths drifting in circles through the fog, rising and sinking.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "robe-gas",
+      "type": "vortex",
+      "beats": [
+        "dread"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 40,
+        "top_radius_px": 20,
+        "height_px": 110,
+        "spin_hz": 0.4,
+        "strands": 2,
+        "opacity": 0.5
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Gas spilling and coiling off the robes.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-drone",
+      "type": "sound_cue",
+      "beats": [
+        "dread"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.3,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-whispers",
+      "type": "sound_cue",
+      "beats": [
+        "dread"
+      ],
+      "params": {
+        "cue": "whisper",
+        "gain": 0.25,
+        "pitch": 0.7,
+        "repeat_ms": 2500
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

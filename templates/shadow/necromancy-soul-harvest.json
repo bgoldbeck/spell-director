@@ -1,0 +1,383 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "shadow-necromancy-soul-harvest",
+  "name": "Soul Harvest",
+  "description": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+  "element": "shadow",
+  "line": "Necromancy",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "lingering"
+  },
+  "tags": [
+    "damage",
+    "necromancy",
+    "shadow",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Necromancy Soul Harvest: 8 m, 14-20 necrotic, mana per soul"
+  },
+  "timing": {
+    "duration_ms": 4000,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 8.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise_both",
+        "at_ms": 0,
+        "duration_ms": 2000,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "three_quarter": "Hero view. A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "front": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "side": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading.",
+      "top": "A hurricane of grave gas spins up around the necromancer; every enemy within eight metres has a wailing wraith torn out of its chest, and the wraiths are whirled inward through the gas and swallowed in a blinding blaze, gas flooding out along the ground afterwards and fading."
+    }
+  },
+  "palette": {
+    "core": "#D9FFF4",
+    "primary": "#2FB89A",
+    "secondary": "#0E4A40",
+    "accent": "#9DFFD8",
+    "shadow": "#050B0A"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Gassy and haunted, flashy and high quality (Lisa 2026-12-13). Thick luminous teal-green grave gas that coils in slow, swirling eddies and tendrils; creepy translucent wraiths with hollow screaming faces and long tattered mist tails that streak, circle and dive; cold teal ghost-fire and real old bones. Every spell has a strong build-up in the Book of the Dead, a bright readable peak with a flash of light, and a haunting linger. Ground marks NEVER scale outward from a point: they glow in and fade out in place under rolling fog. Realistic and eerie, never neon, never cartoon."
+  },
+  "beats": [
+    {
+      "id": "open",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2000,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "A hurricane of gas spins up."
+    },
+    {
+      "id": "tear",
+      "phase": "travel",
+      "start_ms": 2000,
+      "end_ms": 2800,
+      "intensity": {
+        "shape": "hold",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "Wraiths torn from every enemy whirl inward."
+    },
+    {
+      "id": "blaze",
+      "phase": "impact",
+      "start_ms": 2800,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "They are swallowed in a blaze."
+    },
+    {
+      "id": "flood",
+      "phase": "dissipation",
+      "start_ms": 3200,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.7,
+        "to": 0.0
+      },
+      "intent": "Gas floods out along the ground and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "book-fire",
+      "type": "glow",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 30,
+        "softness": 0.8,
+        "pulse_hz": 2.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Cold teal ghost-fire flaring off the open Book of the Dead, pages fluttering.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-gas",
+      "type": "vortex",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 45,
+        "top_radius_px": 15,
+        "height_px": 70,
+        "spin_hz": 0.9,
+        "strands": 3,
+        "grow_ms": 400,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Luminous teal grave gas spiralling up and around the casting arm into the book.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "book-wraiths",
+      "type": "sparks",
+      "beats": [
+        "open"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "look": "wisp",
+        "count": 4,
+        "speed": 60,
+        "orbit_hz": 0.8,
+        "lifetime_ms": 900,
+        "size_px": 14,
+        "emit_radius_px": 50,
+        "home_to": "caster"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Two or three small wraiths with screaming faces circling the necromancer and diving into the book.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hurricane",
+      "type": "vortex",
+      "beats": [
+        "open",
+        "tear"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 7,
+      "params": {
+        "base_radius_px": 400,
+        "top_radius_px": 120,
+        "height_px": 220,
+        "spin_hz": 1.2,
+        "strands": 6,
+        "turbulence": 0.6,
+        "opacity": 0.6
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A hurricane of grave gas spinning round the necromancer to 8 m.",
+        "technique": "flipbook",
+        "flow": {
+          "direction": "inward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "torn-souls",
+      "type": "sparks",
+      "beats": [
+        "tear"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "wisp",
+        "count": 14,
+        "speed": 90,
+        "lifetime_ms": 800,
+        "size_px": 18,
+        "home_to": "caster",
+        "swirl": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Wailing wraiths torn from each enemy and whirled in.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blaze",
+      "type": "flash",
+      "beats": [
+        "blaze"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 260,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A blinding cold blaze.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 4.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "flood-fog",
+      "type": "smoke",
+      "beats": [
+        "flood"
+      ],
+      "anchor": "caster",
+      "blend": "alpha",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 18,
+        "size_px": 70,
+        "rise_speed": 3,
+        "spread_px": 380,
+        "spread_speed": 20,
+        "opacity": 0.55,
+        "lifetime_ms": 2400,
+        "height_px": 20
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Low rolling teal-green grave fog that fades in and out in place, coiling in slow eddies.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "flow": {
+          "direction": "swirl",
+          "speed": 1
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-cold",
+      "type": "sound_cue",
+      "beats": [
+        "open"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.5,
+        "pitch": 0.5
+      }
+    },
+    {
+      "id": "sfx-tear",
+      "type": "sound_cue",
+      "beats": [
+        "tear"
+      ],
+      "params": {
+        "cue": "wind",
+        "gain": 0.7,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "sfx-take",
+      "type": "sound_cue",
+      "beats": [
+        "blaze"
+      ],
+      "params": {
+        "cue": "drain",
+        "gain": 0.7,
+        "pitch": 0.6
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Reworked 2026-12-13 after Lisa found the first pass boring and lifeless: no expanding ground decals, gassy swirls and wraiths everywhere, stronger peaks. "
+}

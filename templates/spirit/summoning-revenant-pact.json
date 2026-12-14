@@ -1,0 +1,269 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "spirit-summoning-revenant-pact",
+  "name": "Revenant Pact",
+  "description": "The summoner presses a palm toward the bearer; black thorned tendrils of violet light coil out of the ground round the bearer's feet, climb their body and sink into their chest, leaving a faint pale grave-glow that clings to them while the pact lasts. When a pact-bearer dies, a grey hand of mist claws up out of the ground at their corpse a few seconds later and they rise grave-cold.",
+  "element": "spirit",
+  "line": "Summoning",
+  "archetype": "status",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "buff",
+    "sparkfall",
+    "spirit",
+    "summoning"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Summoning Revenant Pact: 6 s, self or party member, 20-60 min; rise at your corpse after death"
+  },
+  "timing": {
+    "duration_ms": 5000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 3000,
+      "end_ms": 4600
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 10.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "ground_press",
+        "at_ms": 0,
+        "duration_ms": 600,
+        "hold_ms": 5400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Thorned tendrils climbing the bearer, then a faint pale glow.",
+      "side": "The tendrils climb the legs and sink into the chest.",
+      "top": "A small sigil under the bearer.",
+      "three_quarter": "Hero view. Tendrils, sigil, faint lasting grave-glow."
+    }
+  },
+  "palette": {
+    "core": "#F0D8FF",
+    "primary": "#7A2CC8",
+    "secondary": "#2B0B45",
+    "accent": "#D45BFF",
+    "shadow": "#0B0410"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Grim rift magic: glittering grey-violet Rift Ash poured in rings, black tears in the air with ragged violet edges, cold ghosts of pale mist. Wrong, cold and quiet; the only light is the rift's violet and the spirits' own pale glow. Realistic, never neon or cartoon."
+  },
+  "beats": [
+    {
+      "id": "seal",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2600,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 0.9
+      },
+      "intent": "Thorned tendrils rise round the bearer and climb."
+    },
+    {
+      "id": "sink",
+      "phase": "impact",
+      "start_ms": 2600,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "They sink into the chest."
+    },
+    {
+      "id": "pact",
+      "phase": "impact",
+      "start_ms": 3000,
+      "end_ms": 4600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.25,
+        "to": 0.25
+      },
+      "intent": "A faint pale grave-glow clings to the bearer."
+    },
+    {
+      "id": "end",
+      "phase": "dissipation",
+      "start_ms": 4600,
+      "end_ms": 5000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.25,
+        "to": 0.0
+      },
+      "intent": "When the pact ends it fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "pact-sigil",
+      "type": "decal",
+      "beats": [
+        "seal",
+        "sink"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 45,
+        "opacity": 0.9,
+        "reveal_ms": 2400,
+        "fade_ms": 400
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "A thorned violet sigil under the bearer.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "tendrils",
+      "type": "vortex",
+      "beats": [
+        "seal"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 8,
+      "params": {
+        "base_radius_px": 30,
+        "top_radius_px": 12,
+        "height_px": 90,
+        "spin_hz": 0.3,
+        "strands": 4,
+        "grow_ms": 2400
+      },
+      "shader": {
+        "material": "organic",
+        "look": "Black thorned tendrils edged in violet climbing the bearer's body.",
+        "technique": "ribbon",
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sink-flash",
+      "type": "flash",
+      "beats": [
+        "sink"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "scope": "local",
+        "radius_px": 50,
+        "peak": 0.7
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "A violet flash in the chest.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "grave-glow",
+      "type": "coat",
+      "beats": [
+        "pact",
+        "end"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 9,
+      "params": {
+        "cover_px": 100,
+        "edge_glow": 0.3,
+        "opacity": 0.2,
+        "pulse": 1,
+        "pulse_hz": 0.2
+      },
+      "shader": {
+        "material": "shadowy",
+        "look": "A faint pale grey-violet glow clinging to the bearer, like cold breath on glass.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-roots",
+      "type": "sound_cue",
+      "beats": [
+        "seal"
+      ],
+      "params": {
+        "cue": "drone",
+        "gain": 0.3,
+        "pitch": 0.6
+      }
+    },
+    {
+      "id": "sfx-sink",
+      "type": "sound_cue",
+      "beats": [
+        "sink"
+      ],
+      "params": {
+        "cue": "heartbeat",
+        "gain": 0.4,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa's design (2026-12-12): rise at the corpse, longest rez sickness, adds corruption, lanternbearers shy from the faint undead aura. The aura must be faint enough to wear for an hour without annoying the bearer."
+}

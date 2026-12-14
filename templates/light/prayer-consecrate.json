@@ -1,0 +1,351 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "light-prayer-consecrate",
+  "name": "Consecrate",
+  "description": "The priest presses an open palm toward the ground; a disc of gold light falls onto the chosen spot and engraves a hallowed sigil four metres across into the earth. It stays, softly breathing, with pale light and dust motes rising off it. Whenever an undead stands in it, the light flares up its legs as a holy burn and drags its steps. A bound spirit caught in it smokes, flickers and is torn out of the world in a burst of gold when worn down.",
+  "element": "light",
+  "line": "Prayer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "sustained"
+  },
+  "tags": [
+    "damage",
+    "light",
+    "prayer",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Prayer Consecrate: hallowed 4 m ground for 8-12 s, burns and slows the undead, banishes bound spirits"
+  },
+  "timing": {
+    "duration_ms": 6000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1500,
+      "end_ms": 5400
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 4.0,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "ground_press",
+        "at_ms": 0,
+        "duration_ms": 500,
+        "hold_ms": 1000
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A low glow on the ground, gold light flaring up undead legs.",
+      "side": "Thin rising light above a flat glowing disc.",
+      "top": "Best read: the full hallowed sigil and its rim.",
+      "three_quarter": "Hero view. Engraved sigil, rising motes, holy flare on an undead."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#F2C14E",
+    "secondary": "#A8742A",
+    "accent": "#FFFFFF",
+    "shadow": "#2A1E10"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.45,
+    "saturation": 0.65,
+    "bloom": 0.45,
+    "notes": "Realistic and solemn, like dawn through a ruined chapel: warm gold light, drifting dust motes, pale incense smoke and sigils of light engraved into stone and earth. Holy light is gentle on the living and burns the dead. Light comes from the prayer itself, never neon, never cartoon outlines."
+  },
+  "beats": [
+    {
+      "id": "press",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.1,
+        "to": 0.8
+      },
+      "intent": "A disc of light falls onto the chosen spot."
+    },
+    {
+      "id": "hallow",
+      "phase": "impact",
+      "start_ms": 1500,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The sigil burns into the earth."
+    },
+    {
+      "id": "hallowed",
+      "phase": "impact",
+      "start_ms": 1800,
+      "end_ms": 5400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "The ground stays hallowed; pulses once a second."
+    },
+    {
+      "id": "fade",
+      "phase": "dissipation",
+      "start_ms": 5400,
+      "end_ms": 6000,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The sigil fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "palm-light",
+      "type": "glow",
+      "beats": [
+        "press"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 20,
+        "softness": 0.85,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Gold light in the pressing palm.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sigil",
+      "type": "decal",
+      "beats": [
+        "hallow",
+        "hallowed",
+        "fade"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 1,
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 220,
+        "opacity": 0.9,
+        "grow_ms": 300,
+        "start_scale": 0.6,
+        "spin_deg_per_s": 3,
+        "fade_ms": 600,
+        "detail": 0.85,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "The hallowed sigil, fine engraved gold lines with a sunburst at its heart and runes round a clear rim at the 4 m edge.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rising-light",
+      "type": "sparks",
+      "beats": [
+        "hallowed"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 8,
+      "params": {
+        "look": "dust",
+        "count": 60,
+        "speed": 15,
+        "gravity": -0.1,
+        "lifetime_ms": 1800,
+        "size_px": 2,
+        "emit_radius_px": 200,
+        "steady": true
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "Pale gold motes rising slowly off the whole disc.",
+        "technique": "particles",
+        "flow": {
+          "direction": "upward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "undead-burn",
+      "type": "coat",
+      "beats": [
+        "hallowed"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "cover_px": 60,
+        "edge_glow": 0.8,
+        "opacity": 0.7,
+        "pulse": 1,
+        "pulse_hz": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "On each undead in the circle: gold light flaring up its legs like a holy burn, once a second.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "banish-burst",
+      "type": "flash",
+      "beats": [
+        "hallowed"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 80,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A bound spirit banished: a burst of gold light as it is torn away.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hallow-ring",
+      "type": "ring",
+      "beats": [
+        "hallow"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "core",
+      "z": 6,
+      "params": {
+        "start_radius_px": 40,
+        "end_radius_px": 220,
+        "thickness_px": 10,
+        "softness": 0.6,
+        "ease": "ease_out"
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A ring of light rolling out to the rim as the ground is hallowed.",
+        "technique": "procedural",
+        "flow": {
+          "direction": "outward",
+          "speed": 1
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sfx-fall",
+      "type": "sound_cue",
+      "beats": [
+        "press"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.35,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "sfx-hallow",
+      "type": "sound_cue",
+      "beats": [
+        "hallow"
+      ],
+      "params": {
+        "cue": "shimmer",
+        "gain": 0.6,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "sfx-burn",
+      "type": "sound_cue",
+      "beats": [
+        "hallowed"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.25,
+        "pitch": 1.1,
+        "repeat_ms": 1000
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Particle paths, wisps and smoke change per cast; timing stays fixed."
+  },
+  "director_notes": "Lisa picked Consecrate (2026-12-12). Gameplay it must read: (1) exactly where the 4 m edge is (the sigil's rim), (2) it only hurts the undead (the living walk on it untouched, so nothing hostile shows unless an undead is there), (3) a banishing is a clear big event."
+}
