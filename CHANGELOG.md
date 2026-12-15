@@ -17,6 +17,7 @@ To release, see [docs/releasing.md](docs/releasing.md).
 
 ### Changed
 
+- **Harmonizing Verse** (`sound-bard-harmonizing-verse`): no more ground marks that are scaled up (they read as a stretched texture). The growing harmony circle under the bard is gone; the wash is now a front of light that travels outward at a fixed thickness with motes and a dust shimmer riding it, and the heal shows on each ally it reaches (allies stand round the bard as splash targets): a ring of stave light climbs their body, their chest glows and a chime of notes sparkles over their head.
 - Bone Tempest is directed for Sparkfall Necromancy in the realistic style: real bones and skulls, hoarfrost, grave dust and ice crystals in a squat placed whirlwind, a sigil etched in cracked light, and the game rules it must read (placed, 4 m footprint, pulses once a second, gentle drag, 6 s).
 - **Flame Jet** revised against a real flamethrower reference: the column runs dead straight (no wobble, smaller surges), a white-yellow needle at the palm opens out over its far half (spread 3.4) with the heat falling through yellow, orange and red (far_heat 0.3, hotter HDR for bloom); the arm stays thrust out with the palm glowing through the whole jet; sparks spit off the jet; bigger rolling billows pile up on the target into heavier smoke, with a new sear glow, a smoke column off the seared spot and denser spark showers.
 
