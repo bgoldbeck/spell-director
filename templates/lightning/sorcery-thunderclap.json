@@ -1,0 +1,431 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "lightning-sorcery-thunderclap",
+  "name": "Thunderclap",
+  "description": "A Sparkfall Sorcery storm burst. The sorcerer claps: a white flash, a violet rune ring lights round them, forked arcs spit to every enemy within 5 m and dust blows flat across the ground. The struck are dazed, static crawling on them.",
+  "element": "lightning",
+  "line": "Sorcerer",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact"
+    ],
+    "category": "damage",
+    "also": [
+      "control"
+    ],
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "instant"
+  },
+  "tags": [
+    "daze",
+    "interrupt",
+    "point blank",
+    "sorcery",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Thunderclap: instant point-blank shock that dazes and interrupts enemies within 5 m"
+  },
+  "timing": {
+    "duration_ms": 1600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 5.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 5,
+      "distribution": "even"
+    },
+    "targets": {
+      "layout": "splash",
+      "count": {
+        "min": 3,
+        "max": 4
+      },
+      "radius": {
+        "min": 4,
+        "max": 5
+      },
+      "ripple_ms": 40,
+      "side": "enemies"
+    },
+    "caster_gestures": [
+      {
+        "kind": "clap",
+        "at_ms": 0,
+        "duration_ms": 200,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "The caster claps; a white flash, arcs spit out in every direction and dust blows away.",
+      "side": "A dome of air shoves out; bolts arc to the ground and to each enemy.",
+      "top": "Best read: the violet rune ring lighting at full 5 m size and the arcs to each enemy.",
+      "three_quarter": "Hero view. Clap, flash, arcs, dust and dazed enemies."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#9DB8FF",
+    "secondary": "#6A3FD6",
+    "accent": "#D7C8FF",
+    "shadow": "#0C0A1C"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic lightning: white-hot cores with violet-blue glow, sharp forked branches that live for a few frames, a flash that lights everything around, ozone haze and static crawling over armour. The sorcery shows only in the thin violet rune ring and in how the bolts obey."
+  },
+  "beats": [
+    {
+      "id": "clap",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 200,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.5,
+        "to": 1.0
+      },
+      "intent": "The sorcerer brings the hands together; static crawls over the grimoire."
+    },
+    {
+      "id": "thunder",
+      "phase": "impact",
+      "start_ms": 200,
+      "end_ms": 700,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.3
+      },
+      "intent": "A thunderclap: flash, a dome of air, arcs to every enemy within 5 m."
+    },
+    {
+      "id": "ring-out",
+      "phase": "dissipation",
+      "start_ms": 700,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "Static crawls on the dazed; ozone haze drifts."
+    }
+  ],
+  "layers": [
+    {
+      "id": "hand-static",
+      "type": "crackle",
+      "beats": [
+        "clap"
+      ],
+      "anchor": "caster_hands",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 4,
+        "length_px": 18,
+        "jaggedness": 0.6,
+        "regen_ms": 40
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Static crackling between the clapping hands.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 2.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clap-flash",
+      "type": "flash",
+      "beats": [
+        "thunder"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 14,
+      "params": {
+        "scope": "local",
+        "radius_px": 160,
+        "peak": 1.6
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "thunder-rune",
+      "type": "decal",
+      "beats": [
+        "thunder",
+        "ring-out"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "secondary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 150,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A violet rune ring lighting at full 5 m size round the caster in one beat.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "air-dome",
+      "type": "ring",
+      "beats": [
+        "thunder"
+      ],
+      "anchor": "caster",
+      "plane": "billboard",
+      "color": "accent",
+      "z": 8,
+      "blend": "screen",
+      "params": {
+        "start_radius_px": 150,
+        "end_radius_px": 150,
+        "thickness_px": 40,
+        "softness": 0.9,
+        "count": 1,
+        "steady": true,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A faint refractive shimmer in the air round the caster, there for a few frames, like the air itself was struck.",
+        "technique": "post_process",
+        "noise": {
+          "type": "perlin",
+          "scale": 3,
+          "speed": 2,
+          "contrast": 0.4
+        },
+        "lighting": "unlit"
+      }
+    },
+    {
+      "id": "arcs",
+      "type": "bolt",
+      "beats": [
+        "thunder"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "segments": 10,
+        "jaggedness": 0.7,
+        "width_px": 3,
+        "taper": 0.8,
+        "branch_chance": 0.4,
+        "branch_depth": 2,
+        "regen_ms": 60,
+        "glow_px": 12,
+        "from": "caster",
+        "restrikes": 2,
+        "restrike_gap_ms": 90
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Forked white-violet arcs spitting from the caster to every enemy and to the ground.",
+        "technique": "ribbon",
+        "emissive": {
+          "hdr": 3.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "dust-blast",
+      "type": "smoke",
+      "beats": [
+        "thunder"
+      ],
+      "anchor": "caster",
+      "color": "shadow",
+      "z": 5,
+      "params": {
+        "count": 20,
+        "rise_speed": 20,
+        "size_px": 40,
+        "lifetime_ms": 900,
+        "opacity": 0.4,
+        "spread_speed": 260,
+        "spread_px": 140
+      },
+      "shader": {
+        "material": "dusty",
+        "look": "Dust blown flat and outward along the ground by the clap.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "dazed-static",
+      "type": "crackle",
+      "beats": [
+        "ring-out"
+      ],
+      "anchor": "splash",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "count": 3,
+        "length_px": 16,
+        "jaggedness": 0.6,
+        "regen_ms": 80,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Static crawling over each dazed enemy.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ozone",
+      "type": "smoke",
+      "beats": [
+        "ring-out"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 4,
+      "params": {
+        "count": 8,
+        "rise_speed": 15,
+        "size_px": 36,
+        "lifetime_ms": 1200,
+        "opacity": 0.2,
+        "spread_px": 100
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Faint violet ozone haze.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "clap-light",
+      "type": "light",
+      "beats": [
+        "thunder"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 8,
+        "energy": 3.0,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "clap-shake",
+      "type": "camera_shake",
+      "beats": [
+        "thunder"
+      ],
+      "params": {
+        "amplitude_px": 7,
+        "frequency_hz": 28,
+        "decay": 0.9
+      }
+    },
+    {
+      "id": "clap-sound",
+      "type": "sound_cue",
+      "beats": [
+        "thunder"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 0.9,
+        "pitch": 1.2,
+        "size": "large"
+      }
+    },
+    {
+      "id": "zap-sound",
+      "type": "sound_cue",
+      "beats": [
+        "thunder"
+      ],
+      "params": {
+        "cue": "zap",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Arc forks change per cast."
+  },
+  "director_notes": "Thunderclap (instant, 12 s cooldown, 8 mana, Sorcery 15%): 6-10 lightning to every enemy within 5 m and Dazed (stunned 1 s), which also stops any spell they were casting. Read: GET OFF ME. Instant and loud; nothing lingers but static on the dazed. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

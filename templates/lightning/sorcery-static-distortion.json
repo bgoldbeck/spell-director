@@ -1,0 +1,371 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "lightning-sorcery-static-distortion",
+  "name": "Static Distortion",
+  "description": "A Sparkfall Sorcery storm aura. A faint violet rune ring rides with the sorcerer while charged motes hover round them and static crawls over the ground; every two seconds arcs snap to each enemy nearby.",
+  "element": "lightning",
+  "line": "Sorcerer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "debuff",
+    "also": [
+      "damage"
+    ],
+    "delivery": "emanate",
+    "area": "pbae",
+    "duration": "sustained"
+  },
+  "tags": [
+    "aura",
+    "shock",
+    "slow",
+    "sorcery",
+    "sparkfall",
+    "toggle"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Static Distortion: toggle aura, every 2 s enemies within 6 m are shocked and slowed"
+  },
+  "timing": {
+    "duration_ms": 4400,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 800,
+      "end_ms": 4000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 6.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 6,
+      "distribution": "edge_weighted"
+    },
+    "targets": {
+      "layout": "splash",
+      "count": {
+        "min": 2,
+        "max": 3
+      },
+      "radius": {
+        "min": 3,
+        "max": 6
+      },
+      "ripple_ms": 60,
+      "side": "enemies"
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 400,
+        "hold_ms": 200
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Static crawls round the caster; every two seconds arcs snap to the enemies near them.",
+      "side": "Charged motes hover in a loose ring; the arcs' snap.",
+      "top": "The faint violet rune ring marking the 6 m edge; arcs snapping across it.",
+      "three_quarter": "Hero view. The humming field and its two-second snaps."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#9DB8FF",
+    "secondary": "#6A3FD6",
+    "accent": "#D7C8FF",
+    "shadow": "#0C0A1C"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic lightning: white-hot cores with violet-blue glow, sharp forked branches that live for a few frames, a flash that lights everything around, ozone haze and static crawling over armour. The sorcery shows only in the thin violet rune ring and in how the bolts obey."
+  },
+  "beats": [
+    {
+      "id": "charge",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "Static gathers on the grimoire and in the caster's hair."
+    },
+    {
+      "id": "field",
+      "phase": "impact",
+      "start_ms": 800,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.55,
+        "to": 0.55,
+        "flicker_hz": 0.5
+      },
+      "intent": "A humming field: motes orbit, static crawls on the ground, arcs snap to enemies every 2 s."
+    },
+    {
+      "id": "discharge",
+      "phase": "dissipation",
+      "start_ms": 4000,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.0
+      },
+      "intent": "The field discharges into the ground and fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "charge",
+        "field"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "secondary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire crackling with violet static.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "edge-rune",
+      "type": "decal",
+      "beats": [
+        "charge",
+        "field",
+        "discharge"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "secondary",
+      "z": 2,
+      "blend": "add",
+      "tracking": "follow",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 180,
+        "opacity": 0.4,
+        "fade_in_ms": 500,
+        "lifetime_ms": 3600,
+        "fade_ms": 400,
+        "spin_deg_per_s": 10,
+        "pulse_hz": 0.5,
+        "detail": 0.6,
+        "symmetry": 12
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A faint violet rune ring on the ground marking the field's 6 m edge, glowing in where it stands and riding with the caster.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "motes",
+      "type": "sparks",
+      "beats": [
+        "field"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "look": "spark",
+        "count": 24,
+        "speed": 0,
+        "lifetime_ms": 3200,
+        "size_px": 3,
+        "orbit_hz": 0.2,
+        "emit_ring": true,
+        "emit_radius_px": 120,
+        "height_px": 50,
+        "steady": true,
+        "bob_px": 10,
+        "bob_hz": 0.6
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "Charged motes hovering in a loose ring, flickering.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-static",
+      "type": "crackle",
+      "beats": [
+        "field"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 3,
+      "params": {
+        "count": 6,
+        "length_px": 40,
+        "jaggedness": 0.7,
+        "regen_ms": 120,
+        "radius_px": 150
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Thin static threads crawling over the ground inside the field.",
+        "technique": "procedural",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "snap-arcs",
+      "type": "bolt",
+      "beats": [
+        "field"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "segments": 8,
+        "jaggedness": 0.7,
+        "width_px": 2,
+        "branch_chance": 0.3,
+        "branch_depth": 1,
+        "regen_ms": 2000,
+        "glow_px": 10,
+        "from": "caster"
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "An arc snapping from the field to each enemy every two seconds.",
+        "technique": "ribbon",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "field-light",
+      "type": "light",
+      "beats": [
+        "field"
+      ],
+      "anchor": "caster",
+      "color": "secondary",
+      "params": {
+        "radius": 4,
+        "energy": 0.6,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "charge-sound",
+      "type": "sound_cue",
+      "beats": [
+        "charge"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.4,
+        "pitch": 1.2
+      }
+    },
+    {
+      "id": "field-sound",
+      "type": "sound_cue",
+      "beats": [
+        "field"
+      ],
+      "params": {
+        "cue": "buzz",
+        "gain": 0.18,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "snap-sound",
+      "type": "sound_cue",
+      "beats": [
+        "field"
+      ],
+      "params": {
+        "cue": "zap",
+        "gain": 0.4,
+        "pitch": 1.1,
+        "repeat_ms": 2000
+      }
+    },
+    {
+      "id": "discharge-sound",
+      "type": "sound_cue",
+      "beats": [
+        "discharge"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Mote positions and arc forks change per pulse."
+  },
+  "director_notes": "Static Distortion (toggle, 0.5 s cast, 4 mana to start and 2 every 2 s, Sorcery 45%): every 2 s each enemy within 6 m takes 2-4 lightning and is Distorted (20% slower for 3 s). Cast again to stop. Read: A HUMMING HAZARD. Subtle enough to keep on, with a clear snap on each pulse. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

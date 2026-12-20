@@ -1,0 +1,409 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-sorcery-kindled-blood",
+  "name": "Kindled Blood",
+  "description": "A Sparkfall Sorcery fire self buff. The sorcerer clenches a fist, fire veins race up the arm and a collar of flame leaps off the body and sinks back into the skin. For twenty seconds embers rise off them and their spells hit harder, but they burn a little the whole time.",
+  "element": "fire",
+  "line": "Sorcerer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "delivery": "emanate",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "self buff",
+    "self damage",
+    "sorcery",
+    "sparkfall",
+    "spell power"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Kindled Blood: 0.5 s cast, +spell power for 20 s, the caster burns a little the whole time"
+  },
+  "timing": {
+    "duration_ms": 4600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1200,
+      "end_ms": 4000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 1.4,
+    "footprint": {
+      "shape": "circle",
+      "radius": 1.0
+    },
+    "caster_gestures": [
+      {
+        "kind": "flex",
+        "at_ms": 0,
+        "duration_ms": 350,
+        "hold_ms": 250
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Fire veins light up under the caster's skin; the eyes glow amber; heat shimmer rises.",
+      "side": "Embers rise off the shoulders and hands; the glowing veins pulse.",
+      "top": "The amber rune ring at the feet glows in and stays faint while the buff lasts.",
+      "three_quarter": "Hero view. The ignition flare, then the slow ember aura."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FF7A1A",
+    "secondary": "#B3260A",
+    "accent": "#FFC247",
+    "shadow": "#1E0A04"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic fire: real flames with soft roots and smoky tips, sparks that ride the heat, char and ash, firelight that lights the caster and the ground. The sorcery shows only in the thin amber rune ring and in how obediently the fire moves."
+  },
+  "beats": [
+    {
+      "id": "ignite",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.4,
+        "to": 1.0
+      },
+      "intent": "The sorcerer clenches the right fist; fire veins race up the arm."
+    },
+    {
+      "id": "flare",
+      "phase": "impact",
+      "start_ms": 500,
+      "end_ms": 1200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "A ring of fire flares off the body and settles into the skin."
+    },
+    {
+      "id": "smoulder",
+      "phase": "impact",
+      "start_ms": 1200,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.45,
+        "to": 0.45,
+        "flicker_hz": 0.5
+      },
+      "intent": "Embers rise off the caster; the veins pulse; a small flame flicks off with each self-burn tick."
+    },
+    {
+      "id": "cool",
+      "phase": "dissipation",
+      "start_ms": 4000,
+      "end_ms": 4600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.45,
+        "to": 0.0
+      },
+      "intent": "The veins cool from orange to dull red and fade."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "ignite"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire flaring amber as the formula is spoken.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "feet-rune",
+      "type": "decal",
+      "beats": [
+        "ignite",
+        "flare"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 48,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A thin amber rune ring glowing in at the caster's feet.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "fire-veins",
+      "type": "coat",
+      "beats": [
+        "ignite",
+        "flare",
+        "smoulder",
+        "cool"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "pattern": "veins",
+        "opacity": 0.8,
+        "rim": 0.5,
+        "pulse_hz": 0.8,
+        "pulse": 0.5,
+        "edge_glow": 0.6
+      },
+      "shader": {
+        "material": "molten",
+        "look": "Glowing fire veins under the skin, molten orange in the cracks, pulsing like a slow heartbeat.",
+        "technique": "mesh",
+        "noise": {
+          "type": "ridged",
+          "scale": 5,
+          "speed": 0.5,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "flare-ring",
+      "type": "eruption",
+      "beats": [
+        "flare"
+      ],
+      "anchor": "caster",
+      "color": "gradient_core_to_primary",
+      "z": 10,
+      "params": {
+        "shape": "flame",
+        "arc_deg": 360,
+        "rows": 1,
+        "start_radius_px": 26,
+        "end_radius_px": 26,
+        "height_px": 70,
+        "rise_ms": 180,
+        "hold_ms": 120,
+        "sink_ms": 350,
+        "debris_count": 0
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A collar of real flame that leaps up round the caster and sinks back into the skin.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 1.6,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rising-embers",
+      "type": "sparks",
+      "beats": [
+        "smoulder"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 60,
+        "speed": 30,
+        "gravity": -60,
+        "lifetime_ms": 1400,
+        "size_px": 2,
+        "spread_deg": 60,
+        "emit_ms": 2800,
+        "height_px": 80,
+        "emit_radius_px": 20,
+        "sway": 0.4
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Embers rising off the shoulders and hands, drifting on the heat.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 0.8,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "eye-glow",
+      "type": "glow",
+      "beats": [
+        "flare",
+        "smoulder"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "radius_px": 6,
+        "softness": 0.6,
+        "pulse_hz": 0.8,
+        "height_px": 110
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Amber light in the caster's eyes.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "body-light",
+      "type": "light",
+      "beats": [
+        "flare",
+        "smoulder"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 3,
+        "energy": 1.0,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ignite-sound",
+      "type": "sound_cue",
+      "beats": [
+        "ignite"
+      ],
+      "params": {
+        "cue": "ignite",
+        "gain": 0.5,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "flare-sound",
+      "type": "sound_cue",
+      "beats": [
+        "flare"
+      ],
+      "params": {
+        "cue": "fire",
+        "gain": 0.55,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "smoulder-sound",
+      "type": "sound_cue",
+      "beats": [
+        "smoulder"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.18,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Vein pattern and ember drift change per cast."
+  },
+  "director_notes": "Kindled Blood (0.5 s cast, 45 s cooldown, 6 mana, Sorcery 25%): +12 spell power for 20 s, and the caster burns for 1-2 fire every 2 s while it lasts (Inner Fire). Read: POWER AT A PRICE. The flare is short; the aura is quiet so it can sit on a character for 20 s without hiding them. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

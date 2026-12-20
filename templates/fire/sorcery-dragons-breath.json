@@ -1,0 +1,494 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-sorcery-dragons-breath",
+  "name": "Dragon's Breath",
+  "description": "A Sparkfall Sorcery fire cone. The embossed dragon on the grimoire lights, heat gathers in the palm, then a roaring 8 m cone of real fire pours out with a dragon's head hinted in its leading billow, leaving scorched, smoking ground.",
+  "element": "fire",
+  "line": "Sorcerer",
+  "archetype": "nova",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "emanate",
+    "area": "cone",
+    "duration": "lingering"
+  },
+  "tags": [
+    "breath",
+    "burning",
+    "cone",
+    "sorcery",
+    "sparkfall"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Dragon's Breath: 1 s cast, an 8 m 70-degree cone of fire with a short burn"
+  },
+  "timing": {
+    "duration_ms": 2600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 8.0,
+    "footprint": {
+      "shape": "cone",
+      "length": 8,
+      "angle_deg": 70,
+      "distribution": "even"
+    },
+    "caster_gestures": [
+      {
+        "kind": "thrust",
+        "at_ms": 700,
+        "duration_ms": 250,
+        "hold_ms": 600
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A wall of rolling flame pours straight at the camera and fills the frame.",
+      "side": "The breath leaves the palm as a tight roar and billows out to 8 m, rolling up at its far edge.",
+      "top": "Best read: the exact cone, scorched ground fading in under it.",
+      "three_quarter": "Hero view. The dragon-shaped surge of flame rolling across the cone."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FF7A1A",
+    "secondary": "#B3260A",
+    "accent": "#FFC247",
+    "shadow": "#1E0A04"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic fire: real flames with soft roots and smoky tips, sparks that ride the heat, char and ash, firelight that lights the caster and the ground. The sorcery shows only in the thin amber rune ring and in how obediently the fire moves."
+  },
+  "beats": [
+    {
+      "id": "draw",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The sorcerer draws back; a dragon sigil lights on the grimoire; heat gathers in the palm."
+    },
+    {
+      "id": "breath",
+      "phase": "release",
+      "start_ms": 900,
+      "end_ms": 1700,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.7
+      },
+      "intent": "A roaring cone of flame pours out of the palm and rolls to its full length."
+    },
+    {
+      "id": "scorch",
+      "phase": "impact",
+      "start_ms": 1700,
+      "end_ms": 2200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.6,
+        "to": 0.3
+      },
+      "intent": "Flames cling to everything caught; scorched ground smokes."
+    },
+    {
+      "id": "smoke",
+      "phase": "dissipation",
+      "start_ms": 2200,
+      "end_ms": 2600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.3,
+        "to": 0.0
+      },
+      "intent": "Smoke rolls up and the char fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire's embossed dragon lighting amber.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "palm-heat",
+      "type": "glow",
+      "beats": [
+        "draw"
+      ],
+      "anchor": "caster_hand",
+      "color": "core",
+      "z": 10,
+      "params": {
+        "radius_px": 22,
+        "softness": 0.8,
+        "pulse_hz": 3
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "White-orange heat building in the palm.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "cone-rune",
+      "type": "decal",
+      "beats": [
+        "draw",
+        "breath"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 180,
+        "arc_deg": 70,
+        "opacity": 0.6,
+        "fade_in_ms": 400,
+        "lifetime_ms": 1200,
+        "fade_ms": 400,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A thin amber rune wedge fading in on the ground over the exact cone.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breath-jet",
+      "type": "beam",
+      "beats": [
+        "breath"
+      ],
+      "anchor": "caster_hand",
+      "color": "gradient_core_to_primary",
+      "z": 11,
+      "params": {
+        "width_px": 30,
+        "style": "flame",
+        "spread": 5.0,
+        "flow_speed": 3,
+        "turbulence": 0.6,
+        "grow_ms": 250,
+        "puff_count": 30,
+        "puff_size_px": 60,
+        "puff_spread": 0.9,
+        "puff_rise": 0.4,
+        "far_heat": 0.5
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A roaring cone of real fire: a white-yellow core off the palm opening into rolling orange billows with smoky red-brown edges.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 2.5,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "toward_target",
+          "speed": 3
+        },
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "dragon-surge",
+      "type": "motif",
+      "beats": [
+        "breath"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "shape": "feather",
+        "count": 1,
+        "size_px": 120,
+        "forward_px": 140,
+        "opacity": 0.45,
+        "fire": 1.0,
+        "stretch": 2.0,
+        "trail_ms": 300
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A dragon's head shape hinted in the leading billow of flame, there for a few frames only.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breath-sparks",
+      "type": "sparks",
+      "beats": [
+        "breath"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "ember",
+        "count": 120,
+        "speed": 420,
+        "speed_spread": 0.5,
+        "gravity": -40,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 70,
+        "emit_ms": 700,
+        "streak_ms": 60
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Sparks spat out through the breath.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "scorch",
+      "type": "decal",
+      "beats": [
+        "scorch",
+        "smoke"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "shadow",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "scorch",
+        "radius_px": 180,
+        "arc_deg": 70,
+        "opacity": 0.75,
+        "fade_in_ms": 300,
+        "lifetime_ms": 2400,
+        "fade_ms": 900,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "Charred, smoking ground with live coals under the cone, fading in where the flames touched.",
+        "technique": "decal",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 0.2,
+          "contrast": 0.6
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "clinging-fire",
+      "type": "sparks",
+      "beats": [
+        "scorch"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "flame",
+        "count": 40,
+        "speed": 20,
+        "gravity": -120,
+        "lifetime_ms": 500,
+        "size_px": 8,
+        "spread_deg": 30,
+        "emit_ms": 500,
+        "emit_radius_px": 120
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Small flames clinging to the ground and to anyone caught.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breath-smoke",
+      "type": "smoke",
+      "beats": [
+        "scorch",
+        "smoke"
+      ],
+      "anchor": "point",
+      "color": "shadow",
+      "z": 5,
+      "params": {
+        "count": 16,
+        "rise_speed": 50,
+        "size_px": 40,
+        "lifetime_ms": 1500,
+        "opacity": 0.4,
+        "spread_px": 140
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Smoke rolling up off the scorched cone.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 3,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "breath-light",
+      "type": "light",
+      "beats": [
+        "breath",
+        "scorch"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "params": {
+        "radius": 9,
+        "energy": 2.2,
+        "forward_px": 120
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "breath-shake",
+      "type": "camera_shake",
+      "beats": [
+        "breath"
+      ],
+      "params": {
+        "amplitude_px": 3,
+        "frequency_hz": 18,
+        "decay": 0.6
+      }
+    },
+    {
+      "id": "draw-sound",
+      "type": "sound_cue",
+      "beats": [
+        "draw"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "breath-sound",
+      "type": "sound_cue",
+      "beats": [
+        "breath"
+      ],
+      "params": {
+        "cue": "fire",
+        "gain": 0.8,
+        "pitch": 0.75,
+        "size": "large"
+      }
+    },
+    {
+      "id": "roar-sound",
+      "type": "sound_cue",
+      "beats": [
+        "breath"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.5,
+        "pitch": 0.7
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Billow shapes and spark sprays change per cast."
+  },
+  "director_notes": "Dragon's Breath (1 s cast, 12 s cooldown, 12 mana, Sorcery 35%): 10-15 fire to every enemy in an 8 m, 70-degree cone in front of the caster, and Scorched (2-3 fire a second for 4 s). Read: A ROAR OF FIRE. The breath is one heavy, short beat; the cone is drawn exactly so players learn where it reaches. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

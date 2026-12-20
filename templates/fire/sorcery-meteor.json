@@ -1,0 +1,543 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-sorcery-meteor",
+  "name": "Meteor",
+  "description": "A Sparkfall Sorcery fire strike. An orange rune circle glows in over the exact blast while the sky above it reddens; a burning rock tears down trailing smoke and slams in with a fireball, flying rocks and a dust shockwave, leaving a glowing crater.",
+  "element": "fire",
+  "line": "Sorcerer",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "strike",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "ground target",
+    "heavy",
+    "meteor",
+    "sorcery",
+    "sparkfall",
+    "warning"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Meteor: 2.5 s ground cast with a warning circle, a burning rock lands for a 5 m blast and leaves scorched ground"
+  },
+  "timing": {
+    "duration_ms": 5200,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "sky",
+    "destination": "point",
+    "travel": "projectile",
+    "scale": 5.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 5,
+      "distribution": "center_weighted"
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise",
+        "at_ms": 0,
+        "duration_ms": 600,
+        "hold_ms": 1800
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A burning rock streaks down out of the sky trailing smoke and slams into the ground.",
+      "side": "The steep fall, the trail of smoke and fire, the blast column and flying rocks.",
+      "top": "Best read: the warning circle glowing in, then the crater and the scorch exactly filling it.",
+      "three_quarter": "Hero view. Warning circle, fall, blast, crater, smoking rock."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FF7A1A",
+    "secondary": "#B3260A",
+    "accent": "#FFC247",
+    "shadow": "#1E0A04"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic fire: real flames with soft roots and smoky tips, sparks that ride the heat, char and ash, firelight that lights the caster and the ground. The sorcery shows only in the thin amber rune ring and in how obediently the fire moves."
+  },
+  "beats": [
+    {
+      "id": "summon",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 2500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "The sorcerer raises the right hand; a warning circle glows in on the ground at the target spot; the sky above it reddens."
+    },
+    {
+      "id": "fall",
+      "phase": "travel",
+      "start_ms": 2000,
+      "end_ms": 2600,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.6,
+        "to": 1.0
+      },
+      "intent": "The meteor tears out of the sky trailing fire and smoke."
+    },
+    {
+      "id": "blast",
+      "phase": "impact",
+      "start_ms": 2600,
+      "end_ms": 3200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "It slams in: a flash, a fireball, flying rocks and a shockwave of dust."
+    },
+    {
+      "id": "burn",
+      "phase": "impact",
+      "start_ms": 3200,
+      "end_ms": 4600,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4,
+        "flicker_hz": 0.4
+      },
+      "intent": "The cracked rock glows in a crater of fire; the ground round it is scorched."
+    },
+    {
+      "id": "cool",
+      "phase": "dissipation",
+      "start_ms": 4600,
+      "end_ms": 5200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "Smoke rolls up and the glow cools."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "summon"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire glowing deep amber.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "warning-circle",
+      "type": "decal",
+      "beats": [
+        "summon"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "warning_ring",
+        "radius_px": 150,
+        "opacity": 0.9,
+        "fade_in_ms": 700,
+        "lifetime_ms": 2500,
+        "fade_ms": 150,
+        "pulse_hz": 1.6,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "An orange rune circle with a sharp edge glowing in at full size over the exact blast area, pulsing faster as the meteor nears.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sky-glow",
+      "type": "glow",
+      "beats": [
+        "summon",
+        "fall"
+      ],
+      "anchor": "sky",
+      "color": "secondary",
+      "z": 1,
+      "params": {
+        "radius_px": 80,
+        "softness": 0.9,
+        "height_px": 400
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "The clouds above the spot reddening as something burns through them.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "meteor",
+      "type": "orb",
+      "beats": [
+        "fall"
+      ],
+      "anchor": "point",
+      "color": "gradient_core_to_primary",
+      "z": 12,
+      "params": {
+        "radius_px": 22,
+        "trail_ms": 500,
+        "look": "meteor",
+        "smoke_trail_ms": 900,
+        "smoke_opacity": 0.6,
+        "approach_deg": 60,
+        "from": "sky"
+      },
+      "shader": {
+        "material": "molten",
+        "look": "A real rock wrapped in fire, molten cracks glowing, trailing flame and a thick column of smoke.",
+        "technique": "mesh",
+        "noise": {
+          "type": "ridged",
+          "scale": 4,
+          "speed": 2,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blast-flash",
+      "type": "flash",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 14,
+      "params": {
+        "scope": "local",
+        "radius_px": 220,
+        "peak": 1.5
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "fireball",
+      "type": "smoke",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 11,
+      "blend": "add",
+      "params": {
+        "count": 14,
+        "rise_speed": 160,
+        "size_px": 90,
+        "lifetime_ms": 900,
+        "opacity": 0.9,
+        "spread_speed": 140,
+        "spread_px": 60
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A rolling fireball boiling up off the impact and darkening into smoke.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 2,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 2.8,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rocks",
+      "type": "eruption",
+      "beats": [
+        "blast"
+      ],
+      "anchor": "point",
+      "color": "shadow",
+      "z": 10,
+      "params": {
+        "shape": "rocks",
+        "arc_deg": 360,
+        "rows": 1,
+        "start_radius_px": 20,
+        "end_radius_px": 20,
+        "height_px": 0,
+        "debris_count": 30,
+        "debris_speed": 420,
+        "debris_size_px": 8,
+        "gravity": 900,
+        "dust": 0.8,
+        "dust_size_px": 60,
+        "dust_life_ms": 1200
+      },
+      "shader": {
+        "material": "stone",
+        "look": "Real rocks and burning clods thrown out of the crater, with a ring of dust skimming out along the ground.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "crater",
+      "type": "decal",
+      "beats": [
+        "blast",
+        "burn",
+        "cool"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "shadow",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "crater",
+        "radius_px": 150,
+        "opacity": 0.95,
+        "fade_in_ms": 120,
+        "lifetime_ms": 3000,
+        "fade_ms": 1200,
+        "fill": "lava",
+        "fill_color": "primary",
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "molten",
+        "look": "A blackened crater with glowing cracks and live coals, appearing at full size the instant the meteor hits.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 5,
+          "speed": 0.2,
+          "contrast": 0.7
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "crater-flames",
+      "type": "sparks",
+      "beats": [
+        "burn"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 10,
+      "params": {
+        "look": "flame",
+        "count": 50,
+        "speed": 30,
+        "gravity": -140,
+        "lifetime_ms": 700,
+        "size_px": 10,
+        "spread_deg": 30,
+        "emit_ms": 1400,
+        "emit_radius_px": 60,
+        "steady": true
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Flames licking up round the glowing rock in the crater.",
+        "technique": "flipbook",
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "crater-smoke",
+      "type": "smoke",
+      "beats": [
+        "burn",
+        "cool"
+      ],
+      "anchor": "point",
+      "color": "shadow",
+      "z": 5,
+      "params": {
+        "count": 14,
+        "rise_speed": 60,
+        "size_px": 50,
+        "lifetime_ms": 2000,
+        "opacity": 0.5,
+        "spread_px": 60
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "A thick column of dark smoke rising off the crater.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "blast-light",
+      "type": "light",
+      "beats": [
+        "blast",
+        "burn"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "params": {
+        "radius": 12,
+        "energy": 3.0,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "blast-shake",
+      "type": "camera_shake",
+      "beats": [
+        "blast"
+      ],
+      "params": {
+        "amplitude_px": 9,
+        "frequency_hz": 22,
+        "decay": 0.8
+      }
+    },
+    {
+      "id": "summon-sound",
+      "type": "sound_cue",
+      "beats": [
+        "summon"
+      ],
+      "params": {
+        "cue": "rumble",
+        "gain": 0.4,
+        "pitch": 0.7
+      }
+    },
+    {
+      "id": "fall-sound",
+      "type": "sound_cue",
+      "beats": [
+        "fall"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.7,
+        "pitch": 0.6
+      }
+    },
+    {
+      "id": "blast-sound",
+      "type": "sound_cue",
+      "beats": [
+        "blast"
+      ],
+      "params": {
+        "cue": "boom",
+        "gain": 1.0,
+        "pitch": 0.8,
+        "size": "large"
+      }
+    },
+    {
+      "id": "burn-sound",
+      "type": "sound_cue",
+      "beats": [
+        "burn"
+      ],
+      "params": {
+        "cue": "crackle",
+        "gain": 0.3,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Approach angle and debris throw change per cast."
+  },
+  "director_notes": "Meteor (2.5 s cast, 30 s cooldown, 20 mana, Sorcery 80%, range 30 m): the warning circle shows the exact 5 m blast from the start of the cast, so enemies can run. On impact 24-34 fire to everything in it and Scorched (2-3 fire a second for 4 s). Read: THE HEAVY ONE. Long, readable warning; one huge beat; a smoking crater that lingers. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}
