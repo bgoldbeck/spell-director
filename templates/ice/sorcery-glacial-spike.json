@@ -1,0 +1,434 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "ice-sorcery-glacial-spike",
+  "name": "Glacial Spike",
+  "description": "A Sparkfall Sorcery frost strike. A rune ring glows in on the ground, frost creeps over it and thin cracks glow; then huge ice spikes ram up under everyone inside, stand glittering in cold mist and crack apart.",
+  "element": "ice",
+  "line": "Sorcerer",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "also": [
+      "control"
+    ],
+    "delivery": "placed",
+    "area": "ground_aoe",
+    "duration": "lingering"
+  },
+  "tags": [
+    "ground target",
+    "ice spikes",
+    "sorcery",
+    "sparkfall",
+    "stun"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Glacial Spike: 1.5 s ground cast, ice bursts up under a group for damage and a short stun"
+  },
+  "timing": {
+    "duration_ms": 3600,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "point",
+    "destination": "point",
+    "travel": "instant",
+    "scale": 4.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 4,
+      "distribution": "center_weighted"
+    },
+    "caster_gestures": [
+      {
+        "kind": "raise",
+        "at_ms": 900,
+        "duration_ms": 300,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A cluster of huge ice spikes rams up out of the ground, throwing snow and shards.",
+      "side": "The spikes' height and their slight outward lean; the stunned enemies on them.",
+      "top": "The rune ring glowing in over the exact 4 m, then the spikes filling it.",
+      "three_quarter": "Hero view. Frost creeps, ground cracks, spikes erupt, crack apart and melt."
+    }
+  },
+  "palette": {
+    "core": "#F4FBFF",
+    "primary": "#8FD3FF",
+    "secondary": "#2C6FB8",
+    "accent": "#D8F2FF",
+    "shadow": "#0A1622"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic ice: clear blue-white crystal with trapped bubbles, frosted and fractured edges, rime that creeps over surfaces, cold mist that sinks and snow glitter in the light. The sorcery shows only in the thin pale-blue rune ring and in the geometric facets of the ice."
+  },
+  "beats": [
+    {
+      "id": "frost-creep",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "A rune ring glows in on the ground; frost creeps over it; the ground creaks and cracks."
+    },
+    {
+      "id": "erupt",
+      "phase": "impact",
+      "start_ms": 1500,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.6
+      },
+      "intent": "Ice spikes ram up out of the ground under everyone inside."
+    },
+    {
+      "id": "hold",
+      "phase": "impact",
+      "start_ms": 1900,
+      "end_ms": 3000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5,
+        "flicker_hz": 0.2
+      },
+      "intent": "The spikes stand, glittering, cold mist pouring off them."
+    },
+    {
+      "id": "crumble",
+      "phase": "dissipation",
+      "start_ms": 3000,
+      "end_ms": 3600,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.5,
+        "to": 0.0
+      },
+      "intent": "The spikes crack apart into chunks and fade."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "frost-creep"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire frosting over.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "ground-rune",
+      "type": "decal",
+      "beats": [
+        "frost-creep"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 120,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A pale-blue rune ring glowing in at full size over the exact area.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "creeping-frost",
+      "type": "decal",
+      "beats": [
+        "frost-creep",
+        "erupt",
+        "hold",
+        "crumble"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "accent",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "frost",
+        "radius_px": 120,
+        "opacity": 0.85,
+        "fade_in_ms": 1200,
+        "lifetime_ms": 3000,
+        "fade_ms": 600,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Frost feathering over the ground inside the circle, fading in where it stands.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "ground-cracks",
+      "type": "decal",
+      "beats": [
+        "frost-creep"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "cracks",
+        "radius_px": 110,
+        "opacity": 0.8,
+        "fade_in_ms": 700,
+        "lifetime_ms": 1500,
+        "fade_ms": 200,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Thin blue-white cracks glowing in the frozen ground just before the spikes.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spikes",
+      "type": "eruption",
+      "beats": [
+        "erupt",
+        "hold",
+        "crumble"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "shape": "spikes",
+        "arc_deg": 360,
+        "rows": 3,
+        "start_radius_px": 0,
+        "end_radius_px": 110,
+        "row_delay_ms": 40,
+        "height_px": 120,
+        "width_px": 30,
+        "tilt_deg": 15,
+        "jitter": 0.4,
+        "rise_ms": 140,
+        "hold_ms": 1100,
+        "sink_ms": 500,
+        "debris_count": 30,
+        "debris_speed": 300,
+        "debris_size_px": 5,
+        "gravity": 800,
+        "dust": 0.6,
+        "dust_size_px": 40,
+        "dust_life_ms": 900
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Huge spikes of clear blue-white ice with frosted ridges and trapped bubbles, ramming up out of the ground; snow and shards thrown off.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.6,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "erupt-flash",
+      "type": "flash",
+      "beats": [
+        "erupt"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 120,
+        "peak": 0.8
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "spike-mist",
+      "type": "smoke",
+      "beats": [
+        "hold",
+        "crumble"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 5,
+      "params": {
+        "count": 14,
+        "rise_speed": -10,
+        "size_px": 40,
+        "lifetime_ms": 1500,
+        "opacity": 0.35,
+        "spread_px": 100
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Cold mist pouring off the spikes and spreading along the ground.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "chunks",
+      "type": "sparks",
+      "beats": [
+        "crumble"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "shard",
+        "count": 40,
+        "speed": 120,
+        "gravity": 800,
+        "lifetime_ms": 600,
+        "size_px": 6,
+        "spread_deg": 360,
+        "emit_ms": 200,
+        "emit_radius_px": 90,
+        "height_px": 50
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Chunks of ice cracking off and falling.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "erupt-shake",
+      "type": "camera_shake",
+      "beats": [
+        "erupt"
+      ],
+      "params": {
+        "amplitude_px": 5,
+        "frequency_hz": 20,
+        "decay": 0.7
+      }
+    },
+    {
+      "id": "creep-sound",
+      "type": "sound_cue",
+      "beats": [
+        "frost-creep"
+      ],
+      "params": {
+        "cue": "freeze",
+        "gain": 0.4,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "erupt-sound",
+      "type": "sound_cue",
+      "beats": [
+        "erupt"
+      ],
+      "params": {
+        "cue": "crash",
+        "gain": 0.9,
+        "pitch": 1.1,
+        "size": "large"
+      }
+    },
+    {
+      "id": "crumble-sound",
+      "type": "sound_cue",
+      "beats": [
+        "crumble"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Spike layout and lean change per cast."
+  },
+  "director_notes": "Glacial Spike (1.5 s cast, 15 s cooldown, 14 mana, Sorcery 50%, range 30 m): 14-20 cold to every enemy within 4 m and Ice-Lifted (stunned 1.5 s). Read: THE GROUND BITES. The creeping frost and glowing cracks are the warning; the eruption is one hard beat. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

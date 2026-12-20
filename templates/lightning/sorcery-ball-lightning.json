@@ -1,0 +1,455 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "lightning-sorcery-ball-lightning",
+  "name": "Ball Lightning",
+  "description": "A Sparkfall Sorcery storm orb. A spark between the hands swells into a sphere of plasma that drifts forward at walking pace for eight seconds, lashing arcs at every enemy near it, then collapses with a crack and a ring of sparks.",
+  "element": "lightning",
+  "line": "Sorcerer",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "placed",
+    "area": "line",
+    "duration": "lingering"
+  },
+  "tags": [
+    "moving zone",
+    "slow orb",
+    "sorcery",
+    "sparkfall",
+    "zaps"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Ball Lightning: 2 s cast, a slow drifting orb that zaps everything it passes for 8 s"
+  },
+  "timing": {
+    "duration_ms": 5600,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1800,
+      "end_ms": 4800
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "point",
+    "travel": "projectile",
+    "scale": 3.0,
+    "footprint": {
+      "shape": "line",
+      "length": 16
+    },
+    "targets": {
+      "layout": "splash",
+      "count": {
+        "min": 2,
+        "max": 3
+      },
+      "radius": {
+        "min": 1.5,
+        "max": 3
+      },
+      "ripple_ms": 250,
+      "side": "enemies"
+    },
+    "caster_gestures": [
+      {
+        "kind": "push",
+        "at_ms": 1600,
+        "duration_ms": 300,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A crackling orb of plasma drifts toward the camera, lashing arcs at everything near it.",
+      "side": "The orb hovers at chest height over its path, bobbing; arcs snap down to the ground and to enemies.",
+      "top": "The orb's straight path and the scorched static trail it leaves.",
+      "three_quarter": "Hero view. The orb forms between the hands, drifts, lashes out, then pops."
+    }
+  },
+  "palette": {
+    "core": "#FFFFFF",
+    "primary": "#9DB8FF",
+    "secondary": "#6A3FD6",
+    "accent": "#D7C8FF",
+    "shadow": "#0C0A1C"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic lightning: white-hot cores with violet-blue glow, sharp forked branches that live for a few frames, a flash that lights everything around, ozone haze and static crawling over armour. The sorcery shows only in the thin violet rune ring and in how the bolts obey."
+  },
+  "beats": [
+    {
+      "id": "gather",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1800,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "A spark between the hands grows into a sphere of plasma."
+    },
+    {
+      "id": "drift",
+      "phase": "travel",
+      "start_ms": 1800,
+      "end_ms": 4800,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.75,
+        "to": 0.75,
+        "flicker_hz": 2
+      },
+      "intent": "The orb drifts forward at walking pace, bobbing; it lashes an arc at each enemy within 3 m twice a second."
+    },
+    {
+      "id": "zap",
+      "phase": "impact",
+      "start_ms": 1800,
+      "end_ms": 4800,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.6,
+        "to": 0.6
+      },
+      "intent": "Each struck enemy flashes and sparks."
+    },
+    {
+      "id": "pop",
+      "phase": "dissipation",
+      "start_ms": 4800,
+      "end_ms": 5600,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "The orb collapses with a crack and a ring of sparks."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "secondary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire crackling violet.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "forming-orb",
+      "type": "orb",
+      "beats": [
+        "gather"
+      ],
+      "anchor": "caster_hands",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 18,
+        "pulse_hz": 4,
+        "wobble": 0.3,
+        "crackle_count": 6,
+        "look": "plasma",
+        "height_px": 0
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A spark between the hands swelling into a sphere of plasma, threads of lightning wrapping it.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 3.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "orb",
+      "type": "orb",
+      "beats": [
+        "drift"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "radius_px": 26,
+        "pulse_hz": 3,
+        "wobble": 0.35,
+        "crackle_count": 8,
+        "look": "plasma",
+        "height_px": 60,
+        "trail_ms": 250,
+        "travel_ease": "linear"
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A sphere of white-violet plasma with a writhing surface, threads of lightning crawling over it, a soft violet halo.",
+        "technique": "mesh",
+        "noise": {
+          "type": "curl",
+          "scale": 5,
+          "speed": 2.5,
+          "contrast": 0.6
+        },
+        "emissive": {
+          "hdr": 3.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "orb-arcs",
+      "type": "bolt",
+      "beats": [
+        "drift"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "segments": 8,
+        "jaggedness": 0.75,
+        "width_px": 2.5,
+        "branch_chance": 0.3,
+        "branch_depth": 1,
+        "regen_ms": 500,
+        "glow_px": 10,
+        "from": "point"
+      },
+      "shader": {
+        "material": "ionized",
+        "look": "Arcs lashing from the orb to each enemy within 3 m and to the ground, twice a second.",
+        "technique": "ribbon",
+        "emissive": {
+          "hdr": 3.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "zap-flash",
+      "type": "flash",
+      "beats": [
+        "zap"
+      ],
+      "anchor": "splash",
+      "color": "core",
+      "z": 14,
+      "params": {
+        "scope": "local",
+        "radius_px": 40,
+        "peak": 1.0
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "static-trail",
+      "type": "decal",
+      "beats": [
+        "drift",
+        "pop"
+      ],
+      "anchor": "point",
+      "plane": "ground",
+      "color": "shadow",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "swept",
+        "radius_px": 40,
+        "stretch": 6,
+        "opacity": 0.5,
+        "fade_in_ms": 300,
+        "lifetime_ms": 3200,
+        "fade_ms": 900,
+        "detail": 0.6
+      },
+      "shader": {
+        "material": "ashen",
+        "look": "A faint scorched, static-scarred trail under the orb's path, fading in where it passed.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "orb-light",
+      "type": "light",
+      "beats": [
+        "drift"
+      ],
+      "anchor": "point",
+      "color": "primary",
+      "params": {
+        "radius": 6,
+        "energy": 2.0,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "pop-sparks",
+      "type": "sparks",
+      "beats": [
+        "pop"
+      ],
+      "anchor": "point",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "spark",
+        "count": 60,
+        "speed": 300,
+        "gravity": 300,
+        "lifetime_ms": 600,
+        "size_px": 2,
+        "spread_deg": 360,
+        "emit_ms": 60,
+        "streak_ms": 50,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A ring of sparks when the orb collapses.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "pop-flash",
+      "type": "flash",
+      "beats": [
+        "pop"
+      ],
+      "anchor": "point",
+      "color": "core",
+      "z": 14,
+      "params": {
+        "scope": "local",
+        "radius_px": 80,
+        "peak": 1.4
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "gather-sound",
+      "type": "sound_cue",
+      "beats": [
+        "gather"
+      ],
+      "params": {
+        "cue": "charge",
+        "gain": 0.5,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "drift-sound",
+      "type": "sound_cue",
+      "beats": [
+        "drift"
+      ],
+      "params": {
+        "cue": "hum",
+        "gain": 0.35,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "zap-sound",
+      "type": "sound_cue",
+      "beats": [
+        "zap"
+      ],
+      "params": {
+        "cue": "zap",
+        "gain": 0.45,
+        "pitch": 1.0,
+        "repeat_ms": 500
+      }
+    },
+    {
+      "id": "pop-sound",
+      "type": "sound_cue",
+      "beats": [
+        "pop"
+      ],
+      "params": {
+        "cue": "crack",
+        "gain": 0.7,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Arc forks and orb wobble change per cast."
+  },
+  "director_notes": "Ball Lightning (2 s cast, 20 s cooldown, 18 mana, Sorcery 90%, range 25 m): an orb forms 1.5 m in front of the caster and drifts in a straight line toward the chosen point and past it at 2 m/s for 8 s. Twice a second it zaps every enemy within 3 m for 3-5 lightning. It does not pull. Read: A SLOW, ANGRY STAR. The orb must be bright and readable from far away; the arcs show exactly who it reaches. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

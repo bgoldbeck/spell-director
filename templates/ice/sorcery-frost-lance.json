@@ -1,0 +1,433 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "ice-sorcery-frost-lance",
+  "name": "Frost Lance",
+  "description": "A Sparkfall Sorcery frost bolt. A clear ice spear crystallises over the sorcerer's hand facet by facet, flies trailing cold mist and shatters on the target, leaving rime on them and a frost patch at their feet.",
+  "element": "ice",
+  "line": "Sorcerer",
+  "archetype": "projectile",
+  "classification": {
+    "stages": [
+      "cast",
+      "travel",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "also": [
+      "control"
+    ],
+    "delivery": "projectile",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "ice",
+    "slow",
+    "sorcery",
+    "sparkfall",
+    "spear"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Frost Lance: 1.25 s cast, an ice spear that hits and slows"
+  },
+  "timing": {
+    "duration_ms": 2800,
+    "fps_hint": 30
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "projectile",
+    "scale": 1.5,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "throw",
+        "at_ms": 1000,
+        "duration_ms": 250,
+        "hold_ms": 150
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A clear ice spear flies straight at the camera trailing cold mist and snow glitter.",
+      "side": "The long lance in flight, its frosted tip and its trail; it shatters on the target.",
+      "top": "The lance's line and the frost patch spreading on the ground under the slowed target.",
+      "three_quarter": "Hero view. The spear forms over the hand, flies, shatters, rime crawls on the target."
+    }
+  },
+  "palette": {
+    "core": "#F4FBFF",
+    "primary": "#8FD3FF",
+    "secondary": "#2C6FB8",
+    "accent": "#D8F2FF",
+    "shadow": "#0A1622"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic ice: clear blue-white crystal with trapped bubbles, frosted and fractured edges, rime that creeps over surfaces, cold mist that sinks and snow glitter in the light. The sorcery shows only in the thin pale-blue rune ring and in the geometric facets of the ice."
+  },
+  "beats": [
+    {
+      "id": "form",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "Ice crystallises into a spear over the right hand, facet by facet."
+    },
+    {
+      "id": "throw",
+      "phase": "travel",
+      "start_ms": 1100,
+      "end_ms": 1500,
+      "intensity": {
+        "shape": "linear",
+        "from": 1.0,
+        "to": 1.0
+      },
+      "intent": "The lance flies, trailing cold mist."
+    },
+    {
+      "id": "shatter",
+      "phase": "impact",
+      "start_ms": 1500,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "It shatters on the target in a spray of shards and frost."
+    },
+    {
+      "id": "chill",
+      "phase": "impact",
+      "start_ms": 1900,
+      "end_ms": 2500,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4,
+        "flicker_hz": 0.3
+      },
+      "intent": "Rime clings to the target; cold mist sinks off them; a frost patch on the ground."
+    },
+    {
+      "id": "thaw",
+      "phase": "dissipation",
+      "start_ms": 2500,
+      "end_ms": 2800,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.4,
+        "to": 0.0
+      },
+      "intent": "The rime fades."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "form"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire's pages frosting over and glowing pale blue.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "forming-lance",
+      "type": "motif",
+      "beats": [
+        "form"
+      ],
+      "anchor": "caster_hand",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "shape": "gem",
+        "cut": "prism",
+        "count": 1,
+        "size_px": 60,
+        "stretch": 4.0,
+        "height_px": 20,
+        "appear_ms": 900,
+        "clarity": 0.8,
+        "sparkle": 0.5
+      },
+      "shader": {
+        "material": "icy",
+        "look": "A clear ice lance growing out of the cold, facet by facet, frost along its edges and bubbles trapped inside.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.8,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "cold-gather",
+      "type": "sparks",
+      "beats": [
+        "form"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "snow",
+        "count": 40,
+        "speed": 30,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "emit_ms": 900,
+        "gather_px": 60
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Snow glitter drawn into the forming lance.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "lance",
+      "type": "orb",
+      "beats": [
+        "throw"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "radius_px": 8,
+        "look": "shard",
+        "shape": "spear",
+        "trail_ms": 300,
+        "smoke_trail_ms": 600,
+        "smoke_opacity": 0.35,
+        "stick": true
+      },
+      "shader": {
+        "material": "icy",
+        "look": "The ice lance in flight, a mist trail and sparkling frost dust behind it.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.9,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shards",
+      "type": "sparks",
+      "beats": [
+        "shatter"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "shard",
+        "count": 40,
+        "speed": 300,
+        "gravity": 700,
+        "lifetime_ms": 600,
+        "size_px": 4,
+        "spread_deg": 140,
+        "emit_ms": 80,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Ice shards bursting off the target and tinkling down.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shatter-flash",
+      "type": "flash",
+      "beats": [
+        "shatter"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 50,
+        "peak": 0.9
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "rime",
+      "type": "coat",
+      "beats": [
+        "shatter",
+        "chill",
+        "thaw"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "pattern": "frost",
+        "opacity": 0.6,
+        "cover_px": 60,
+        "edge_glow": 0.3
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Rime creeping over the target's legs and arms, white feathers of frost.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.6,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "frost-patch",
+      "type": "decal",
+      "beats": [
+        "shatter",
+        "chill",
+        "thaw"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "frost",
+        "radius_px": 50,
+        "opacity": 0.8,
+        "fade_in_ms": 400,
+        "lifetime_ms": 1500,
+        "fade_ms": 500,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "icy",
+        "look": "A frost patch fading in under the slowed target.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "cold-mist",
+      "type": "smoke",
+      "beats": [
+        "chill"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 6,
+      "params": {
+        "count": 8,
+        "rise_speed": -10,
+        "size_px": 30,
+        "lifetime_ms": 1400,
+        "opacity": 0.3,
+        "spread_px": 30
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Cold mist sinking off the target.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "form-sound",
+      "type": "sound_cue",
+      "beats": [
+        "form"
+      ],
+      "params": {
+        "cue": "freeze",
+        "gain": 0.4,
+        "pitch": 1.1
+      }
+    },
+    {
+      "id": "throw-sound",
+      "type": "sound_cue",
+      "beats": [
+        "throw"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.4,
+        "pitch": 1.3
+      }
+    },
+    {
+      "id": "shatter-sound",
+      "type": "sound_cue",
+      "beats": [
+        "shatter"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.7,
+        "pitch": 1.0
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Shard spray and rime pattern change per cast."
+  },
+  "director_notes": "Frost Lance (1.25 s cast, 6 s cooldown, 6 mana, Sorcery 5%): 8-12 cold and Chilled (30% slower for 6 s). Read: A CLEAN, COLD SPEAR. The forming lance tells everyone what is coming; the hit is a crisp shatter. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

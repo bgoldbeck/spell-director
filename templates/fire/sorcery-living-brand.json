@@ -1,0 +1,470 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "fire-sorcery-living-brand",
+  "name": "Living Brand",
+  "description": "A Sparkfall Sorcery fire curse. Embers gather in the sorcerer's hand and a burning rune sears onto the target; living flame clings to it and flares on every tick for twelve seconds. When it burns out, a comet of embers leaps on to every enemy nearby.",
+  "element": "fire",
+  "line": "Sorcerer",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "damage",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "burning",
+    "damage over time",
+    "sorcery",
+    "sparkfall",
+    "spreads"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Living Brand: 1.25 s cast, a burning brand that leaps to nearby enemies when it burns out"
+  },
+  "timing": {
+    "duration_ms": 5200,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1600,
+      "end_ms": 4400
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 2.0,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "point",
+        "at_ms": 600,
+        "duration_ms": 300,
+        "hold_ms": 300
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "A burning rune sears onto the target's chest; flames lick up from it.",
+      "side": "Flames stream up off the brand; embers rise off the body.",
+      "top": "The amber rune circle under the target and the ember trail leaping to the next enemy.",
+      "three_quarter": "Hero view. The brand sears on, burns, then leaps as a comet of embers."
+    }
+  },
+  "palette": {
+    "core": "#FFF4D6",
+    "primary": "#FF7A1A",
+    "secondary": "#B3260A",
+    "accent": "#FFC247",
+    "shadow": "#1E0A04"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic fire: real flames with soft roots and smoky tips, sparks that ride the heat, char and ash, firelight that lights the caster and the ground. The sorcery shows only in the thin amber rune ring and in how obediently the fire moves."
+  },
+  "beats": [
+    {
+      "id": "kindle",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1100,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.2,
+        "to": 1.0
+      },
+      "intent": "Embers gather in the right hand; the grimoire glows amber."
+    },
+    {
+      "id": "sear",
+      "phase": "impact",
+      "start_ms": 1100,
+      "end_ms": 1600,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.6
+      },
+      "intent": "The brand sears onto the target with a burst of flame."
+    },
+    {
+      "id": "burn",
+      "phase": "impact",
+      "start_ms": 1600,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.5,
+        "to": 0.5,
+        "flicker_hz": 0.5
+      },
+      "intent": "Living flame clings to the brand and flares on every tick."
+    },
+    {
+      "id": "leap",
+      "phase": "dissipation",
+      "start_ms": 4400,
+      "end_ms": 5200,
+      "intensity": {
+        "shape": "ease_out",
+        "from": 0.8,
+        "to": 0.0
+      },
+      "intent": "The brand burns out and a comet of embers leaps to the next enemy."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "kindle"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire's pages glowing amber as the formula is read.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "hand-embers",
+      "type": "sparks",
+      "beats": [
+        "kindle"
+      ],
+      "anchor": "caster_hand",
+      "color": "accent",
+      "z": 11,
+      "params": {
+        "look": "ember",
+        "count": 30,
+        "speed": 30,
+        "gravity": -40,
+        "lifetime_ms": 700,
+        "size_px": 2,
+        "spread_deg": 360,
+        "emit_ms": 1000,
+        "gather_px": 70
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Embers swirling into the cupped right hand.",
+        "technique": "particles",
+        "noise": {
+          "type": "curl",
+          "scale": 4,
+          "speed": 1,
+          "contrast": 0.5
+        },
+        "emissive": {
+          "hdr": 2.4,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "kindle-sound",
+      "type": "sound_cue",
+      "beats": [
+        "kindle"
+      ],
+      "params": {
+        "cue": "ignite",
+        "gain": 0.35,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "target-rune",
+      "type": "decal",
+      "beats": [
+        "sear",
+        "burn"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 50,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A thin amber rune circle searing round the target's feet, glowing in where it stands.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "brand",
+      "type": "motif",
+      "beats": [
+        "sear",
+        "burn"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "shape": "banner",
+        "count": 1,
+        "size_px": 34,
+        "height_px": 70,
+        "face": "out",
+        "glow": 0.8,
+        "fire": 0.6,
+        "appear_ms": 150
+      },
+      "shader": {
+        "material": "molten",
+        "look": "A glowing rune branded into the target, molten orange in the cut lines with char round the edges.",
+        "technique": "decal",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sear-burst",
+      "type": "flash",
+      "beats": [
+        "sear"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 60,
+        "peak": 1.2
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "brand-flames",
+      "type": "sparks",
+      "beats": [
+        "sear",
+        "burn"
+      ],
+      "anchor": "target",
+      "color": "gradient_core_to_primary",
+      "z": 10,
+      "params": {
+        "look": "flame",
+        "count": 70,
+        "speed": 60,
+        "gravity": -160,
+        "lifetime_ms": 700,
+        "size_px": 10,
+        "spread_deg": 40,
+        "emit_ms": 3200,
+        "height_px": 60,
+        "steady": true
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "Real flames licking up off the brand, soft roots, smoky tips; they flare on every damage tick.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 4,
+          "speed": 1.4,
+          "contrast": 0.6
+        },
+        "flow": {
+          "direction": "upward",
+          "speed": 2
+        },
+        "emissive": {
+          "hdr": 2.2,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "brand-smoke",
+      "type": "smoke",
+      "beats": [
+        "burn"
+      ],
+      "anchor": "target",
+      "color": "shadow",
+      "z": 6,
+      "params": {
+        "count": 10,
+        "rise_speed": 40,
+        "size_px": 26,
+        "lifetime_ms": 1600,
+        "opacity": 0.35,
+        "height_px": 90
+      },
+      "shader": {
+        "material": "smoky",
+        "look": "Thin dark smoke curling off the burning brand.",
+        "technique": "flipbook",
+        "noise": {
+          "type": "fbm",
+          "scale": 3,
+          "speed": 0.6,
+          "contrast": 0.5
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "brand-light",
+      "type": "light",
+      "beats": [
+        "sear",
+        "burn"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "params": {
+        "radius": 3.5,
+        "energy": 1.4,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "ethereal",
+        "look": "A real point light in the element's colour that lights the caster, the ground and anyone nearby, flickering with the effect.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 1.5,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "leap-comet",
+      "type": "orb",
+      "beats": [
+        "leap"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "radius_px": 10,
+        "trail_ms": 400,
+        "arc_height_px": 60,
+        "travel_ease": "ease_in_out",
+        "look": "comet",
+        "smoke_trail_ms": 500
+      },
+      "shader": {
+        "material": "fiery",
+        "look": "A comet of embers and flame arcing from the burnt-out brand to the next enemy.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 2.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sear-sound",
+      "type": "sound_cue",
+      "beats": [
+        "sear"
+      ],
+      "params": {
+        "cue": "fire",
+        "gain": 0.6,
+        "pitch": 1.0
+      }
+    },
+    {
+      "id": "burn-sound",
+      "type": "sound_cue",
+      "beats": [
+        "burn"
+      ],
+      "params": {
+        "cue": "sizzle",
+        "gain": 0.25,
+        "pitch": 1.0,
+        "repeat_ms": 2000
+      }
+    },
+    {
+      "id": "leap-sound",
+      "type": "sound_cue",
+      "beats": [
+        "leap"
+      ],
+      "params": {
+        "cue": "whoosh",
+        "gain": 0.45,
+        "pitch": 1.2
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Leap direction follows the enemy it jumps to; brand flames flicker per cast."
+  },
+  "director_notes": "Living Brand (1.25 s cast, 10 s cooldown, 8 mana, Sorcery 10%): a fire hit and a 12 s burn (Branded). When the brand burns out it leaps to every enemy within 5 m as a lesser burn; a dispel stops it from leaping. Read: a CURSE THAT SPREADS. The sear is short and bright; the burn is a steady flicker that flares on every tick; the leap is a comet of embers so players see where it went. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

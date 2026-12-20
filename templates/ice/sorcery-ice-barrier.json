@@ -1,0 +1,445 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "ice-sorcery-ice-barrier",
+  "name": "Ice Barrier",
+  "description": "A Sparkfall Sorcery frost ward. Faceted plates of ice crystallise round the sorcerer and lock into a refractive shell that glitters for thirty seconds; when it ends it bursts into shards and a 5 m sheet of frost that chills enemies.",
+  "element": "ice",
+  "line": "Sorcerer",
+  "archetype": "aura",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "buff",
+    "also": [
+      "control"
+    ],
+    "delivery": "emanate",
+    "area": "self",
+    "duration": "sustained"
+  },
+  "tags": [
+    "armour",
+    "frost nova on end",
+    "self buff",
+    "sorcery",
+    "sparkfall",
+    "ward"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Ice Barrier: 1 s cast, plates of ice give armour and Weathering for 30 s; when it melts it chills enemies nearby"
+  },
+  "timing": {
+    "duration_ms": 5000,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1400,
+      "end_ms": 4000
+    }
+  },
+  "space": {
+    "origin": "caster",
+    "destination": "caster",
+    "travel": "none",
+    "scale": 2.0,
+    "footprint": {
+      "shape": "circle",
+      "radius": 5
+    },
+    "caster_gestures": [
+      {
+        "kind": "sign",
+        "at_ms": 0,
+        "duration_ms": 500,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Faceted ice plates orbit the caster and lock into a shell; frost glitters on them.",
+      "side": "The shell's facets catch the light; mist sinks off it.",
+      "top": "The rune ring at the feet; at the end, the frost burst reaching 5 m.",
+      "three_quarter": "Hero view. Shell forms, holds, then bursts into a ring of frost."
+    }
+  },
+  "palette": {
+    "core": "#F4FBFF",
+    "primary": "#8FD3FF",
+    "secondary": "#2C6FB8",
+    "accent": "#D8F2FF",
+    "shadow": "#0A1622"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic ice: clear blue-white crystal with trapped bubbles, frosted and fractured edges, rime that creeps over surfaces, cold mist that sinks and snow glitter in the light. The sorcery shows only in the thin pale-blue rune ring and in the geometric facets of the ice."
+  },
+  "beats": [
+    {
+      "id": "weave",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 900,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The sorcerer traces a sign; ice plates crystallise out of the air round them."
+    },
+    {
+      "id": "lock",
+      "phase": "impact",
+      "start_ms": 900,
+      "end_ms": 1400,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "The plates lock into a faceted shell with a crisp ring."
+    },
+    {
+      "id": "ward",
+      "phase": "impact",
+      "start_ms": 1400,
+      "end_ms": 4000,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.35,
+        "to": 0.35,
+        "flicker_hz": 0.3
+      },
+      "intent": "The shell rides on the caster, glittering; cold mist sinks off it."
+    },
+    {
+      "id": "burst",
+      "phase": "dissipation",
+      "start_ms": 4000,
+      "end_ms": 5000,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "The shell cracks and bursts: shards and a sheet of frost blow out to 5 m, chilling enemies."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "weave"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire frosting over and glowing pale blue.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "feet-rune",
+      "type": "decal",
+      "beats": [
+        "weave",
+        "lock"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 50,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A thin pale-blue rune ring glowing in at the caster's feet.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "plates",
+      "type": "motif",
+      "beats": [
+        "weave",
+        "lock",
+        "ward"
+      ],
+      "anchor": "caster",
+      "color": "primary",
+      "z": 11,
+      "params": {
+        "shape": "gem",
+        "cut": "emerald",
+        "count": 8,
+        "size_px": 34,
+        "orbit_radius_px": 34,
+        "orbit_hz": 0.15,
+        "height_px": 60,
+        "stack_px": 30,
+        "appear_ms": 700,
+        "clarity": 0.7,
+        "sparkle": 0.6,
+        "encase": 0.5
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Faceted plates of clear ice with frosted edges, slowly orbiting and locked into a shell.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.7,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "shell",
+      "type": "coat",
+      "beats": [
+        "lock",
+        "ward"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 10,
+      "params": {
+        "pattern": "facets",
+        "shape": "shell",
+        "inflate_px": 10,
+        "opacity": 0.35,
+        "rim": 0.8,
+        "pulse_hz": 0.3,
+        "pulse": 0.2
+      },
+      "shader": {
+        "material": "glassy",
+        "look": "A thin, refractive shell of ice round the caster, bright on its rim, clear in the middle.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.6,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "glitter",
+      "type": "sparks",
+      "beats": [
+        "ward"
+      ],
+      "anchor": "caster",
+      "color": "core",
+      "z": 12,
+      "params": {
+        "look": "snow",
+        "count": 30,
+        "speed": 10,
+        "gravity": 20,
+        "lifetime_ms": 1200,
+        "size_px": 2,
+        "spread_deg": 360,
+        "emit_ms": 2600,
+        "emit_radius_px": 30,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Snow glitter sparkling on the shell.",
+        "technique": "particles",
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "sinking-mist",
+      "type": "smoke",
+      "beats": [
+        "ward"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 5,
+      "params": {
+        "count": 6,
+        "rise_speed": -12,
+        "size_px": 30,
+        "lifetime_ms": 1600,
+        "opacity": 0.25,
+        "spread_px": 30
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Cold mist sinking off the shell.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "burst-shards",
+      "type": "sparks",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "shard",
+        "count": 60,
+        "speed": 380,
+        "gravity": 600,
+        "lifetime_ms": 700,
+        "size_px": 5,
+        "spread_deg": 360,
+        "emit_ms": 80,
+        "height_px": 50
+      },
+      "shader": {
+        "material": "icy",
+        "look": "The shell bursting into shards that fly out and tinkle down.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "frost-sheet",
+      "type": "decal",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "caster",
+      "plane": "ground",
+      "color": "accent",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "frost",
+        "radius_px": 150,
+        "opacity": 0.85,
+        "fade_in_ms": 250,
+        "lifetime_ms": 900,
+        "fade_ms": 600,
+        "detail": 0.8
+      },
+      "shader": {
+        "material": "icy",
+        "look": "A 5 m sheet of frost fading in on the ground at full size, rime feathers pointing outward.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "burst-mist",
+      "type": "smoke",
+      "beats": [
+        "burst"
+      ],
+      "anchor": "caster",
+      "color": "accent",
+      "z": 6,
+      "params": {
+        "count": 16,
+        "rise_speed": 20,
+        "size_px": 50,
+        "lifetime_ms": 900,
+        "opacity": 0.5,
+        "spread_speed": 160,
+        "spread_px": 120
+      },
+      "shader": {
+        "material": "airy",
+        "look": "A low gust of freezing mist blowing out with the shards.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "weave-sound",
+      "type": "sound_cue",
+      "beats": [
+        "weave"
+      ],
+      "params": {
+        "cue": "freeze",
+        "gain": 0.4,
+        "pitch": 0.9
+      }
+    },
+    {
+      "id": "lock-sound",
+      "type": "sound_cue",
+      "beats": [
+        "lock"
+      ],
+      "params": {
+        "cue": "clang",
+        "gain": 0.35,
+        "pitch": 1.6
+      }
+    },
+    {
+      "id": "burst-sound",
+      "type": "sound_cue",
+      "beats": [
+        "burst"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.8,
+        "pitch": 0.8,
+        "size": "large"
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Plate shapes and burst spray change per cast."
+  },
+  "director_notes": "Ice Barrier (1 s cast, 30 s cooldown, 10 mana, Sorcery 30%): Ice-Clad, +20 armour and +20 Weathering for 30 s. When it ends (runs out, is dispelled or cancelled) it bursts: every enemy within 5 m is Chilled. Read: A COLD SHELL WITH A STING. Quiet while it lasts so it can sit on a character; one sharp burst at the end. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}

@@ -1,0 +1,402 @@
+{
+  "schema": "spelldirector.template/0.1.0",
+  "id": "ice-sorcery-deep-freeze",
+  "name": "Deep Freeze",
+  "description": "A Sparkfall Sorcery frost control. Frost races up the target from the feet and seals them in a clear, faceted block of ice for six seconds; any damage cracks it and it bursts into chunks.",
+  "element": "ice",
+  "line": "Sorcerer",
+  "archetype": "strike",
+  "classification": {
+    "stages": [
+      "cast",
+      "impact",
+      "linger"
+    ],
+    "category": "control",
+    "delivery": "applied",
+    "area": "single",
+    "duration": "sustained"
+  },
+  "tags": [
+    "breaks on damage",
+    "freeze",
+    "sorcery",
+    "sparkfall",
+    "stun"
+  ],
+  "source": {
+    "kind": "director_text",
+    "prompt": "Sparkfall Sorcery Deep Freeze: 1.5 s cast, freezes one target solid for 6 s; any damage breaks it"
+  },
+  "timing": {
+    "duration_ms": 5200,
+    "fps_hint": 30,
+    "loop_range": {
+      "start_ms": 1900,
+      "end_ms": 4400
+    }
+  },
+  "space": {
+    "origin": "caster_hand",
+    "destination": "target",
+    "travel": "instant",
+    "scale": 1.6,
+    "footprint": {
+      "shape": "point"
+    },
+    "caster_gestures": [
+      {
+        "kind": "gather",
+        "at_ms": 1000,
+        "duration_ms": 400,
+        "hold_ms": 400
+      }
+    ]
+  },
+  "views": {
+    "hero": "three_quarter",
+    "reads": {
+      "front": "Ice climbs the target from the feet up and seals them in a clear block.",
+      "side": "The block's height and the frost on the ground round it.",
+      "top": "The rune ring at the base of the block; frost spreading out from it.",
+      "three_quarter": "Hero view. The climb, the seal, the long hold, the crack and burst."
+    }
+  },
+  "palette": {
+    "core": "#F4FBFF",
+    "primary": "#8FD3FF",
+    "secondary": "#2C6FB8",
+    "accent": "#D8F2FF",
+    "shadow": "#0A1622"
+  },
+  "style": {
+    "preset": "realistic",
+    "depth": 0.5,
+    "saturation": 0.7,
+    "bloom": 0.55,
+    "notes": "Photographic ice: clear blue-white crystal with trapped bubbles, frosted and fractured edges, rime that creeps over surfaces, cold mist that sinks and snow glitter in the light. The sorcery shows only in the thin pale-blue rune ring and in the geometric facets of the ice."
+  },
+  "beats": [
+    {
+      "id": "grip",
+      "phase": "anticipation",
+      "start_ms": 0,
+      "end_ms": 1300,
+      "intensity": {
+        "shape": "ease_in",
+        "from": 0.3,
+        "to": 1.0
+      },
+      "intent": "The sorcerer closes a fist; a rune ring glows in under the target and frost races up their legs."
+    },
+    {
+      "id": "seal",
+      "phase": "impact",
+      "start_ms": 1300,
+      "end_ms": 1900,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.5
+      },
+      "intent": "Ice climbs over them and seals them in a clear block."
+    },
+    {
+      "id": "frozen",
+      "phase": "impact",
+      "start_ms": 1900,
+      "end_ms": 4400,
+      "intensity": {
+        "shape": "hold",
+        "from": 0.4,
+        "to": 0.4,
+        "flicker_hz": 0.2
+      },
+      "intent": "Held in the block; tiny cracks creep; cold mist pours off."
+    },
+    {
+      "id": "break",
+      "phase": "dissipation",
+      "start_ms": 4400,
+      "end_ms": 5200,
+      "intensity": {
+        "shape": "spike",
+        "from": 1.0,
+        "to": 0.0
+      },
+      "intent": "The block cracks and bursts into chunks."
+    }
+  ],
+  "layers": [
+    {
+      "id": "grimoire-glow",
+      "type": "glow",
+      "beats": [
+        "grip"
+      ],
+      "anchor": "caster_off_hand",
+      "color": "primary",
+      "z": 9,
+      "params": {
+        "radius_px": 26,
+        "softness": 0.85,
+        "pulse_hz": 1.5
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "The grimoire frosting over.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 2.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "target-rune",
+      "type": "decal",
+      "beats": [
+        "grip",
+        "seal"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "primary",
+      "z": 2,
+      "blend": "add",
+      "params": {
+        "shape": "rune_circle",
+        "radius_px": 46,
+        "opacity": 0.9,
+        "fade_in_ms": 300,
+        "lifetime_ms": 1400,
+        "fade_ms": 500,
+        "spin_deg_per_s": 18,
+        "detail": 0.8,
+        "symmetry": 8
+      },
+      "shader": {
+        "material": "arcane",
+        "look": "A pale-blue rune ring glowing in under the target.",
+        "technique": "decal",
+        "noise": {
+          "type": "voronoi",
+          "scale": 6,
+          "speed": 0.3,
+          "contrast": 0.4
+        },
+        "emissive": {
+          "hdr": 1.6,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "frost-climb",
+      "type": "coat",
+      "beats": [
+        "grip"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 9,
+      "params": {
+        "pattern": "frost",
+        "opacity": 0.8,
+        "cover_from_px": 0,
+        "cover_px": 90,
+        "edge_glow": 0.4
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Frost racing up the target from the feet.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.5,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "ice-block",
+      "type": "motif",
+      "beats": [
+        "seal",
+        "frozen"
+      ],
+      "anchor": "target",
+      "color": "primary",
+      "z": 12,
+      "params": {
+        "shape": "gem",
+        "cut": "cocoon",
+        "count": 1,
+        "size_px": 110,
+        "height_px": 50,
+        "appear_ms": 500,
+        "clarity": 0.85,
+        "sparkle": 0.4,
+        "encase": 1.0
+      },
+      "shader": {
+        "material": "icy",
+        "look": "A clear, faceted block of ice sealing the target, frosted at its edges, bubbles and the target visible inside.",
+        "technique": "mesh",
+        "emissive": {
+          "hdr": 0.5,
+          "falloff": "soft"
+        },
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "seal-flash",
+      "type": "flash",
+      "beats": [
+        "seal"
+      ],
+      "anchor": "target",
+      "color": "core",
+      "z": 13,
+      "params": {
+        "scope": "local",
+        "radius_px": 60,
+        "peak": 0.8
+      },
+      "shader": {
+        "material": "plasma",
+        "look": "A brief white-hot flash of light at the moment of impact that lights everything around it.",
+        "technique": "light",
+        "emissive": {
+          "hdr": 3.0,
+          "falloff": "soft"
+        },
+        "lighting": "emits_light"
+      }
+    },
+    {
+      "id": "frozen-ground",
+      "type": "decal",
+      "beats": [
+        "seal",
+        "frozen",
+        "break"
+      ],
+      "anchor": "target",
+      "plane": "ground",
+      "color": "accent",
+      "z": 1,
+      "blend": "alpha",
+      "params": {
+        "shape": "frost",
+        "radius_px": 60,
+        "opacity": 0.85,
+        "fade_in_ms": 400,
+        "lifetime_ms": 3500,
+        "fade_ms": 600,
+        "detail": 0.7
+      },
+      "shader": {
+        "material": "icy",
+        "look": "Frost round the block's base, fading in where it stands.",
+        "technique": "decal",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "block-mist",
+      "type": "smoke",
+      "beats": [
+        "frozen"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 5,
+      "params": {
+        "count": 8,
+        "rise_speed": -12,
+        "size_px": 30,
+        "lifetime_ms": 1600,
+        "opacity": 0.3,
+        "spread_px": 30
+      },
+      "shader": {
+        "material": "airy",
+        "look": "Cold mist pouring off the block.",
+        "technique": "flipbook",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "break-chunks",
+      "type": "sparks",
+      "beats": [
+        "break"
+      ],
+      "anchor": "target",
+      "color": "accent",
+      "z": 12,
+      "params": {
+        "look": "shard",
+        "count": 50,
+        "speed": 260,
+        "gravity": 800,
+        "lifetime_ms": 700,
+        "size_px": 7,
+        "spread_deg": 360,
+        "emit_ms": 80,
+        "height_px": 60
+      },
+      "shader": {
+        "material": "icy",
+        "look": "The block bursting into chunks.",
+        "technique": "mesh",
+        "lighting": "lit"
+      }
+    },
+    {
+      "id": "grip-sound",
+      "type": "sound_cue",
+      "beats": [
+        "grip"
+      ],
+      "params": {
+        "cue": "freeze",
+        "gain": 0.5,
+        "pitch": 0.8
+      }
+    },
+    {
+      "id": "seal-sound",
+      "type": "sound_cue",
+      "beats": [
+        "seal"
+      ],
+      "params": {
+        "cue": "crack",
+        "gain": 0.5,
+        "pitch": 1.4
+      }
+    },
+    {
+      "id": "break-sound",
+      "type": "sound_cue",
+      "beats": [
+        "break"
+      ],
+      "params": {
+        "cue": "shatter",
+        "gain": 0.7,
+        "pitch": 0.9
+      }
+    }
+  ],
+  "variation": {
+    "seeded": true,
+    "notes": "Crack pattern changes per cast."
+  },
+  "director_notes": "Deep Freeze (1.5 s cast, 30 s cooldown, 12 mana, Sorcery 65%): Frozen Solid, a 6 s stun that any damage breaks. Deals no damage itself. Read: HOLD. The block must look solid but let the target show inside so players can tell who it is. Every Sorcery elemental spell shares one language so the line reads at a glance: the sorcerer opens the dragon-embossed grimoire in the left hand and works the element with the right, and a thin geometric rune ring (fine runic grid, sharp concentric lines, never a cartoon outline) lights in the element's colour wherever the formula takes hold. The ring is the only abstract shape; the element itself is real: FIRE is real flame with soft roots and smoky tips, glowing embers, char and heat light; FROST is real ice (clear blue-white crystal with trapped bubbles and frosted edges), rime, cold mist and snow glitter; STORM is real lightning (white-hot cores, violet-blue glow, forked branches), ozone haze and static crawl. Ground marks always fade and glow in where they stand: they never scale outward. Textures are Codex paintings (gpt-6.2-sol, high), meshes are Blender, sounds come from Lisa's SparkfallSources audio library. Built for Sparkfall (Lisa, 2026-12-20) as the twelve Sorcery elemental spells."
+}
